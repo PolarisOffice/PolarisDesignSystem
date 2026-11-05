@@ -120,7 +120,11 @@ for (const folder of folders) {
 /* ── SKILL.md ──────────────────────────────────────────────────────── */
 const catalog = folders.map((f) => {
   const ex = exportsByFolder.get(f) ?? { values: [] };
-  const desc = mdByFolder.get(f) ? splitComponent(mdByFolder.get(f).body).description.split('\n')[0].replace(/\*\*/g, '') : '';
+  // SHARED_DOC 폴더(progress-bar 등)는 공유 절의 설명을 쓴다 — 예전엔 빈칸이었다(2026-10-26)
+  const sec = mdByFolder.get(f) ?? (SHARED_DOC[f] ? mdByFolder.get(SHARED_DOC[f]) : undefined);
+  // 첫 줄이 **제목** 이면(제목 ≠ 슬러그) 다음 줄의 한 줄 용도를 쓴다
+  const descLines = sec ? splitComponent(sec.body).description.split('\n').filter((l) => l.trim()) : [];
+  const desc = (/^\*\*.*\*\*$/.test(descLines[0] ?? '') ? descLines[1] : descLines[0])?.replace(/\*\*/g, '') ?? '';
   return `| \`${f}\` | ${ex.values.map((v) => `\`${v}\``).join(', ') || '—'} | ${desc} | [README](references/${f}/README.md) |`;
 });
 const skill = `---
@@ -141,14 +145,15 @@ ${GEN_NOTE}
 ## 규칙 1 — 설치: 소스와 토큰을 그대로 복사
 
 1. \`src/\` 전체를 프로젝트 \`${LOCAL_DIR}/\` 로 복사한다 — \`components/*\` 와 공용 파일
-   (\`tokens.ts\`·\`tokens.generated.ts\`·\`supported.ts\`·\`index.ts\`) **전부**. 컴포넌트는 공용 파일을
-   상대 경로로 import 하므로 폴더 구조를 바꾸지 않는다. 필요한 컴포넌트만 골라 복사해도 공용 파일 4개는 항상 포함한다.
+   (\`tokens.ts\`·\`tokens.generated.ts\`·\`supported.ts\`·\`link.tsx\`·\`index.ts\`·\`icons/\`) **전부**. 컴포넌트는 공용 파일을
+   상대 경로로 import 하므로 폴더 구조를 바꾸지 않는다. 필요한 컴포넌트만 골라 복사해도 공용 파일 5개와 \`icons/\` 는 항상 포함한다.
 2. \`${TOKENS_CSS_PATH}\` 를 프로젝트 같은 경로에 저장하고 \`app/layout.tsx\` 최상단에서
    \`import '@/${TOKENS_CSS_PATH}'\` 로 **한 번** 배선한다(pages 라우터면 \`pages/_app.tsx\`). 페이지마다 넣지 않는다.
 3. 복사한 파일은 **수정하지 않는다**. 재동기화: 파일이 이미 있으면 첫 줄 \`hash:\` 를 이 번들의 값(\`${hash}\`)과
    비교해 다르거나 헤더가 없으면 통째로 덮어쓴다. 토큰 추가·오버라이드는 \`styles/app-tokens.css\` 를 다음 줄에 import 해 정의한다.
-4. 프로젝트는 TypeScript 여야 한다(소스가 \`.tsx\`). 서체 Pretendard 는 프로젝트가 직접 로드한다(\`npm i pretendard\`
-   후 CSS import, 또는 자체 호스팅) — 없으면 시스템 한글 서체로 폴백된다.
+4. 프로젝트는 TypeScript 여야 한다(소스가 \`.tsx\`). 서체 Pretendard 는 \`npm i pretendard\` 후 \`app/layout.tsx\` 최상단에
+   \`import 'pretendard/dist/web/static/pretendard-dynamic-subset.css'\` 로 **한 번** 불러온다(CDN \`<link>\`·\`next/font\` 는 쓰지 않는다).
+   안 불러오면 컴포넌트와 페이지 글꼴이 섞인다. 페이지 바탕(body 글꼴·글자색·바탕)은 토큰 CSS 가 이미 정한다.
 
 ## 규칙 2 — 사용: import 해서 조합만 한다
 

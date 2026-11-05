@@ -115,7 +115,7 @@ export default function ChipDesign() {
       />
 
       <H3>Size</H3>
-      <p>기본 크기와 작은 크기 두 단계예요. 두 종류 모두 같아요. 작은 크기는 표 셀 안처럼 좁은 곳에 써요.</p>
+      <p>모바일 크기 · 기본 크기 · 작은 크기 세 단계예요. 두 종류 모두 같아요. 모바일 크기(32)는 767 이하 화면에서, 작은 크기는 표 셀 안처럼 좁은 곳에 써요.</p>
       <Options
         items={CHIP_SIZES.map((t) => ({
           label: t.size,
@@ -208,8 +208,8 @@ export default function ChipDesign() {
 
       <H3>Chip vs Badge</H3>
       <p>
-        둘 다 알약 모양이에요. 걸린 조건을 보여 주거나 아이콘·체크가 필요하면 Chip 을, 글자만 있는 굵은 태그면
-        Badge 를 써요.
+        누를 수 있으면 Chip, 읽기만 하면 Badge 예요. 모양도 갈라 두었어요. Chip 은 둥근 알약이고 Badge 는
+        모서리가 살짝 둥근 네모라, 한 화면에 함께 있어도 눌러지는 것과 아닌 것이 구분돼요.
       </p>
       <SpecTable
         caption="Chip 과 Badge 를 고르는 기준"

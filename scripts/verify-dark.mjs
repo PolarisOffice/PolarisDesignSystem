@@ -101,7 +101,9 @@ const TARGETS = [
       const t = document.querySelector('[role="tooltip"]');
       if (!t) return null;
       const s = getComputedStyle(t);
-      return { fg: s.color, bg: s.backgroundColor };
+      // 말풍선 면은 요소 배경이 아니라 svg path 의 fill 이다(배경은 투명 — 그대로 재면 대비 1 로 나왔다)
+      const path = t.querySelector('svg path');
+      return { fg: s.color, bg: path ? getComputedStyle(path).fill : s.backgroundColor };
     },
   },
   {

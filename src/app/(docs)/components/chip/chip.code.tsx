@@ -11,7 +11,7 @@ export const EXAMPLES: CodeExampleSpec[] = [
   {
     id: 'chip',
     title: 'Chip',
-    desc: 'type 을 안 주면 조건 칩(default)이에요. 걸린 조건이나 값을 보여 주는 회색 칩이고, 눌러도 선택되지 않아요. 눌러서 켜고 끄는 칩은 type="select" 예요. 글자만 있는 굵은 태그는 Badge 예요.',
+    desc: 'type 을 안 주면 조건 칩(default)이에요. 걸린 조건이나 값을 보여 주는 회색 칩이고, 눌러도 선택되지 않아요. 눌러서 켜고 끄는 칩은 type="select" 예요. 읽기만 하는 라벨(역할 · 분류)은 Badge 예요. Badge 는 누를 수 없어요.',
     previewName: 'Chip',
     code: `${IMPORT}
 
@@ -82,7 +82,7 @@ const [on, setOn] = useState<string[]>(['디자인']);
   {
     id: 'size',
     title: 'Size',
-    desc: `md · sm 두 단계. ${CHIP_SIZES.map((t) => `${t.size}(${t.height})`).join(' · ')}. sm 은 표 셀 안처럼 좁은 곳에 써요. 두 종류 모두 같은 크기 체계예요. 한 줄 안에서는 크기를 하나로 맞춰요.`,
+    desc: `lg · md · sm 세 단계. ${CHIP_SIZES.map((t) => `${t.size}(${t.height})`).join(' · ')}. lg 는 모바일(767 이하) 터치 크기, sm 은 표 셀 안처럼 좁은 곳에 써요. 두 종류 모두 같은 크기 체계예요. 한 줄 안에서는 크기를 하나로 맞춰요.`,
     previewName: 'Chip',
     code: `${IMPORT}
 

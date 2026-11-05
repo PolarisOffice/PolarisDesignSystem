@@ -29,7 +29,8 @@
   display: flex;
   gap: var(--spacing-xs);
   flex-wrap: wrap;
-  justify-content: center;
+  /* safe — 넘치는 견본을 가운데 정렬이 왼쪽으로 잘라 먹지 않게 */
+  justify-content: safe center;
   align-items: center;
   width: 100%;
 }
@@ -39,6 +40,9 @@
   flex-direction: column;
   align-items: center;
   gap: 10px;
+  /* 견본이 칸보다 넓어도 칸 밖으로 나가지 않게 — 안쪽 견본은 maxWidth 100% 로 따라 줄어든다(2026-11-02 모바일 검수) */
+  max-width: 100%;
+  min-width: 0;
 }
 
 .colLabel {
@@ -74,4 +78,16 @@
 /* 변형끼리 붙어 보일 때 — 특히 레이블이 달리면 12px 로는 레이블끼리 한 줄처럼 읽힌다 */
 .rowWide {
   gap: var(--spacing-xl);
+}
+
+/* 좁은 화면 — 좌우 24 여백이 견본 자리를 287 까지 줄여 넓은 견본이 넘쳤다. 16 으로 줄여 303 을 확보한다 */
+@media (max-width: 720px) {
+  .surface,
+  .surfaceTall {
+    padding: 32px 16px;
+  }
+  /* 섹션 간격과 함께 줄인다 — 견본 아래 40 이 다음 소제목 위 여백과 겹쳐 빈칸이 컸다 */
+  .surface {
+    margin-bottom: var(--spacing-lg);
+  }
 }

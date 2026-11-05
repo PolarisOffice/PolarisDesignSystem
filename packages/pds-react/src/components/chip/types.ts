@@ -6,8 +6,8 @@ import type { ReactNode } from 'react';
  */
 export type ChipType = 'default' | 'select';
 
-/** md = 높이 28(기본), sm = 높이 24(좁은 자리) */
-export type ChipSize = 'md' | 'sm';
+/** lg = 높이 32(모바일 767 이하 터치용), md = 높이 28(기본), sm = 높이 24(좁은 자리) */
+export type ChipSize = 'lg' | 'md' | 'sm';
 
 export interface ChipProps {
   /** 라벨. 조건 칩은 `팀: 디자인` 처럼 무엇의 어떤 값인지 함께 쓴다 */
@@ -16,7 +16,7 @@ export interface ChipProps {
   type?: ChipType;
   /** @default 'md' */
   size?: ChipSize;
-  /** 라벨 앞 아이콘. 크기는 md 16 · sm 14 로 넘긴다 */
+  /** 라벨 앞 아이콘. 크기는 lg · md 16, sm 14 로 넘긴다 */
   leftIcon?: ReactNode;
   /** 선택 칩(type="select")의 켜진 상태. 조건 칩에서는 쓰지 않는다 */
   selected?: boolean;

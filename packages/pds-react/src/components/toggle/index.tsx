@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-import { color, font } from '../../tokens.js';
+import { color, font, spacing } from '../../tokens.js';
 import { withSupported } from '../../supported.js';
 
 import type { CSSProperties } from 'react';
@@ -11,12 +11,13 @@ import type { ToggleProps, ToggleSize } from './types.js';
 /**
  * PDS Figma `Component/Action → Toggle Switch` 실측.
  *
- * md 산문은 MD 52×30 / SM 40×24 로 적었지만 디자인은 35×20 이다 —
- * 치수는 디자인이 정본이라 이쪽을 따랐고, SM 은 같은 비율로 줄였다.
+ * 2026-11-03 디자인 검토로 MD 40×24 · SM 35×20 로 정리했다(전에는 MD 35×20 · SM 28×16 —
+ * 피그마의 35×20 이 기본이었고 가이드 글의 SM 40×24 와 어긋났다). 기본은 MD 라 List Row 같은
+ * 설정 행의 토글이 40×24 가 된다. SM 은 표처럼 촘촘한 자리.
  */
 const SIZES: Record<ToggleSize, { w: number; h: number; knob: number; pad: number }> = {
-  md: { w: 35, h: 20, knob: 15, pad: 2.5 },
-  sm: { w: 28, h: 16, knob: 12, pad: 2 },
+  md: { w: 40, h: 24, knob: 20, pad: 2 },
+  sm: { w: 35, h: 20, knob: 15, pad: 2.5 },
 };
 
 const SHADOW_OFF = 'inset 1.004px 1.004px 2.008px rgba(0, 0, 0, 0.1)';
@@ -28,6 +29,7 @@ function ToggleBase({
   onChange,
   disabled = false,
   size = 'md',
+  tone = 'brand',
   label,
   description,
   className,
@@ -50,7 +52,7 @@ function ToggleBase({
     borderRadius: 99,
     // 꺼짐 트랙 — Figma 가 fill/normal 에 묶었다(2026-08-26 디자이너 반영). 다크 값이
         // 따라오므로 트랙이 #3b3b3b 로 어두워진다.
-        background: on ? color.accentNormal : color.fillNormal,
+        background: on ? (tone === 'ai' ? color.aiNormal : color.accentNormal) : color.fillNormal,
     boxShadow: on ? SHADOW_ON : SHADOW_OFF,
     cursor: disabled ? 'not-allowed' : 'pointer',
     transition: 'background-color 200ms ease-out',
@@ -86,7 +88,7 @@ function ToggleBase({
   return (
     <label
       className={className}
-      style={{ display: 'inline-flex', alignItems: 'flex-start', gap: 10, cursor: disabled ? 'not-allowed' : 'pointer' }}
+      style={{ display: 'inline-flex', alignItems: 'flex-start', gap: spacing['10'], cursor: disabled ? 'not-allowed' : 'pointer' }}
     >
       {control}
       <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -105,4 +107,4 @@ function ToggleBase({
   );
 }
 
-export const Toggle = withSupported(ToggleBase, { size: ['md', 'sm'], acceptsChildren: false });
+export const Toggle = withSupported(ToggleBase, { size: ['md', 'sm'], tone: ['brand', 'ai'], acceptsChildren: false });

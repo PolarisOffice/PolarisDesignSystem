@@ -54,6 +54,9 @@ export default function KitHeader() {
     }
   };
 
+  // 템플릿 미리보기 화면은 앱 화면 그대로 보여야 해서 문서 헤더를 그리지 않는다(상세 페이지 iframe · 새 창)
+  if (pathname?.startsWith('/template-view')) return null;
+
   return (
     <header className="kit-header">
       {/* 햄버거(모바일만)와 로고는 한 덩어리 — space-between 레이아웃에서 셋으로 흩어지지 않게 */}
@@ -93,7 +96,7 @@ export default function KitHeader() {
       </nav>
       {/* 아이콘 묶음은 그리드 3번째 칸 — 가운데 메뉴가 화면 중앙을 지키게 nav 밖으로 뺀다 */}
       <span className="kit-header-icons">
-        <SearchDialog />
+        <SearchDialog onOpen={() => setNavOpen(false)} />
         <button
           type="button"
           className="kit-theme-toggle"

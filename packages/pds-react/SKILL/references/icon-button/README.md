@@ -4,6 +4,6 @@
 
 - 소스: `src/components/icon-button/` — 이 폴더를 **수정 없이** `components/pds/components/icon-button/` 로 복사한다(공용 파일과 함께, SKILL.md 규칙 1).
 - import: `import { IconButton } from '@/components/pds';`
-- 타입: `IconButtonProps`, `IconButtonSize` — prop 이름·허용값은 `src/components/icon-button/types.ts` 가 정본이다. 여기 없는 prop 은 쓰지 않는다.
+- 타입: `IconButtonProps`, `IconButtonSize`, `IconButtonVariant` — prop 이름·허용값은 `src/components/icon-button/types.ts` 가 정본이다. 여기 없는 prop 은 쓰지 않는다.
 
 문서 사이트에 별도 절이 없는 컴포넌트다. 용도·prop 은 `src/components/icon-button/` 의 타입·주석을 따른다(예제는 아직 없다).

@@ -2,14 +2,16 @@
 
 import { forwardRef, useCallback, useEffect, useId, useRef, useState } from 'react';
 
-import { color, font, radius, motion } from '../../tokens.js';
+import { color, controlRadius, font, radius, motion } from '../../tokens.js';
+import { useMedia } from '../table/cell.js';
 import { withSupported } from '../../supported.js';
+import { joinIds, useFormFieldControl } from '../form-field/context.js';
 
 import type { CSSProperties } from 'react';
 import type { InputFieldProps, InputFieldSize } from './types.js';
 
 /**
- * PDS Figma `Component/Action → Input Filed` 실측.
+ * PDS Figma `Component/Action → Input Field` 실측.
  *
  * Status 4종이 하나의 형태에서 파생된다 —
  *   default : placeholder 만. 제목은 아직 안 보인다
@@ -24,18 +26,20 @@ const REVEAL = 24;
 const GAP = 4;
 
 /**
- * lg 는 Figma 실측(폼 필드). md·sm·xs 는 같은 높이의 Button 과 한 줄에 서도록 맞췄고
- * (md 40 검색, sm 32 표 툴바·촘촘한 화면, xs 28 표 셀 안), 제목을 그리지 않는다.
- * Select 와 같은 4단계다.
+ * 피그마 Size 52·48·40·32·28 실측. xl(52)만 칸 안에 제목을 그리는 로그인형이다.
+ * lg(48)는 Button 48 과 한 줄에 서는 큰 폼용, md·sm·xs 는 같은 높이의 Button 과 짝이다.
+ * 모서리는 높이로 정한다(controlRadius — Button 과 한 규칙): 52·48 은 12, 40·32 는 8, 28 은 6. 2.0 전에는 52 만 8 이었다.
+ * 좌우 여백은 52·48 모두 16 — DropdownList 와 글자 시작선을 맞춘다(2.0.0, 구 52 는 20). Select 와 같은 5단계다.
  */
 const SIZES: Record<
   InputFieldSize,
-  { height: number; padX: number; iconGap: number; icon: number; font: string; radius: string; clear: number; clearGlyph: number }
+  { height: number; padX: number; iconGap: number; icon: number; font: string; clear: number; clearGlyph: number }
 > = {
-  lg: { height: 52, padX: 20, iconGap: GAP, icon: 18, font: font.body2Size, radius: radius.sm, clear: 24, clearGlyph: 16 },
-  md: { height: 40, padX: 12, iconGap: 8, icon: 18, font: font.body2Size, radius: radius.sm, clear: 24, clearGlyph: 16 },
-  sm: { height: 32, padX: 10, iconGap: 6, icon: 16, font: font.body2Size, radius: radius.sm, clear: 20, clearGlyph: 14 },
-  xs: { height: 28, padX: 8, iconGap: 6, icon: 16, font: font.body3Size, radius: radius.xs, clear: 20, clearGlyph: 14 },
+  xl: { height: 52, padX: 16, iconGap: GAP, icon: 18, font: font.body2Size, clear: 24, clearGlyph: 16 },
+  lg: { height: 48, padX: 16, iconGap: 8, icon: 18, font: font.body2Size, clear: 24, clearGlyph: 16 },
+  md: { height: 40, padX: 12, iconGap: 8, icon: 18, font: font.body2Size, clear: 24, clearGlyph: 16 },
+  sm: { height: 32, padX: 10, iconGap: 6, icon: 16, font: font.body2Size, clear: 20, clearGlyph: 14 },
+  xs: { height: 28, padX: 8, iconGap: 6, icon: 16, font: font.body3Size, clear: 20, clearGlyph: 14 },
 };
 
 const field: CSSProperties = {
@@ -147,12 +151,15 @@ const InputBase = forwardRef<HTMLInputElement, InputFieldProps>(function Input(
   {
     label,
     error,
+    invalid = false,
     leftIcon,
     revealToggle,
-    size = 'lg',
+    size: sizeProp,
     clearable = false,
     onClear,
     clearLabel = '입력 지우기',
+    showCount = false,
+    maxLength,
     fullWidth = false,
     disabled = false,
     style,
@@ -172,7 +179,10 @@ const InputBase = forwardRef<HTMLInputElement, InputFieldProps>(function Input(
   ref,
 ) {
   const autoId = useId();
-  const inputId = id ?? autoId;
+  // FormField 안이면 그 id·문구·오류를 받는다(자기 prop 이 있으면 그게 이긴다)
+  const formField = useFormFieldControl();
+  const inputId = id ?? formField?.id ?? autoId;
+  const isInvalid = Boolean(error) || invalid || Boolean(formField?.invalid);
   const errorId = `${inputId}-error`;
 
   const [focused, setFocused] = useState(false);
@@ -180,9 +190,12 @@ const InputBase = forwardRef<HTMLInputElement, InputFieldProps>(function Input(
   // PDS 규칙: "비밀번호 필드에는 항상 눈 아이콘을 제공한다" — 끄고 싶을 때만 명시적으로 false
   const showReveal = revealToggle ?? type === 'password';
   const [innerValue, setInnerValue] = useState(defaultValue ?? '');
+  // 크기를 안 주면 제목이 있을 때 xl(칸 안 제목), 없으면 md(40 — 2.0. 1.x 는 lg 48). 767 이하는 lg 48(2026-11-03). 칸 안 제목은 xl 에만 있다
+  const mobile = useMedia('(max-width: 767px)');
+  const size = sizeProp ?? (label ? 'xl' : mobile ? 'lg' : 'md');
   const s = SIZES[size] ?? SIZES.lg;
-  // lg 밖은 제목 자리가 없다 — 접근성 이름은 aria-label 로 받는다
-  const compact = s !== SIZES.lg;
+  // xl 밖은 제목 자리가 없다 — 접근성 이름은 aria-label 로 받는다
+  const compact = s !== SIZES.xl;
   const title = compact ? undefined : label;
 
   // 지우기 뒤 포커스를 돌려주려면 내부에서도 input 을 잡아야 한다 — 바깥 ref 와 함께 건다
@@ -224,7 +237,7 @@ const InputBase = forwardRef<HTMLInputElement, InputFieldProps>(function Input(
     innerRef.current?.focus();
   };
 
-  const borderColor = error ? color.stateError : focused ? color.accentNormal : color.lineNeutral;
+  const borderColor = isInvalid ? color.stateError : focused ? color.accentNormal : color.lineNeutral;
 
   return (
     <div
@@ -241,7 +254,7 @@ const InputBase = forwardRef<HTMLInputElement, InputFieldProps>(function Input(
           ...field,
           height: s.height,
           padding: `0 ${s.padX}px`,
-          borderRadius: s.radius,
+          borderRadius: controlRadius(s.height),
           borderColor,
           // 포커스·오류로 테두리색이 바뀔 때 즉시 튀지 않게
           transition: `border-color ${motion.durationFast} ${motion.easeOut}`,
@@ -293,14 +306,16 @@ const InputBase = forwardRef<HTMLInputElement, InputFieldProps>(function Input(
             id={inputId}
             type={showReveal && revealed ? 'text' : type}
             disabled={disabled}
+            maxLength={maxLength}
             value={value}
             defaultValue={value === undefined ? defaultValue : undefined}
             // 제목이 올라오기 전에는 그 자리를 placeholder 가 대신한다.
             // 제목을 placeholder 로 대체하지 않는 것이 규칙이므로, label 이 있으면
             // 비어 있을 때만 label 문구를 보여 준다.
             placeholder={raised ? (placeholder as string | undefined) : ((placeholder ?? title) as string | undefined)}
-            aria-invalid={error ? true : undefined}
-            aria-describedby={error ? errorId : undefined}
+            aria-invalid={isInvalid || undefined}
+            aria-describedby={joinIds(error ? errorId : undefined, formField?.describedBy)}
+            aria-required={formField?.required || undefined}
             // lg 밖은 제목을 그리지 않는다 — 문자열 label 은 접근성 이름으로 옮긴다({...rest} 의 aria-label 이 우선)
             aria-label={compact && typeof label === 'string' ? label : undefined}
             onFocus={(e) => { setFocused(true); onFocus?.(e); }}
@@ -320,6 +335,12 @@ const InputBase = forwardRef<HTMLInputElement, InputFieldProps>(function Input(
           />
         </span>
 
+        {/* 글자 수 — Textarea 와 같은 표기(2026-11-03, Form Field 안에서 둘을 바꿔 끼워도 상태가 같게) */}
+        {showCount && maxLength !== undefined && (
+          <span style={{ flexShrink: 0, marginLeft: 8, fontFamily: font.family, fontSize: font.caption1Size, lineHeight: font.caption1LineHeight, color: color.labelAssistive, fontVariantNumeric: 'tabular-nums' }}>
+            {String(current ?? '').length.toLocaleString()} / {maxLength.toLocaleString()}
+          </span>
+        )}
         {showReveal && <RevealButton on={revealed} onClick={() => setRevealed((v) => !v)} />}
         {showClear && <ClearButton label={clearLabel} onClick={clear} box={s.clear} glyph={s.clearGlyph} />}
       </div>
@@ -354,4 +375,4 @@ const InputBase = forwardRef<HTMLInputElement, InputFieldProps>(function Input(
  * 값·제목은 props 로 받는다. Status 는 상호작용과 error 로 결정되므로
  * 값 목록으로 열거하지 않는다.
  */
-export const InputField = withSupported(InputBase, { size: ['lg', 'md', 'sm', 'xs'], acceptsChildren: false });
+export const InputField = withSupported(InputBase, { size: ['xl', 'lg', 'md', 'sm', 'xs'], acceptsChildren: false });

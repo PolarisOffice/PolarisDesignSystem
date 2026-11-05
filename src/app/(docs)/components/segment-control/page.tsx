@@ -15,7 +15,7 @@ export default function SegmentControlPage() {
     <>
       <h1>{meta.title}</h1>
       <PageLead>
-        옵션 하나를 골라 같은 화면에서 바로 필터링하거나 뷰를 전환해요.
+        몇 개 중 하나를 골라 같은 화면에서 바로 바꿔요. 보기 방식 전환 · 설정 값 · 카테고리 고르기에 써요.
       </PageLead>
       <DocTabs
         design={<SegmentControlDesign />}

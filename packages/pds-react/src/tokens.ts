@@ -6,7 +6,7 @@
  * 값**만 여기서 리터럴로 메운다 — 그런 값이 남아 있다는 사실 자체가 드러나야
  * 나중에 토큰이 생겼을 때 교체할 수 있다.
  */
-import { color as generated, radius as generatedRadius, typography, shadow as generatedShadow, duration as generatedDuration, ease as generatedEase } from './tokens.generated.js';
+import { color as generated, radius as generatedRadius, typography, shadow as generatedShadow, duration as generatedDuration, ease as generatedEase, spacing as generatedSpacing } from './tokens.generated.js';
 
 export const color = {
   accentNormal: generated.accentNormal,
@@ -29,6 +29,10 @@ export const color = {
   layerInverse: generated.layerInverse,
   labelAssistive: generated.labelAssistive,
   stateError: generated.stateError,
+  stateSuccess: generated.stateSuccess,
+  stateWarning: generated.stateWarning,
+  stateInfo: generated.stateInfo,
+  stateNew: generated.stateNew,
   staticWhite: generated.staticWhite,
   actionNormal: generated.actionNormal,
   actionStrong: generated.actionStrong,
@@ -48,8 +52,12 @@ export const color = {
    */
   subFill: 'var(--color-format-word-hover, #d9eaff)',
   subFillHover: 'var(--color-format-word-pressed, #bbd8fd)',
-  /** Toast success — 정본에 범용 success 토큰이 없다(포맷 색은 맥락 전용이라 못 빌린다) */
-  toastSuccess: 'var(--color-state-success, #51b41b)',
+  /**
+   * Toast success 아이콘 — 어두운 토스트 면(layer/inverse) 위에 놓여 라이트에서도 밝은 초록(po_green/50)을 쓴다.
+   * 피그마 Toast(type=success) 가 팔레트를 직접 참조한다. state-success 의 라이트 값(po_green/60)은
+   * 밝은 바탕용이라 여기 쓰면 피그마와 어긋나고 대비도 떨어진다(2026-10-26 확인).
+   */
+  toastSuccess: 'var(--primitive-po-green-50, #51b41b)',
   labelDisabled: 'var(--color-label-disabled, #aeafb0)', // 문서상 --label/disabled
 } as const;
 
@@ -62,6 +70,13 @@ export const radius = {
   xl: generatedRadius.xl,
   full: generatedRadius.full,
 } as const;
+
+/**
+ * 컨트롤 모서리 — 높이로 정한다(2026-11-02). 48 이상 md(12) · 32 이상 sm(8) · 그 아래 xs(6).
+ * Button · InputField · Select 가 이 함수 하나를 같이 쓴다 — 같은 줄에 선 버튼과 입력칸의 모서리가 따로 놀지 않게
+ * (전에는 입력칸 · 선택 목록 52 만 8 이라, 12 인 48 · Button 과 어긋났다).
+ */
+export const controlRadius = (height: number) => (height >= 48 ? radius.md : height >= 32 ? radius.sm : radius.xs);
 
 /**
  * 그림자 — elevation 4티어(sm·md·lg·xl). 티어 밖 형태(popup 의 popover, segment 의 outlined,
@@ -80,6 +95,13 @@ export const shadow = {
  * tooltip 의 FADE_IN/OUT 처럼 CSS·JS 가 같은 숫자를 공유해야 하는 곳은
  * 숫자 리터럴을 유지하고 주석으로 토큰 대응만 남긴다.
  */
+/**
+ * 간격 — 4px 기본 단위 스케일(2026-10-26 노출). Stack·Inline 의 `gap` 처럼 **토큰 이름으로만**
+ * 간격을 받는 컴포넌트가 쓴다 — 임의 px 를 받지 않아 화면마다 간격이 흩어지지 않는다.
+ */
+export const spacing = generatedSpacing;
+export type SpacingToken = keyof typeof generatedSpacing;
+
 export const motion = {
   durationInstant: generatedDuration.instant,
   durationFast: generatedDuration.fast,
@@ -95,6 +117,8 @@ export const font = {
   family: typography.body2FontFamily,
 
   /** 역할별 크기 — Figma 의 font-size/{lg,md,sm,xs} 와 1:1 대응한다 */
+  heading2Size: typography.heading2FontSize,
+  heading3Size: typography.heading3FontSize,
   heading4Size: typography.heading4FontSize,
   body1Size: typography.body1FontSize,
   body2Size: typography.body2FontSize,
@@ -102,6 +126,10 @@ export const font = {
   caption1Size: typography.caption1FontSize,
 
   /** 역할별 줄높이 — 크기와 짝으로 쓴다(body2 1.5 · caption1 1.3) */
+  heading2LineHeight: typography.heading2LineHeight,
+  body1LineHeight: typography.body1LineHeight,
+  heading3LineHeight: typography.heading3LineHeight,
   body2LineHeight: typography.body2LineHeight,
+  body3LineHeight: typography.body3LineHeight,
   caption1LineHeight: typography.caption1LineHeight,
 } as const;

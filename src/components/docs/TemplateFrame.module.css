@@ -1,0 +1,72 @@
+/* 템플릿 미리보기 — 상세 페이지(폭 · 상태 전환)와 목록 썸네일 */
+
+.preview {
+  margin: var(--spacing-lg) 0 var(--spacing-2xl);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--spacing-2xs);
+  margin-bottom: var(--spacing-xs);
+}
+
+.barEnd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-2xs) var(--spacing-sm);
+  /* 상태 고르기가 길면(완료 · 오류 4가지) '새 창에서 보기' 가 다음 줄로 — 오른쪽에서 잘리던 문제(2026-11-02 모바일 검수) */
+  min-width: 0;
+  max-width: 100%;
+}
+
+.open {
+  font-size: var(--font-size-sm);
+  color: var(--color-label-alternative);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.open:hover {
+  color: var(--color-label-normal);
+}
+
+/* 무대 — 화면이 칸보다 좁으면(태블릿 · 모바일) 가운데 */
+.stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-fill-neutral);
+  display: flex;
+  justify-content: center;
+}
+
+.frame {
+  flex: none;
+  border: 0;
+  transform-origin: top center;
+  background: var(--color-background-base);
+  box-shadow: 0 0 0 1px var(--color-line-neutral);
+}
+
+.thumb {
+  position: relative;
+  overflow: hidden;
+  /* 폭을 재기 전(첫 화면)에도 자리를 잡아 Skeleton 이 보이게 */
+  aspect-ratio: 1280 / 800;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.thumb .frame {
+  box-shadow: none;
+  transition: opacity var(--duration-normal) var(--ease-in-out);
+}
+
+.thumbLoading {
+  position: absolute;
+  inset: 0;
+}

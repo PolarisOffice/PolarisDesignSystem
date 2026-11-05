@@ -7,6 +7,7 @@
  */
 
 import { COMPONENT_GROUPS } from './components-catalog';
+import { TEMPLATES } from '@/templates/templates.data';
 import { isNew } from './changelog';
 import { IS_EMBED } from '@/lib/basePath';
 import { IS_HOSTED, HOSTED_KIT_TITLE } from '@/lib/hosting';
@@ -30,7 +31,7 @@ export interface TopNavItem {
 }
 
 /**
- * 상단 GNB — 섹션 4개(Wanted Montage 와 같은 수).
+ * 상단 GNB — 섹션 5개(2026-10-29 Templates 추가 전까지는 Wanted Montage 와 같은 4개).
  *
  * 2026-09-18: Docs 한 덩어리 안에 파운데이션·컴포넌트가 함께 들어 있던 구조를
  * **섹션별 탭**으로 쪼갰다. 사이드바도 탭마다 갈라지므로 한 화면에 27행이 쏟아지던
@@ -46,6 +47,8 @@ export const TOP_NAV: TopNavItem[] = [
   { text: 'Getting started', link: '/', isActive: (p) => p === '/' || p === '/terms' || p === '/changelog' },
   { text: 'Foundation', link: '/foundation', isActive: (p) => p.startsWith('/foundation') || p.startsWith('/brand') },
   { text: 'Component', link: '/components', isActive: (p) => p.startsWith('/components') },
+  // 2026-10-29: 부품(Component) 다음에 조합(Templates) — 화면 한 장 템플릿. 이로써 Montage 보다 하나 많은 5개
+  { text: 'Templates', link: '/templates', isActive: (p) => p.startsWith('/templates') },
   {
     text: 'AI Integration',
     link: '/ai',
@@ -84,6 +87,7 @@ export const FOUNDATION_LINKS: NavNode[] = [
   { text: 'UX Writing', link: '/foundation/writing' },
   { text: 'Spacing', link: '/foundation/spacing' },
   { text: 'Grid', link: '/foundation/grid' },
+  // 2026-10-29: 'Layout'(2026-10-26 신설)은 없앴다 — 자리별 값은 Spacing·Typography·Grid 표, 화면 틀은 GNB·LNB 문서
   { text: 'Radius', link: '/foundation/radius' },
   { text: 'Elevation', link: '/foundation/elevation' },
   { text: 'Motion', link: '/foundation/motion' },
@@ -119,6 +123,12 @@ const COMPONENT_SIDEBAR: NavNode[] = [
 ];
 
 
+/** 화면 템플릿 — Overview(목록) + 템플릿들. 목록 · 상세 · 미리보기가 같은 데이터(templates.data.ts)를 읽는다 */
+const TEMPLATE_SIDEBAR: NavNode[] = [
+  { text: 'Overview', link: '/templates' },
+  { text: 'Templates', items: TEMPLATES.map((t) => ({ text: t.name, link: `/templates/${t.slug}` })) },
+];
+
 /**
  * AI Integration 은 원본대로 **별도 페이지**다 — 좌측 사이드바에 같이 나오지 않는다
  * (2026-08-25: 한 번 MAIN_SIDEBAR 에 합쳤다가 "페이지 다시 따로 분리해" 피드백으로 원복).
@@ -146,6 +156,7 @@ const SIDEBARS: { prefix: string; nodes: NavNode[] }[] = [
   { prefix: '/ai', nodes: AI_SIDEBAR },
   { prefix: '/kit', nodes: AI_SIDEBAR },
   { prefix: '/components', nodes: COMPONENT_SIDEBAR },
+  { prefix: '/templates', nodes: TEMPLATE_SIDEBAR },
   { prefix: '/foundation', nodes: FOUNDATION_SIDEBAR },
   // 로고 에셋은 파운데이션 탭 소속 — /brand/logo 에서도 같은 사이드바가 떠야 자리를 잃지 않는다
   { prefix: '/brand', nodes: FOUNDATION_SIDEBAR },

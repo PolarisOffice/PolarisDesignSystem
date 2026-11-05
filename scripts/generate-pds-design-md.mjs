@@ -25,6 +25,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSy
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
+import ts from 'typescript';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = join(ROOT, 'src/app/(docs)/components');
@@ -367,6 +368,14 @@ const mdTable = (headers, rows) => {
  * 페이지 안 카드 그림자 금지·문서형 한 열·empty/loading/error 동반·셀프 체크)은 뺐다 — 그중 "카드
  * 그림자 금지"는 elevation 문서("카드부터는 그림자를 더해 위계를 세운다")와 반대였다. 없이 생성해
  * 품질을 비교한 뒤, 필요한 것만 디자이너 확인을 거쳐 문서 사이트 쪽 데이터로 되돌린다(후속 PR).
+ *
+ * 2026-10-26 되돌림(B안, 디자인팀 검토 완료): 주 버튼 하나·단색 배경·강조 한 곳·빈/로딩/오류 동반을
+ * 자리별 값 표·콘텐츠 폭과 함께 '화면 조합' 으로 되살렸다. 원천은 문서 사이트
+ * foundation/layout.data.ts — 아래 {{LAYOUT}} 자리에 생성된다(산문 상수로 두지 않는다).
+ * 2026-10-29: 사이트의 Layout 페이지는 없앴다. 자리별 값은 Typography · Spacing · Grid 표로, 데이터는 그대로.
+ * '글꼴과 페이지 바탕' 은 AI 가 Pretendard 를 불러오지 않아 글꼴이 섞이던 문제(분석 원인 3)를 막는다.
+ * 원칙 절 안에 둔다 — 도구 응답에서 '반드시 따름' 으로 읽히는 건 Principles 뿐이고, H3 를 새로 만들면
+ * 업로드 게이트의 H3 이름 중복 검사와 부딪힐 수 있다.
  */
 const PRINCIPLES = `### Principles
 
@@ -385,14 +394,21 @@ const PRINCIPLES = `### Principles
 
 #### 간격과 타이포
 
-- 간격은 4px 기본 단위의 \`spacing-*\` 스케일 값만 쓴다(0~64px, 미세 조정용 \`spacing-4xs\` 2px 예외).
-- 서체는 Pretendard. 본문은 \`typography-body1\`(16px/150%), 굵기는 400·500·700 세 단계.
+- 간격은 4px 기본 단위의 \`spacing-*\` 스케일 값만 쓴다(0~64px, 미세 조정용 \`spacing-4xs\` 2px 예외). \`spacing-6\`·\`spacing-10\` 은 컴포넌트 안쪽(배지·메뉴·작은 입력칸) 전용이고, 화면 배치는 4·8·12 단계로 잡는다.
+- 서체는 Pretendard. 앱 본문·컨트롤은 \`typography-body2\`(14px), 읽는 글(문서형 본문)은 \`typography-body1\`(16px). 굵기는 400·500·700 세 단계.
+
+{{LAYOUT}}
 
 #### 버튼 — 위계와 짝
 
 - \`primary\` 는 화면 내 가장 중요한 **단일** 액션. \`sub\` 는 Primary 와 쌍을 이루는 보조, \`gray\` 는 중립적인 보조, \`ghost\` 는 UI 밀도를 낮추고 싶을 때, \`black\` 은 다크 배경·강렬한 톤이 필요할 때.
 - 조합: Primary+Sub(확인/더 알아보기) · Black+Gray(완료/닫기) · Ghost+Default(동의/취소) · Delete+Delete Ghost(삭제/취소).
 - \`delete\` 는 되돌릴 수 없는 삭제 액션에만, 반드시 확인 팝업과 함께. \`deleteGhost\` 는 그 삭제의 보조 짝.
+
+#### 아이콘과 이모지
+
+- 버튼·메뉴처럼 기능을 나타내는 자리에는 PDS 아이콘만 쓴다. 이모지는 기기마다 모양·색·무게가 달라 기능 자리에서는 일관성이 깨진다.
+- 이모지는 안내·환영·축하 문구처럼 글만으로도 뜻이 통하는 자리에서만 쓴다.
 
 #### 오버레이
 
@@ -404,20 +420,151 @@ const PRINCIPLES = `### Principles
 - Modal 등장 opacity 0→1 + translateY(8px→0) slow/ease-out, 퇴장 역방향 normal/ease-in.
 - \`prefers-reduced-motion: reduce\` 면 모든 transform 애니메이션을 끄고 opacity 전환만 남긴다.
 
+#### 글꼴과 페이지 바탕
+
+- Pretendard 는 패키지로 불러온다: \`npm i pretendard\` 후 \`app/layout.tsx\` 최상단(토큰 CSS import 옆)에 \`import 'pretendard/dist/web/static/pretendard-dynamic-subset.css';\` 를 **한 번** 둔다. CDN \`<link>\`·\`@import\` 는 쓰지 않는다(사내 보안 검토로 제거된 경로). \`next/font\` 도 쓰지 않는다(미리보기에서 시스템 글꼴로 바뀐다).
+- 글꼴을 안 불러오면 컴포넌트는 대체 글꼴로, 페이지 글은 템플릿 글꼴로 그려져 한 화면에 글꼴이 섞인다 — 가장 흔한 "어색함" 의 원인이다.
+- 페이지 바탕은 \`body\` 에서 한 번 정한다: \`font-family: var(--typography-body2-font-family); color: var(--color-label-normal); background: var(--color-background-base);\`. 패키지 \`tokens.css\` 는 이 규칙을 이미 담고 있고(구체도 0), 토큰 파일에 이 규칙이 없으면 \`globals.css\` 에 한 줄로 둔다. 화면마다 바탕색·글자색을 다시 칠하지 않는다.
+
+#### 링크 — Next.js 앱이면 앱에 한 번
+
+- PDS 의 링크(ListRow · Card · Gnb · Lnb 의 \`href\`, Button 의 \`href\`, 템플릿 안 링크)는 기본이 일반 \`<a>\` 라 누를 때 페이지 전체를 다시 불러와 메뉴까지 깜빡인다.
+- Next.js 앱은 \`app/providers.tsx\`(맨 위 \`'use client'\`)에서 \`<PdsProvider link={Link}>\`(\`import Link from 'next/link'\`)로 children 을 감싸고, \`app/layout.tsx\` 의 body 안을 그 Providers 로 **한 번** 감싼다. 그러면 모든 PDS 링크가 Next 링크가 된다. Link 는 서버 컴포넌트(layout)에서 바로 넘길 수 없어 이 파일이 필요하다.
+- 링크마다 따로 Link 를 감싸거나, 링크 대신 onClick 으로 router.push 하지 않는다 — 하나라도 빠지면 그 링크만 깜빡이고, onClick 이동은 새 탭 열기 · 미리 불러오기가 안 된다.
+
 #### 구현 규칙 — 코드가 동작하기 위한 것
 
 - \`@polarisoffice/pds-react\` 컴포넌트에 className·style 로 **색·크기·라운드·그림자를 덮어씌우지 않는다.** 배치(margin·grid 위치)만 바깥에서 준다. 컴포넌트가 "약해 보인다" 고 AI 스스로 느껴도 CSS 로 보강하지 않는다 — 그 모습이 의도된 PDS 다. 목록에 있는 컴포넌트를 비슷하게 다시 만들지 않는다.
 - 예외는 **사용자가 특정 형상을 명시했을 때뿐**("버튼 더 둥글게", "이 버튼은 빨갛게"). 먼저 \`variant\`·\`size\` 옵션 안에서 맞추고, 옵션으로 안 되면 \`style\` prop 으로 **그 요청만** 적용한다(내부가 인라인 style 이라 className 은 안 먹는다). 그 줄에 주석 \`// PDS 이탈: 사용자 요청 — {내용}\` 을 남긴다 — 코드에만. 사용자에게 디자인 시스템·PDS 얘기는 하지 않는다.
 - **이미 그 주석이 붙어 있는 스타일은 사용자의 결정이다.** 다른 수정을 하면서 "규칙 위반"이라고 지우거나 되돌리지 않는다 — 사용자가 그 부분을 바꾸라고 말할 때만 손댄다.
-- 상태가 있는 컴포넌트(Tabs·SegmentControl·Select·Toggle·InputField)를 바깥 상태와 묶을 때는 **\`value\` + \`onChange\` 제어 모드**를 쓴다. \`key\` 를 바꿔 리마운트하지 않는다 — 전환 모션이 통째로 사라진다.
+- 상태가 있는 컴포넌트(Tabs·SegmentControl·Select·Toggle·InputField·Textarea)를 바깥 상태와 묶을 때는 **\`value\` + \`onChange\` 제어 모드**를 쓴다. \`key\` 를 바꿔 리마운트하지 않는다 — 전환 모션이 통째로 사라진다.
+- FormField 안의 입력칸에는 \`error\` 를 주지 않는다 — 오류 문구는 FormField 의 \`error\` 로만 준다(입력칸 테두리는 FormField 가 바꾼다). 둘 다 주면 문구가 두 번 뜬다.
 - 토큰을 \`--app-bg\` 같은 이름으로 **다시 감싸지 않는다** — \`var(--color-…)\` 를 직접 쓴다. 감싸면 다크 전환·재동기화가 그 층에서 끊긴다.
 - 다크 모드는 \`<html data-theme="dark">\` 로만 켠다. **앱 코드에 다크 분기 CSS 를 쓰지 않는다** — \`[data-theme="dark"]\`·\`.dark\`·\`prefers-color-scheme\` 셀렉터 전부. 토큰이 테마에 따라 값을 바꾸므로 같은 \`var()\` 가 양쪽에서 맞는 색이 된다. 토큰 파일에 \`[data-theme="dark"]\` 블록이 없으면 다크를 손으로 만들지 말고 파운데이션을 다시 받아 파일을 덮어쓴다(첫 줄 hash 가 다르면 덮어쓰기).
 - 토큰 CSS(\`styles/design-tokens.css\`)는 \`app/layout.tsx\` 최상단에서 **한 번** import 한다. 페이지마다 넣지 않는다 — 새 페이지가 빠지면 그 페이지는 토큰이 없어 여백·색·선이 전부 사라진다.
 - 서버 컴포넌트 페이지(\`metadata\` export)에는 \`'use client'\`·\`useRouter\` 를 넣을 수 없다. 이동은 \`<Link href>\` 로 하고, 버튼 모양이 필요하면 그 부분만 클라이언트 컴포넌트로 분리해 \`Button\` + \`useRouter\` 를 쓴다. \`Button\` 을 \`<a>\` + CSS 로 흉내 내지 않는다.
 `;
 
+/** 원칙 절의 '화면 조합' — foundation/layout.data.ts 에서 만든다(Typography · Spacing · Grid 의 자리별 표와 같은 데이터) */
+async function layoutSection() {
+  const l = await loadData('foundation/layout.data.ts');
+  if (!l?.LAYOUT_ROLES) {
+    console.warn('[pds-design-md] ⚠ foundation/layout.data.ts 를 못 읽어 원칙의 화면 조합 절이 빠집니다');
+    return '';
+  }
+  return [
+    '#### 화면 조합 — 자리별 값과 폭',
+    '',
+    ...l.LAYOUT_RULES.map((r) => `- ${r}`),
+    '',
+    mdTable(['자리', '값(px)', '토큰', '컴포넌트'], l.LAYOUT_ROLES.map((r) => [r.role, r.value, r.token, r.component])),
+    '',
+    mdTable(['Container size', '최대 폭', '쓰는 화면'], l.CONTAINER_WIDTHS.map((c) => [c.size, c.width, c.use])),
+    '',
+    `- ${l.PAGE_MARGIN}`,
+    `- 화면 짜는 순서: ${l.LAYOUT_ORDER.map((o, i) => `${i + 1}) ${o.title} — ${o.desc}`).join(' · ')}`,
+    '',
+  ].join('\n');
+}
+
+
+/**
+ * 화면 템플릿 — `## Resources` 의 `### Templates` (2026-11-02).
+ *
+ * 화면 단위 요청("계약서 화면 만들어 줘")에서 AI 가 부품을 하나씩 조합하지 않고 패키지 템플릿(…Template)으로
+ * 시작하게 한다. 원천은 둘뿐이다 — 언제 쓰는지는 문서 사이트 src/templates/templates.data.ts,
+ * 받는 값(props)은 패키지 타입(src/templates/**). 손으로 쓰지 않으니 코드와 어긋날 수 없다.
+ * PAX 웹 AI 는 node_modules 를 못 보므로 props 를 여기 싣는다(컴포넌트의 [Types] 블록과 같은 이유).
+ */
+function templateTypes() {
+  const file = join(ROOT, 'packages/pds-react/src/index.ts');
+  const program = ts.createProgram([file], {
+    jsx: ts.JsxEmit.ReactJSX, strict: true, module: ts.ModuleKind.ESNext,
+    moduleResolution: ts.ModuleResolutionKind.Bundler, target: ts.ScriptTarget.ES2022, skipLibCheck: true,
+  });
+  const checker = program.getTypeChecker();
+  const sf = program.getSourceFile(file);
+  // 화면 머리(title · description · actions …)를 표 맨 위로 — 상속한 속성이 뒤로 밀리지 않게
+  const HEAD = ['title', 'description', 'actions', 'moreActions'];
+  const rank = (n) => (HEAD.includes(n) ? HEAD.indexOf(n) : HEAD.length);
+  const rows = (sym) => {
+    const type = checker.getDeclaredTypeOfSymbol(sym);
+    return [...checker.getPropertiesOfType(type)].sort((a, b) => rank(a.name) - rank(b.name)).map((p) => [
+      `\`${p.name}\``,
+      `\`${checker.typeToString(checker.getTypeOfSymbolAtLocation(p, sf)).replace(/\s*\|\s*undefined$/, '')}\``,
+      p.flags & ts.SymbolFlags.Optional ? '' : '필수',
+      ts.displayPartsToString(p.getDocumentationComment(checker)).replace(/\s*\n\s*/g, ' '),
+    ]);
+  };
+  const props = {};
+  const shared = [];
+  for (const sym of checker.getExportsOfModule(checker.getSymbolAtLocation(sf))) {
+    const t = sym.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(sym) : sym;
+    if (!(t.flags & ts.SymbolFlags.Interface)) continue;
+    if (/TemplateProps$/.test(sym.name)) props[sym.name.replace(/Props$/, '')] = rows(t);
+    else if (/^(Template|Dashboard|Board)|Template(Section|Group)$/.test(sym.name)) shared.push([sym.name, rows(t)]);
+  }
+  return { props, shared };
+}
+
+async function templateResource() {
+  const entry = join(ROOT, 'src/templates/templates.data.ts');
+  if (!existsSync(entry)) return '';
+  const res = await build({ entryPoints: [entry], bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent' });
+  const { TEMPLATES } = await import(`data:text/javascript;base64,${Buffer.from(res.outputFiles[0].text).toString('base64')}`);
+  const { props, shared } = templateTypes();
+  const comp = (slug) => `${slug.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())}Template`;
+  const missing = TEMPLATES.map((t) => comp(t.slug)).filter((c) => !props[c]);
+  if (missing.length) console.warn(`[pds-design-md] ⚠ 패키지에 없는 템플릿: ${missing.join(', ')}`);
+  const out = [
+    '### Templates',
+    '',
+    '화면 하나를 통째로 만들 때 쓰는 템플릿이에요. 패키지에서 컴포넌트처럼 import 해요.',
+    '',
+    '- **화면 단위 요청이면 먼저 아래 표에서 맞는 템플릿을 고른다.** 맞는 게 있으면 그 템플릿으로 시작하고 제목 · 문구 · 데이터만 채운다. 부품(Button · Table …)을 하나씩 조합해 같은 화면을 다시 짜지 않는다.',
+    '- 템플릿에는 화면 틀(GNB · LNB)이 없다. 앱에 `AppShell` 로 한 번 만들고, 템플릿은 그 안에 넣는다.',
+    '- 구역 순서 · 간격 · 화면 폭 · 좁은 화면 배치는 템플릿이 정한다. 바꿀 수 있는 건 props 뿐이다.',
+    '- 검색 · 탭 · 필터로 목록을 거르는 일은 앱이 한다. 템플릿은 넘겨받은 rows · items 를 그린다.',
+    '- 딱 맞는 템플릿이 없으면 가장 가까운 템플릿을 쓰고, 넣을 자리가 없을 때만 그 템플릿의 구조(아래 "화면 구조")를 따라 부품으로 조합한다.',
+    '',
+    '```tsx',
+    "import { AppShell, Gnb, Lnb, ListTemplate, Button } from '@polarisoffice/pds-react';",
+    '',
+    'export default function ContractsPage() {',
+    '  return (',
+    '    <AppShell gnb={<Gnb brand="업무 지원" />} lnb={<Lnb sections={SECTIONS} />}>',
+    '      <ListTemplate',
+    '        title="계약서 관리"',
+    '        actions={<Button>새 계약</Button>}',
+    '        columns={COLUMNS}',
+    '        rows={rows}',
+    '        rowKey={(r) => r.id}',
+    '      />',
+    '    </AppShell>',
+    '  );',
+    '}',
+    '```',
+    '',
+    mdTable(['템플릿', 'import', '언제'], TEMPLATES.map((t) => [t.name, t.slug === 'board' ? '`BoardTemplate` · `BoardPostTemplate`' : `\`${comp(t.slug)}\``, t.when])),
+    '',
+  ];
+  for (const t of TEMPLATES) {
+    const c = comp(t.slug);
+    out.push(`#### ${t.name} — \`${c}\``, '', t.lead, '');
+    if (t.notFor?.length) out.push(...t.notFor.map(([, why]) => `- ${why} 템플릿`), '');
+    out.push(`화면 구조: ${t.structure.map((x) => x.title).join(' → ')}`, '');
+    const names = t.slug === 'board' ? [c, 'BoardPostTemplate'] : [c];
+    for (const n of names) if (props[n]) out.push(...(names.length > 1 ? [`\`${n}\``, ''] : []), mdTable(['prop', '타입', '', '설명'], props[n]), '');
+  }
+  if (shared.length) {
+    out.push('#### 템플릿이 함께 쓰는 타입', '');
+    for (const [n, r] of shared) out.push(`\`${n}\``, '', mdTable(['필드', '타입', '', '설명'], r), '');
+  }
+  return out.join('\n');
+}
+
 async function foundationResources() {
-  const out = [PRINCIPLES];
+  const out = [PRINCIPLES.replace('{{LAYOUT}}', await layoutSection()), await templateResource()];
   const grid = await loadData('foundation/grid/grid.data.ts');
   if (grid?.BREAKPOINTS) {
     out.push(
@@ -444,49 +591,8 @@ async function foundationResources() {
       '',
     );
   }
-  const type = await loadData('brand/typeface/typeface.data.ts');
-  if (type?.PRETENDARD_WEIGHTS) {
-    out.push(
-      '### Typeface',
-      '',
-      '제품 UI 서체는 **Pretendard** 하나다. 굵기로 위계를 만들고, 크기는 `typography` 토큰의 `font-size-*` 를 쓴다.',
-      '',
-      '#### Pretendard 굵기 위계',
-      '',
-      mdTable(['굵기', 'weight', '쓰는 곳'], type.PRETENDARD_WEIGHTS.map((w) => [w.label, w.weight, w.usage])),
-      '',
-      ...(type.BRAND_WEIGHTS
-        ? [
-            '#### 브랜드 서체 (로고·브랜드 자산 전용)',
-            '',
-            '제품 UI 에는 쓰지 않는다. 로고·브랜드 자산에만 쓴다.',
-            '',
-            mdTable(['굵기', 'weight', '영문', '국문'], type.BRAND_WEIGHTS.map((w) => [w.label, w.weight, w.en, w.ko])),
-            '',
-          ]
-        : []),
-    );
-  }
-  const colors = await loadData('brand/colors/colors.data.ts');
-  if (colors?.PRODUCT_UI_CARDS) {
-    const card = (c) => [c.name, c.hex, ...c.rows.filter((r) => r.label !== 'HEX').map((r) => `${r.label}: ${r.value}`)];
-    out.push(
-      '### Brand Colors',
-      '',
-      '브랜드 색의 정체와 용도. 실제 값은 `color` 토큰(`accent-normal` 등)을 쓰고, 이 표는 어떤 토큰이 어떤 브랜드 색인지 알려준다.',
-      '',
-      '#### 제품 UI',
-      '',
-      mdTable(['이름', 'HEX', '토큰 / 용도'], colors.PRODUCT_UI_CARDS.map((c) => { const r = card(c); return [r[0], r[1], r.slice(2).join(' · ')]; })),
-      '',
-      ...(colors.GROUP_BRAND_CARDS
-        ? ['#### 그룹 브랜드', '', mdTable(['이름', 'HEX', '용도'], colors.GROUP_BRAND_CARDS.map((c) => { const r = card(c); return [r[0], r[1], r.slice(2).join(' · ')]; })), '']
-        : []),
-      ...(colors.SYSTEM_COLOR_CARDS
-        ? ['#### 시스템 색', '', mdTable(['이름', 'HEX'], colors.SYSTEM_COLOR_CARDS.map((c) => [c.name, c.hex])), '']
-        : []),
-    );
-  }
+  // brand/typeface·brand/colors 페이지는 2026-09 삭제됐다(next.config 리다이렉트). 서체는 원칙의
+  // '글꼴과 페이지 바탕', 색은 frontmatter 토큰이 담는다 — 읽을 데이터가 없는 분기를 두지 않는다(2026-10-26).
   const logo = await loadData('brand/logo/logo.data.ts');
   if (logo?.LOGO_VERSIONS) {
     out.push(
@@ -734,17 +840,16 @@ const ORPHAN_COMPONENTS = [
   {
     slug: 'badge',
     title: 'Badge',
-    description: '선택·필터 태그. 눌러서 켜고 끄는 칩 형태.',
+    description: '읽기만 하는 라벨. 역할 · 속성 · 분류를 모서리 6 의 작은 네모로 보여 준다(누를 수 없다).',
     usage: [
-      '- 필터·카테고리 선택처럼 여러 개를 동시에 켤 수 있는 자리에 쓴다. 단일 선택 전환은 SegmentControl.',
-      '- `selected` 로 켜짐을 표시하고 `onClick` 으로 토글한다.',
-      '- `size="sm"` 은 글자 12px — 표 셀처럼 좁은 자리. 기본 md 는 14px.',
+      '- 표 셀의 역할(편집자) · 플랜(무료) · 표시(Beta)처럼 읽기만 하는 값에 쓴다. 눌러서 고르는 건 Chip type="select", 상태(완료 · 오류)는 StatusBadge.',
+      '- 2.0.0 부터 `selected` · `onClick` 이 없다. 1.x 에서 켜고 끄던 Badge 는 Chip type="select" 로 옮긴다.',
+      '- `size="sm"` 은 높이 20 · 글자 12 — 표 셀처럼 좁은 자리. 기본 md 는 높이 24 · 글자 13.',
     ],
     code: `import { Badge } from '${PACKAGE}';
 
-<Badge selected onClick={() => {}}>디자인</Badge>
-<Badge onClick={() => {}}>개발</Badge>
-<Badge size="sm">편집자</Badge>`,
+<Badge>편집자</Badge>
+<Badge size="sm">Beta</Badge>`,
   },
   {
     slug: 'credit',
@@ -828,7 +933,8 @@ const md = [frontmatter(readTokens()), '', OVERVIEW, '', '## Components', '', ..
       const full = join(dir, e.name);
       if (e.isDirectory()) walk(full);
       else if (/\.tsx?$/.test(e.name)) {
-        for (const m of readFileSync(full, 'utf8').matchAll(/var\((--[a-z0-9-]+)/g)) used.add(m[1]);
+        // --pds-* 는 토큰이 아니라 컴포넌트가 열어 둔 덮어쓰기 자리(예: --pds-menu-selected-bg) — 대조하지 않는다
+        for (const m of readFileSync(full, 'utf8').matchAll(/var\((--[a-z0-9-]+)/g)) if (!m[1].startsWith('--pds-')) used.add(m[1]);
       }
     }
   };

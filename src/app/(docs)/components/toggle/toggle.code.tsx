@@ -32,6 +32,22 @@ export const EXAMPLES: CodeExampleSpec[] = [
     ),
   },
   {
+    id: 'tone',
+    title: 'AI 색',
+    desc: 'AI 기능을 켜고 끌 때만 tone="ai" 로 보라색을 써요. Checkbox 의 tone 과 같아요.',
+    previewName: 'Toggle',
+    code: `${IMPORT}
+
+<Toggle tone="ai" checked aria-label="AI 요약" />`,
+    preview: (
+      <DemoRow gap="wide">
+        <DemoCol label="ai">
+          <Toggle tone="ai" defaultChecked aria-label="AI 요약" />
+        </DemoCol>
+      </DemoRow>
+    ),
+  },
+  {
     id: 'size',
     title: 'Size',
     desc: `md · sm 두 단계. ${TOGGLE_SIZES.map((t) => `${t.size}(${t.width}×${t.height})`).join(' · ')}`,

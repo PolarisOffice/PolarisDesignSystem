@@ -14,8 +14,9 @@
 
 - **Variant** — Primary 는 최상단 메인 네비게이션, Secondary 는 섹션 안 서브 카테고리예요.
 - **Layout** — Fill 은 3–5개 균등 분할, Hug 는 6개 이상이거나 레이블 길이가 제각각일 때.
-- **Size** — Medium 44px · Small 40px.
+- **Size** — medium 48 · small 40. 표 위에서 상태로 범위를 나눌 때는 small.
 - **Controlled** — 선택 탭 하단 인디케이터는 150ms(duration-fast)로 슬라이드해요.
+- **Count** — 목록·표 위에서 상태로 범위를 나눌 때 레이블 옆에 숫자를 붙여요. Secondary 와 함께 써요.
 - **Disabled** — Tabs 의 Disabled 는 투명도 35% 예요.
 
 **권장**
@@ -23,11 +24,12 @@
 - 최상단 메인 네비게이션은 Primary
 - 섹션 안 서브 카테고리는 Secondary
 - 2 depth 면 Primary 아래 Secondary
+- 목록·표 위에서 상태로 범위를 나눌 때는 Secondary Small 에 숫자를 붙여요
 
 **피하기**
 
 - 같은 계층에 Primary 와 Secondary 혼용
-- 드롭다운·필터 대신 탭 쓰기
+- 여러 조건을 겹쳐 거는 필터를 탭으로 만들기(Chip·Select 몫)
 - 페이지 간 이동(네비게이션 몫)
 
 ## 예제

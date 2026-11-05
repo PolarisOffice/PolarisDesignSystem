@@ -146,7 +146,8 @@ export function PaginationDemo() {
   const [pageSize, setPageSize] = useState(5);
   const rows = MEMBERS.slice((page - 1) * pageSize, page * pageSize);
   return (
-    <div>
+    // 폭 100% — 없으면 표의 최소 폭만큼 늘어나 좁은 화면에서 번호 줄이 밖으로 밀린다
+    <div style={{ width: '100%' }}>
       <Table<Member> aria-label="구성원" rowKey={(r) => r.id} columns={MEMBER_COLUMNS} rows={rows} />
       <div style={{ marginTop: 12 }}>
         <Pagination
@@ -261,9 +262,9 @@ export function PaginationPreview() {
       <Table<Member> columns={MEMBER_COLUMNS} rows={MEMBERS.slice(0, 3)} />
       <div style={{ marginTop: 12 }}>
         <Pagination
-          page={1}
+          page={47}
           pageSize={3}
-          total={MEMBERS.length}
+          total={300}
           onPageChange={noop}
           pageSizeOptions={[3, 10]}
           onPageSizeChange={noop}

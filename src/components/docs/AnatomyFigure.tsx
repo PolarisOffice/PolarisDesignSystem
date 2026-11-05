@@ -20,6 +20,10 @@ interface Marker {
   n: string;
   /** 배지 중심 x (겹침 회피 후) */
   bx: number;
+  /** 배지 중심 y — 위 배치는 BADGE_R 고정, 옆 배치는 파트 높이(겹침 회피 후) */
+  by: number;
+  /** 배지가 사는 곳 — 위(t) · 왼쪽(l) · 오른쪽(r) */
+  side: 't' | 'l' | 'r';
   /** 파트 상단 점 좌표 */
   dx: number;
   dy: number;
@@ -28,6 +32,7 @@ interface Marker {
 const BADGE_R = 12;
 const BADGE_GAP = 30; // 배지 간 최소 간격
 const TOP_SPACE = 48; // 콜아웃이 사는 위 여백
+const SIDE_SPACE = 56; // 옆 배치일 때 콜아웃이 사는 좌우 여백
 
 /**
  * 실물 컴포넌트 기반 Anatomy 도해 (2026-08-19 고도화).
@@ -49,9 +54,15 @@ const TOP_SPACE = 48; // 콜아웃이 사는 위 여백
 export default function AnatomyFigure({
   parts,
   scale = 1,
+  layout = 'top',
   children,
 }: {
   parts: AnatomyFigurePart[];
+  /**
+   * 번호를 어디에 세울지 — 기본 'top'(위 한 줄). 세로로 긴 견본(Card 처럼 파트가 위아래로 쌓임)은
+   * 'side' — 번호를 견본 왼쪽(anchor 'right' 파트는 오른쪽)에 파트 높이대로 세우고 리더선을 가로로 긋는다.
+   */
+  layout?: 'top' | 'side';
   /**
    * 견본 확대 배율 — 작은 컴포넌트(토글 35px 등)는 원촌으로는 콜아웃이 비좁아
    * 무엇을 가리키는지 모호해진다. zoom 이라 레이아웃·실측이 같이 확대된다.
@@ -80,19 +91,21 @@ export default function AnatomyFigure({
     // zoom 이 걸린 box 의 rect 는 엔진마다 다르다(구 WebKit·iOS 18 은 zoom 으로 나눈 값을 준다) —
     // 그걸로 폭을 재면 배율을 걸 때마다 다시 줄여서 견본이 점처럼 작아진다.
     const base = stage.getBoundingClientRect();
-    const natural = base.width / fit;
+    // 옆 배치는 stage 좌우 패딩(배지 자리)이 zoom 밖이라 견본 폭 계산에서 뺀다
+    const padX = layout === 'side' ? SIDE_SPACE * 2 : 0;
+    const natural = (base.width - padX) / fit + padX;
     // 가려진 탭(display:none)에선 잴 수 없다 — 마지막 배율·좌표를 그대로 둔다(다시 보일 때 깜빡이지 않게)
     if (!(available > 0 && natural > 0)) return;
     // zoom 을 모르는 브라우저에선 줄일 수 없으니 그대로 둔다(배율만 계속 내려가는 걸 막는다)
     const canZoom = typeof CSS !== 'undefined' && CSS.supports('zoom', '1');
-    const nextFit = canZoom ? Math.min(1, Math.floor((available / natural) * 1000) / 1000) : 1;
+    const nextFit = canZoom ? Math.min(1, Math.floor(((available - padX) / (natural - padX)) * 1000) / 1000) : 1;
     if (Math.abs(nextFit - fit) > 0.004) {
       setFit(nextFit);
       return;
     }
     // 파트 rect 보정 — 표준 엔진은 1, zoom 으로 나눈 값을 주는 구 엔진은 그 배율
     const boxW = box.getBoundingClientRect().width;
-    const k = boxW > 0 ? base.width / boxW : 1;
+    const k = boxW > 0 ? (base.width - padX) / boxW : 1;
     const found: Marker[] = [];
     for (const p of parts) {
       const el = box.querySelector(p.selector);
@@ -104,8 +117,20 @@ export default function AnatomyFigure({
       const a = p.anchor ?? 'top';
       const dx = a === 'left' ? r.left - base.left : a === 'right' ? r.right - base.left : cx;
       const dy = a === 'top' ? r.top - base.top : a === 'bottom' ? r.bottom - base.top : cy;
-      found.push({ n: p.n, bx: dx, dx, dy });
+      found.push({ n: p.n, bx: dx, by: BADGE_R, side: 't', dx, dy, ...(layout === 'side' ? { side: a === 'right' ? 'r' : 'l' } : null) });
     }
+    if (layout === 'side') {
+      // 옆 배치 — 배지는 좌우 여백 한가운데, 높이는 파트 높이. 같은 쪽끼리 위에서부터 최소 간격 강제
+      for (const side of ['l', 'r'] as const) {
+        const col = found.filter((m) => m.side === side).sort((a, b) => a.dy - b.dy);
+        let prev = -Infinity;
+        for (const m of col) {
+          m.bx = side === 'l' ? SIDE_SPACE / 2 : base.width - SIDE_SPACE / 2;
+          m.by = Math.max(m.dy, prev + BADGE_GAP);
+          prev = m.by;
+        }
+      }
+    } else {
     // 배지 겹침 회피 — x 순 정렬 후 최소 간격 강제 (점은 파트 위치 그대로)
     found.sort((a, b) => a.dx - b.dx);
     for (let i = 1; i < found.length; i++) {
@@ -122,16 +147,17 @@ export default function AnatomyFigure({
       cur.bx = Math.max(0, Math.min(cur.bx, limit));
       limit = cur.bx - BADGE_GAP;
     }
+    }
     setMarkers((old) =>
       old.length === found.length &&
       old.every((m, i) => {
         const f = found[i];
-        return f && m.n === f.n && Math.abs(m.bx - f.bx) < 0.5 && Math.abs(m.dy - f.dy) < 0.5 && Math.abs(m.dx - f.dx) < 0.5;
+        return f && m.n === f.n && Math.abs(m.bx - f.bx) < 0.5 && Math.abs(m.by - f.by) < 0.5 && Math.abs(m.dy - f.dy) < 0.5 && Math.abs(m.dx - f.dx) < 0.5;
       })
         ? old
         : found,
     );
-  }, [parts, fit]);
+  }, [parts, fit, layout]);
 
   // 첫 측정을 페인트 전에 — 좁은 화면에서 넘친 견본이 한 프레임 보였다가 줄어드는 깜빡임을 막는다
   useLayoutEffect(() => {
@@ -162,7 +188,7 @@ export default function AnatomyFigure({
       <div
         className={s.stage}
         ref={stageRef}
-        style={{ paddingTop: TOP_SPACE, paddingBottom: TOP_SPACE }}
+        style={layout === 'side' ? { paddingLeft: SIDE_SPACE, paddingRight: SIDE_SPACE } : { paddingTop: TOP_SPACE, paddingBottom: TOP_SPACE }}
       >
         {/* 도해는 그림이다 — 동작·포커스 불필요(2026-08-19 결정). inert 로 클릭·탭 이동을
             막아 상태 변화로 콜아웃이 움직이는 어색함을 차단한다. 측정엔 무영향.
@@ -181,16 +207,20 @@ export default function AnatomyFigure({
           <svg className={s.overlay} aria-hidden="true">
             {markers.map((m) => (
               <g key={m.n}>
-                <line
-                  className={s.leader}
-                  x1={m.bx}
-                  y1={BADGE_R * 2 + 2}
-                  x2={m.dx}
-                  y2={m.dy - 3}
-                />
+                {m.side === 't' ? (
+                  <line className={s.leader} x1={m.bx} y1={BADGE_R * 2 + 2} x2={m.dx} y2={m.dy - 3} />
+                ) : (
+                  <line
+                    className={s.leader}
+                    x1={m.side === 'l' ? m.bx + BADGE_R + 2 : m.bx - BADGE_R - 2}
+                    y1={m.by}
+                    x2={m.side === 'l' ? m.dx - 3 : m.dx + 3}
+                    y2={m.dy}
+                  />
+                )}
                 <circle className={s.dot} cx={m.dx} cy={m.dy} r={3} />
-                <circle className={s.badge} cx={m.bx} cy={BADGE_R} r={BADGE_R} />
-                <text className={s.badgeText} x={m.bx} y={BADGE_R} textAnchor="middle" dominantBaseline="central">
+                <circle className={s.badge} cx={m.bx} cy={m.by} r={BADGE_R} />
+                <text className={s.badgeText} x={m.bx} y={m.by} textAnchor="middle" dominantBaseline="central">
                   {m.n}
                 </text>
               </g>

@@ -9,9 +9,9 @@ export const TOAST_ANATOMY = [
 
 export const TOAST_VARIANTS = [
   { name: 'default', label: 'Default', icon: '—', color: '', usage: '일반 안내 메시지' },
-  { name: 'error', label: 'Error', icon: '!', color: '#F95C5C', colorToken: '--color-state-error', usage: '작업 실패, 오류 발생' },
-  /* ⚠️ success 용 semantic state 토큰 미정의 — 팔레트 green-60 직접 참조 (state-success 신설은 디자인 결정 필요) */
-  { name: 'success', label: 'Success', icon: '✓', color: '#51B41B', colorToken: '--primitive-green-60', usage: '작업 완료, 저장 성공' },
+  { name: 'error', label: 'Error', icon: '!', color: '#CB4B4B', colorToken: '--color-state-error', usage: '작업 실패, 오류 발생' },
+  /* 어두운 토스트 면 위라 라이트에서도 밝은 초록(po_green/50)을 쓴다 — 피그마 Toast 와 같음. 밝은 바탕용 state-success(2.0.0)와 일부러 다르다 */
+  { name: 'success', label: 'Success', icon: '✓', color: '#51B41B', colorToken: '--primitive-po-green-50', usage: '작업 완료, 저장 성공' },
 ] as const;
 
 export const TOAST_USAGE = {
@@ -38,19 +38,20 @@ export const TOAST_VS_POPUP = [
 ] as const;
 
 export const TOAST_CONTAINER = [
-  { prop: 'background', value: 'rgba(44,44,44,0.78)', desc: '블러 + 반투명' },
-  { prop: 'backdrop-filter', value: 'blur(16px)', desc: '' },
+  { prop: 'background', value: '--color-layer-overlay', desc: '검정 50% + 블러' },
+  { prop: 'backdrop-filter', value: 'blur(6px)', desc: '' },
   { prop: 'border-radius', value: 'radius-md (12px)', desc: '' },
-  { prop: 'padding', value: '13px 16px', desc: '' },
-  { prop: 'max-width', value: '480px', desc: '' },
-  { prop: 'min-width', value: '280px', desc: '' },
-  { prop: 'box-shadow', value: '0 4px 20px rgba(0,0,0,0.25)', desc: '' },
+  { prop: 'height', value: 'Hug', desc: '한 줄이면 48. 길면 줄 수만큼 늘어나요' },
+  { prop: 'padding', value: '14px 12px', desc: '' },
+  { prop: 'max-width', value: '560px', desc: '좁은 화면은 화면 폭 - 32' },
+  { prop: 'word-break', value: 'keep-all', desc: '말줄임 없이 단어 단위로 줄바꿈' },
+  { prop: 'box-shadow', value: 'shadow-xl', desc: '' },
   { prop: 'position (top)', value: 'top: 50px', desc: '화면 상단 기준' },
   { prop: 'position (bottom)', value: 'bottom: 50px', desc: '화면 하단 기준' },
 ] as const;
 
 export const TOAST_STATUS_ICON = [
-  { variant: 'Error', bg: '#F95C5C', bgToken: '--color-state-error', icon: '! (Exclamation circle)' },
+  { variant: 'Error', bg: '#CB4B4B', bgToken: '--color-state-error', icon: '! (Exclamation circle)' },
   { variant: 'Success', bg: '#51B41B', bgToken: '--primitive-green-60', icon: '✓ (Checkmark circle)' },
 ] as const;
 

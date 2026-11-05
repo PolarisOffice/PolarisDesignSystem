@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 
-import { color, font, radius, shadow } from '../../tokens.js';
+import { color, font, radius, shadow, spacing } from '../../tokens.js';
 import { withSupported } from '../../supported.js';
 
 import type { CSSProperties } from 'react';
@@ -18,25 +18,25 @@ import type { ToastProps } from './types.js';
  * 실제로 어긋난 곳: 배경(산문 rgba(44,44,44,0.78)·blur 16px → 디자인
  * layer/overlay·blur 6px), 너비(산문 280–480px → 디자인 hug).
  */
-const HEIGHT = 48;
+/** 한 줄이면 20 + 14·2 = 48. 길면 줄 수만큼 늘어난다(2026-11-04 C49 — 높이 48 고정이라 두 줄이 넘쳤다) */
+const LINE_H = 20;
+const PAD_Y = 14;
 const PAD_X = 12;
-const GAP = 10;
+const GAP = spacing['10'];
 const INNER_GAP = 8;
 const EDGE_OFFSET = 50; // 화면 상·하 여백
-// Figma 는 내용만큼(hug) 잡는다 — md 산문의 '280–480px' 은 디자인과 어긋난다.
-// 상한만 넘침 방지로 남긴다.
-const MAX_W = 480;
+// Figma 는 내용만큼(hug) 잡는다. 상한은 560, 좁은 화면은 좌우 16 을 남긴다(C49)
+const MAX_W = 'min(560px, calc(100vw - 32px))';
 const DEFAULT_DURATION = 3000;
 
 const bar: CSSProperties = {
   boxSizing: 'border-box',
   display: 'flex',
-  alignItems: 'center',
+  alignItems: 'flex-start',
   gap: GAP,
-  height: HEIGHT,
   width: 'max-content',
   maxWidth: MAX_W,
-  padding: `0 ${PAD_X}px`,
+  padding: `${PAD_Y}px ${PAD_X}px`,
   borderRadius: radius.md,
   background: color.layerOverlay,
   backdropFilter: 'blur(6px)',
@@ -49,10 +49,11 @@ const messageStyle: CSSProperties = {
   fontSize: font.body2Size,
   fontWeight: 500,
   letterSpacing: '-0.28px',
+  lineHeight: `${LINE_H}px`,
   color: color.staticWhite,
-  whiteSpace: 'nowrap',
-  overflow: 'hidden',
-  textOverflow: 'ellipsis',
+  // 말줄임 없이 줄바꿈 — 한국어는 단어 단위로 끊고, 너무 긴 단어(주소 등)만 글자에서 끊는다
+  wordBreak: 'keep-all',
+  overflowWrap: 'anywhere',
 };
 
 /**
@@ -135,7 +136,7 @@ function ToastBase({
         aria-live={type === 'error' ? 'assertive' : 'polite'}
         style={{ ...bar, pointerEvents: 'auto' }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: INNER_GAP, minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: INNER_GAP, minWidth: 0 }}>
           {type !== 'default' && <StatusIcon type={type} />}
           <span style={messageStyle}>{message}</span>
         </div>
@@ -151,6 +152,8 @@ function ToastBase({
               justifyContent: 'center',
               width: 24,
               height: 24,
+              // 24 짜리 버튼이 한 줄(20) 높이를 늘리지 않게 위아래로 2씩 겹친다
+              margin: '-2px 0',
               padding: 0,
               border: 'none',
               background: 'transparent',

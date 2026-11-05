@@ -29,6 +29,13 @@ function check(name: string, ok: boolean, detail?: string) {
 
 console.log('[PDS smoke]');
 
+// 발행본 pds.md 가 업로드 게이트를 통과하는가 — npm 발행 뒤 PAX 자동 반영(officialSync)이 같은 게이트를 쓴다.
+// 여기서 막히면 PAX 는 조용히 예전 사본을 유지하고 로그만 남긴다(2026-10-26 추가).
+{
+  const pds = prepareDesignUpload(readFileSync(join(process.cwd(), 'designs', 'pds.md'), 'utf8'));
+  check('designs/pds.md 업로드 게이트 통과', pds.ok, pds.ok ? undefined : JSON.stringify(pds.issues).slice(0, 600));
+}
+
 const raw = readFileSync(join(process.cwd(), 'examples', 'DESIGN.md'), 'utf8');
 const prep = prepareDesignUpload(raw);
 check('examples/DESIGN.md 파싱·검증 통과', prep.ok, prep.ok ? undefined : JSON.stringify(prep.issues));

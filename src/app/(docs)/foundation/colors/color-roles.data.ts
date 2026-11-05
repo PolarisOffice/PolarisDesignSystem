@@ -93,8 +93,8 @@ export const ROLE_SECTIONS: RoleSection[] = [
           {
             name: 'label/alternative',
             css: '--color-label-alternative',
-            hex: '#72787f',
-            swatch: '#72787f',
+            hex: '#72777f',
+            swatch: '#72777f',
             desc: '부가적·약한 강도의 텍스트',
             prop: 'fg',
           },
@@ -246,7 +246,7 @@ export const ROLE_SECTIONS: RoleSection[] = [
   },
   {
     heading: 'State',
-    intro: '신규 알림이나 오류 등 시스템 상태를 전달하는 색상이에요.',
+    intro: '신규 알림·오류·성공·주의·안내 같은 시스템 상태를 전달하는 색상이에요. 흰 바탕 위 본문 글자보다는 아이콘·짧은 라벨·테두리에 써요.',
     groups: [
       {
         name: 'state',
@@ -262,9 +262,33 @@ export const ROLE_SECTIONS: RoleSection[] = [
           {
             name: 'state/error',
             css: '--color-state-error',
-            hex: '#f95c5c',
-            swatch: '#f95c5c',
+            hex: '#cb4b4b',
+            swatch: '#cb4b4b',
             desc: '오류 메시지, 에러 상태 표시',
+            prop: 'fg',
+          },
+          {
+            name: 'state/success',
+            css: '--color-state-success',
+            hex: '#449916',
+            swatch: '#449916',
+            desc: '완료·성공 상태',
+            prop: 'fg',
+          },
+          {
+            name: 'state/warning',
+            css: '--color-state-warning',
+            hex: '#d77400',
+            swatch: '#d77400',
+            desc: '주의·확인 필요 상태',
+            prop: 'fg',
+          },
+          {
+            name: 'state/info',
+            css: '--color-state-info',
+            hex: '#1d7ff9',
+            swatch: '#1d7ff9',
+            desc: '안내 상태. 브랜드 파랑과 같은 색',
             prop: 'fg',
           },
         ],

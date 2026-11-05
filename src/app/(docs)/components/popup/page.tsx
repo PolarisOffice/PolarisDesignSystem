@@ -15,7 +15,7 @@ export default function PopupPage() {
     <>
       <h1>{meta.title}</h1>
       <PageLead>
-        확인이나 선택이 꼭 필요할 때 화면을 막고 응답을 받는 모달이에요.
+        확인 · 선택 · 짧은 입력이 꼭 필요할 때 화면을 막고 응답을 받는 모달이에요. 입력칸이 3개 이상이면 폭이 넓은 팝업(size="wide")을 써요.
       </PageLead>
       <DocTabs
         design={<PopupDesign />}

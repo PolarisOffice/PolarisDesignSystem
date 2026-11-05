@@ -27,6 +27,7 @@ import ChipDemo from './live-demos/ChipDemo';
 import DatePickerDemo from './live-demos/DatePickerDemo';
 import { CheckboxDemo, RadioDemo, SegmentDemo, TabDemo, ToggleDemo } from './live-demos/ActionDemos';
 import { LoadingDemo } from './live-demos/LoadingDemos';
+import { ActionBarDemo, CardDemo, FormFieldDemo, GnbDemo, ListRowDemo, LnbDemo, PageHeaderDemo, StackDemo, StatusBadgeDemo, TextareaDemo } from './live-demos/LayoutDemos';
 
 import type { ComponentType } from 'react';
 
@@ -59,6 +60,16 @@ export const LIVE_COMPONENTS: LiveMap = {
     chip: ChipDemo as ComponentType<Record<string, unknown>>,
     'date-picker': DatePickerDemo as ComponentType<Record<string, unknown>>,
     loading: LoadingDemo as ComponentType<Record<string, unknown>>,
+    textarea: TextareaDemo as ComponentType<Record<string, unknown>>,
+    'form-field': FormFieldDemo as ComponentType<Record<string, unknown>>,
+    'page-header': PageHeaderDemo as ComponentType<Record<string, unknown>>,
+    stack: StackDemo as ComponentType<Record<string, unknown>>,
+    'status-badge': StatusBadgeDemo as ComponentType<Record<string, unknown>>,
+    'list-row': ListRowDemo as ComponentType<Record<string, unknown>>,
+    card: CardDemo as ComponentType<Record<string, unknown>>,
+    'action-bar': ActionBarDemo as ComponentType<Record<string, unknown>>,
+    gnb: GnbDemo as ComponentType<Record<string, unknown>>,
+    lnb: LnbDemo as ComponentType<Record<string, unknown>>,
   },
 };
 

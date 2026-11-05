@@ -5,7 +5,7 @@ export interface PaginationProps {
   pageSize: number;
   /** 전체 행 수 */
   total: number;
-  /** 이전·다음을 눌렀을 때 — 바뀔 페이지 번호를 넘긴다 */
+  /** 이전·다음·번호를 눌렀을 때 — 바뀔 페이지 번호를 넘긴다 */
   onPageChange: (page: number) => void;
   /** 페이지 크기 선택지. onPageSizeChange 와 함께 줘야 선택 상자가 보인다 */
   pageSizeOptions?: number[];

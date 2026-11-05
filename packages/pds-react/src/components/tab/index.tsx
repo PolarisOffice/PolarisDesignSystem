@@ -6,18 +6,20 @@ import { color, font, motion } from '../../tokens.js';
 import { withSupported } from '../../supported.js';
 
 import type { CSSProperties } from 'react';
-import type { TabSize, TabsProps, TabVariant } from './types.js';
+import type { TabSize, TabsProps } from './types.js';
 
 /**
  * PDS Figma `Component/Action → Tab` 실측.
  * 페이지·카테고리를 이동할 때 쓴다(Figma 컴포넌트 설명 그대로).
  */
 const PAD_X = 12;
-const PAD_Y: Record<TabVariant, number> = { primary: 8, secondary: 20 };
 const INDICATOR = 2;
 
-/** 견본 프레임 높이. Specification 의 tablist 는 MD 44 / SM 40 이고 여기에 상하 여백이 붙는다 */
-const HEIGHTS: Record<TabSize, number> = { medium: 60, small: 52 };
+/**
+ * 피그마 Tab Size — Medium 48 · Body1 16, Small 40 · Body2 14(2.0.0. 1.x 는 60 · 52).
+ * Button · InputField 의 lg · md 와 같은 높이 — 탭은 구역을 나누는 머리라 기본(medium)이 본문 컨트롤(40)보다 한 단계 크다.
+ */
+const HEIGHTS: Record<TabSize, number> = { medium: 48, small: 40 };
 
 const itemBase: CSSProperties = {
   boxSizing: 'border-box',
@@ -30,6 +32,7 @@ const itemBase: CSSProperties = {
   lineHeight: 1.5,
   whiteSpace: 'nowrap',
   cursor: 'pointer',
+  gap: 4, // 레이블 ↔ 숫자(피그마 Tab 의 itemSpacing)
 };
 
 function TabsBase({
@@ -107,7 +110,8 @@ function TabsBase({
             style={{
               ...itemBase,
               height: HEIGHTS[size],
-              padding: `${PAD_Y[variant]}px ${PAD_X}px`,
+              // 높이가 고정이라 위아래 여백 없이 가운데에 둔다
+              padding: `0 ${PAD_X}px`,
               fontSize: size === 'medium' ? font.body1Size : font.body2Size,
               ...(fill ? { flex: '1 0 0', minWidth: 0 } : null),
               // 밑줄은 아래 단일 인디케이터가 그린다 — 여기서는 자리만 비운다
@@ -122,6 +126,19 @@ function TabsBase({
             }}
           >
             {it.label}
+            {/* 숫자 — 목록·표 위에서 상태로 범위를 나눌 때(2.0.0). 고른 탭은 한 단계 진하게 */}
+            {it.count !== undefined && (
+              <span
+                style={{
+                  fontSize: size === 'medium' ? font.body3Size : font.caption1Size,
+                  fontWeight: 400,
+                  color: active ? color.labelAlternative : color.labelAssistive,
+                  transition: `color ${motion.durationFast} ${motion.easeOut}`,
+                }}
+              >
+                {it.count}
+              </span>
+            )}
           </button>
         );
       })}

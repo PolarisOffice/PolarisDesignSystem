@@ -120,6 +120,7 @@ export default function IconographyPage() {
           { key: 'liveArea', header: 'Live area', width: '20%' },
           {
             key: 'outerPadding',
+            label: '외부 Padding',
             header: (
               <>
                 외부 Padding <span className={s.thSub}>터치 영역 확보를 위한</span>

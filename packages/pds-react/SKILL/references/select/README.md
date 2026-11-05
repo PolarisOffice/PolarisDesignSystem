@@ -11,7 +11,7 @@
 ## 사용 규칙
 
 - **Base** — 옵션 5개 이상일 때 써요. 2~4개면 Segment Control 이 나아요.
-- **Size** — Input Field 와 같은 4단계예요. LG 52(폼) · MD 40(검색) · SM 32(표 툴바·촘촘한 화면) · XS 28(표 셀 안).
+- **Size** — Input Field 와 같은 5단계예요. XL 52 · LG 48(큰 폼 · 모바일) · MD 40(기본, 폼·검색) · SM 32(표 툴바·촘촘한 화면) · XS 28(표 셀 안).
 - **State** — Disabled 는 텍스트·아이콘만 40% 로 흐려지고 배경·radius 는 그대로예요.
 - **Controlled** — 선택된 값은 trigger 텍스트에 반영돼요.
 

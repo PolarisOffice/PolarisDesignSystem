@@ -47,8 +47,8 @@ export default function AiPage() {
         자동 생성되므로 사이트가 갱신되면 스킬도 함께 갱신돼요.
       </p>
       <p>
-        PAX 웹채팅이나 design-md MCP 가 연결된 프로젝트라면 이 파일이 필요 없어요 — 그쪽이 항상 최신
-        발행본을 직접 줍니다. npm 을 쓸 수 있으면 <code>npm i @polarisoffice/pds-react</code> 가 더 간단해요.
+        Polaris Office 사내 바이브코딩 툴인 PAX의 웹채팅이나 design-md MCP 가 연결된 프로젝트라면 이 파일이
+        필요 없어요. 그쪽이 항상 최신 발행본을 직접 줍니다. npm 을 쓸 수 있으면 <code>npm i @polarisoffice/pds-react</code> 가 더 간단해요.
       </p>
 
       <H2>설치 방법</H2>

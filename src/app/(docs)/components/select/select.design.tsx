@@ -101,7 +101,7 @@ export default function SelectDesign() {
 
       <H3>Size</H3>
       <p>
-        Input Field 와 같은 4단계예요. 같은 높이의 Button 과 한 줄에 맞춰 써요.
+        Input Field 와 같은 5단계예요. 같은 높이의 Button 과 한 줄에 맞춰 써요.
       </p>
       <SpecTable
         caption="Select 사이즈별 실물과 쓰는 자리"
@@ -111,10 +111,11 @@ export default function SelectDesign() {
           { key: 'use', header: '쓰는 자리', width: '50%' },
         ]}
         rows={[
-          { size: <strong>LG</strong>, preview: <SizePreview size="lg" />, use: '폼. 기본 크기예요' },
-          { size: <strong>MD</strong>, preview: <SizePreview size="md" />, use: '검색' },
-          { size: <strong>SM</strong>, preview: <SizePreview size="sm" />, use: '표 툴바, 촘촘한 화면' },
-          { size: <strong>XS</strong>, preview: <SizePreview size="xs" />, use: '표 셀 안처럼 좁은 곳' },
+          { size: <strong>XL · 52</strong>, preview: <SizePreview size="xl" />, use: 'Input Field XL(로그인형)과 나란히 놓을 때' },
+          { size: <strong>LG · 48</strong>, preview: <SizePreview size="lg" />, use: '큰 폼, 모바일' },
+          { size: <strong>MD · 40</strong>, preview: <SizePreview size="md" />, use: '기본 크기예요(767 이하는 LG 48). 폼(Form Field 안), 검색' },
+          { size: <strong>SM · 32</strong>, preview: <SizePreview size="sm" />, use: '표 툴바, 촘촘한 화면' },
+          { size: <strong>XS · 28</strong>, preview: <SizePreview size="xs" />, use: '표 셀 안처럼 좁은 곳' },
         ]}
       />
 
@@ -137,13 +138,15 @@ export function SelectSpecification() {
         caption="Select 사이즈별 치수"
         columns={[
           { key: 'prop', header: '', width: '20%' },
-          { key: 'lg', header: 'LG', width: '20%' },
-          { key: 'md', header: 'MD', width: '20%' },
-          { key: 'sm', header: 'SM', width: '20%' },
-          { key: 'xs', header: 'XS', width: '20%' },
+          { key: 'xl', header: 'XL', width: '16%' },
+          { key: 'lg', header: 'LG', width: '16%' },
+          { key: 'md', header: 'MD', width: '16%' },
+          { key: 'sm', header: 'SM', width: '16%' },
+          { key: 'xs', header: 'XS', width: '16%' },
         ]}
         rows={SELECT_SIZES.map((r) => ({
           prop: <strong>{r.prop}</strong>,
+          xl: <SpecVal>{r.xl}</SpecVal>,
           lg: <SpecVal>{r.lg}</SpecVal>,
           md: <SpecVal>{r.md}</SpecVal>,
           sm: <SpecVal>{r.sm}</SpecVal>,

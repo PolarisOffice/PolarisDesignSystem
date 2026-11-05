@@ -4,7 +4,9 @@ import { Children, Fragment, isValidElement, useEffect, useId } from 'react';
 
 import { color, font, radius, shadow } from '../../tokens.js';
 import { withSupported } from '../../supported.js';
+import { CloseIcon } from '../../icons/index.js';
 import { Checkbox } from '../checkbox/index.js';
+import { IconButton } from '../icon-button/index.js';
 
 import type { CSSProperties, MouseEvent, ReactNode } from 'react';
 import type { PopupProps } from './types.js';
@@ -24,7 +26,8 @@ import type { PopupProps } from './types.js';
  * 모바일은 버튼이 전체폭을 균등 분할하며 높이 48/45, 웹은 내용폭 버튼을 우측에
  * 정렬하며 높이 32. 제목도 18px → 16px 이다. 모바일 변형은 추후 반영.
  */
-const WIDTH = 343;
+/** 데스크톱 400, 좁은 화면은 좌우 16 을 남기고 채운다(375 화면이면 343) — 2026-11-04 C52, 구 343 */
+const WIDTH = 400;
 const PAD_TOP = 12;
 const PAD_X = 16;
 const PAD_BOTTOM = 16;
@@ -124,9 +127,62 @@ function countActions(footer: ReactNode): number {
   return top.length;
 }
 
+/**
+ * size="wide" — 입력칸이 3개 이상인 짧은 작업(업무 추가 · 송장 등록, 2026-11-02 HTML 시안 승인).
+ * 딤 · 모서리 · 그림자는 기본 팝업과 같고 폭이 480 이다. 머리(제목 + X) · 본문(넘치면 본문만 스크롤) ·
+ * 버튼 줄(위 구분선)로 나뉘어, 입력이 길어져도 제목과 버튼은 제자리에 있다.
+ * 버튼 크기는 강제하지 않는다(기본 40) — 입력칸 높이 40 과 맞춘다.
+ */
+const WIDE_WIDTH = 480;
+
+function WidePanel({ titleId, title, description, children, footer, onClose }: Pick<PopupProps, 'title' | 'description' | 'children' | 'footer' | 'onClose'> & { titleId: string }) {
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+      style={{
+        boxSizing: 'border-box',
+        width: WIDE_WIDTH,
+        maxWidth: 'calc(100vw - 32px)',
+        maxHeight: 'calc(100dvh - 64px)',
+        display: 'flex',
+        flexDirection: 'column',
+        background: color.backgroundBase,
+        borderRadius: radius.lg,
+        boxShadow: POPOVER_SHADOW,
+        overflow: 'hidden',
+        fontFamily: font.family,
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8, padding: '16px 16px 8px 24px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0, paddingTop: 2 }}>
+          <h2 id={titleId} style={{ margin: 0, fontSize: 18, fontWeight: 700, lineHeight: 1.5, color: color.labelNormal, wordBreak: 'keep-all' }}>
+            {title}
+          </h2>
+          {description && <p style={{ margin: 0, fontSize: font.body2Size, lineHeight: 1.5, color: color.labelAlternative }}>{description}</p>}
+        </div>
+        {onClose && <IconButton size={32} aria-label="닫기" onClick={onClose} icon={<CloseIcon size={18} />} />}
+      </div>
+      {children && <div style={{ flex: '1 1 auto', minHeight: 0, overflowY: 'auto', padding: '8px 24px 24px' }}>{children}</div>}
+      {footer && (
+        <div
+          style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, padding: '16px 24px', borderTop: `1px solid ${color.lineNeutral}` }}
+          // 두 글자 버튼이 49 로 줄지 않게 최소 폭 60 — 기본 팝업과 같다(C51)
+          ref={(el) => { if (el) for (const b of Array.from(el.children)) (b as HTMLElement).style.minWidth = '60px'; }}
+        >
+          {footer}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function PopupBase({
   open = true,
+  size = 'default',
   title,
+  description,
   children,
   footer,
   closable,
@@ -142,6 +198,8 @@ function PopupBase({
   // 버튼 개수가 높이를 정한다 — 하나면 48, 둘이면 45 (디자인 스펙)
   const actionCount = countActions(footer);
   const two = actionCount > 1;
+  // 버튼 셋 = 첫 버튼이 삭제 같은 보조 동작 — 왼쪽 끝으로 뗀다(C26 ThreeButton)
+  const three = actionCount >= 3;
   // X 는 **옵트인**이다 — md 스펙: "X 버튼은 버튼 레이블이 '닫기'가 아닌 경우에만
   // 추가(정보성 모달엔 X 없음)". 컴포넌트는 버튼 레이블의 의미를 알 수 없으므로
   // 호출자가 closable 로 밝힌다. 버튼이 둘이면 취소 수단이 이미 있어 겹쳐 두지 않는다.
@@ -157,8 +215,10 @@ function PopupBase({
 
   if (!open) return null;
 
+  const wide = size === 'wide';
+  // 넓은 팝업은 딤을 눌러도 닫지 않는다 — 입력 중 실수로 바깥을 눌러 적던 내용이 사라지지 않게(X · Esc 로만)
   const onDimClick = (e: MouseEvent<HTMLDivElement>) => {
-    if (onClose && e.target === e.currentTarget) onClose();
+    if (!wide && onClose && e.target === e.currentTarget) onClose();
   };
 
   return (
@@ -176,6 +236,11 @@ function PopupBase({
         zIndex: 1000,
       }}
     >
+      {wide ? (
+        <WidePanel titleId={titleId} title={title} description={description} footer={footer} onClose={onClose}>
+          {children}
+        </WidePanel>
+      ) : (
       <div role="dialog" aria-modal="true" aria-labelledby={titleId} style={panel}>
         <div
           style={{
@@ -192,13 +257,15 @@ function PopupBase({
               display: 'flex',
               alignItems: 'center',
               justifyContent: showClose ? 'space-between' : 'flex-start',
-              height: TITLE_ROW_H,
+              // 제목이 길면 줄바꿈되며 늘어난다(한 줄이면 36) — Figma 제목 줄 Hug + 최소 36 과 같다(2026-11-04 C53)
+              minHeight: TITLE_ROW_H,
             }}
           >
             <h2 id={titleId} style={titleStyle}>{title}</h2>
             {showClose && onClose && <CloseButton onClick={onClose} />}
           </div>
-          {children && <p style={bodyStyle}>{children}</p>}
+          {/* 본문은 div — 짧은 입력(입력칸 1~2개)을 넣을 수 있게. <p> 안에는 입력칸 · 목록을 둘 수 없다(2026-11-02) */}
+          {children && <div style={bodyStyle}>{children}</div>}
         </div>
 
         {/*
@@ -233,7 +300,7 @@ function PopupBase({
                  */
                 ref={(el) => {
                   if (!el) return;
-                  for (const child of Array.from(el.children)) {
+                  Array.from(el.children).forEach((child, i) => {
                     const b = child as HTMLElement;
                     b.style.height = `${BTN_H}px`;
                     b.style.borderRadius = `${BTN_RADIUS}px`;
@@ -241,8 +308,10 @@ function PopupBase({
                     b.style.fontWeight = String(BTN_WEIGHT);
                     b.style.padding = `0 ${BTN_PAD_X}px`;
                     b.style.flex = '0 0 auto';
-                    b.style.minWidth = '0';
-                  }
+                    // 확인처럼 짧은 버튼도 폭 60 은 둔다 — Figma 팝업 버튼 최소 폭(C51)
+                    b.style.minWidth = '60px';
+                    b.style.marginRight = three && i === 0 ? 'auto' : '';
+                  });
                 }}
               >
                 {footer}
@@ -251,6 +320,7 @@ function PopupBase({
           </div>
         )}
       </div>
+      )}
     </div>
   );
 }

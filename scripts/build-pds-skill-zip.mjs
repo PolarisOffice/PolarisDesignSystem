@@ -5,6 +5,7 @@
  *   pds-design/SKILL.md, references/…        ← SKILL/ (generate-pds-skill.mjs 산출)
  *   pds-design/src/components/{이름}/…       ← references/{이름} 과 폴더명이 같은 소스 폴더
  *   pds-design/src/{tokens,tokens.generated,supported,index}.ts   ← 공용 파일 (항상)
+ *   pds-design/src/icons/…                   ← 공용 아이콘 (항상)
  *   pds-design/styles/design-tokens.css      ← packages/pds-react/tokens.css (외부 @import 줄 제외, hash 헤더)
  *   pds-design/LICENSE
  * 결정적(고정 mtime) — 같은 정본이면 바이트 동일. 실행: node PDS/scripts/build-pds-skill-zip.mjs
@@ -23,7 +24,7 @@ const SRC = join(PKG_DIR, 'src');
 const OUT = join(ROOT, 'public/pds-design-skill.zip');
 const LEGACY = join(ROOT, 'public/polaris-design-skill.zip'); // 손으로 만들던 구 zip — 있으면 제거
 const ZIP_ROOT = 'pds-design';
-const SHARED = ['tokens.ts', 'tokens.generated.ts', 'supported.ts', 'index.ts'];
+const SHARED = ['tokens.ts', 'tokens.generated.ts', 'supported.ts', 'link.tsx', 'index.ts'];
 
 if (!existsSync(join(SKILL_DIR, 'SKILL.md'))) {
   console.error('[pds-skill-zip] SKILL/ 이 없습니다 — 먼저 node scripts/generate-pds-skill.mjs');
@@ -63,6 +64,10 @@ if (missing.length) {
 }
 // 3) 공용 파일 — 컴포넌트가 상대 경로로 import 하므로 항상 동봉
 for (const f of SHARED) add(`src/${f}`, stripTsComments(readFileSync(join(SRC, f), 'utf8'), f, 'public-jsdoc'));
+// 아이콘도 공용 — DatePicker·InputField·Table 과 index.ts 가 ../../icons 를 import 한다(빠지면 복사한 소스가 깨진다)
+addDir(join(SRC, 'icons'), 'src/icons');
+// 화면 템플릿(2026-11-02) — index.ts 가 ./templates 를 export 하고, 템플릿은 ../../components 를 import 한다
+addDir(join(SRC, 'templates'), 'src/templates');
 
 // 4) 토큰 CSS — 정본 tokens.css 에서 외부 @import(제3자 CDN) 줄만 제외, 첫 줄 hash 헤더
 // 주석 제거 — 정본 tokens.css 의 설계 메모(Figma 키·이력)는 배포물에 싣지 않는다

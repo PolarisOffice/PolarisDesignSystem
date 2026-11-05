@@ -34,8 +34,9 @@ export default function Sidebar() {
               {item.text}
             </summary>
             {sidebarFor(item.link).map((node) => (
-              // 섹션 이름과 같은 소제목은 summary 가 이미 보여 주므로 생략
-              <SidebarSection key={node.text} node={node} pathname={pathname} hideLabel={node.text === item.text} />
+              // 소제목은 데스크톱 사이드바와 같이 늘 보인다 — summary 와 이름이 같다고 숨기면 Overview 와 목록 사이가
+              // 이유 없이 비어 보였다(2026-11-02 모바일 검수)
+              <SidebarSection key={node.text} node={node} pathname={pathname} />
             ))}
           </details>
         ))}
@@ -56,7 +57,7 @@ export default function Sidebar() {
   );
 }
 
-function SidebarSection({ node, pathname, hideLabel }: { node: NavNode; pathname: string; hideLabel?: boolean }) {
+function SidebarSection({ node, pathname }: { node: NavNode; pathname: string }) {
   // 단독 링크 (소개 · 리소스)
   if (!node.items?.length) {
     return <ItemLink text={node.text} link={node.link} pathname={pathname} />;
@@ -64,7 +65,7 @@ function SidebarSection({ node, pathname, hideLabel }: { node: NavNode; pathname
 
   return (
     <section className={s.section}>
-      {hideLabel ? null : node.link ? (
+      {node.link ? (
         <Link
           href={node.link}
           data-label

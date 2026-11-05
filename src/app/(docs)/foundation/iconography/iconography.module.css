@@ -62,7 +62,7 @@
 }
 
 .thSub {
-  font-size: 10px;
+  font-size: var(--font-size-xxs);
   font-weight: 400;
   color: var(--color-label-assistive);
   display: block;

@@ -47,11 +47,11 @@ ${OPTIONS}
   {
     id: 'size',
     title: 'Size',
-    desc: 'Input Field 와 같은 4단계예요. LG 52(폼) · MD 40(검색) · SM 32(표 툴바·촘촘한 화면) · XS 28(표 셀 안).',
+    desc: 'Input Field 와 같은 5단계예요. XL 52 · LG 48(큰 폼 · 모바일) · MD 40(기본, 폼·검색) · SM 32(표 툴바·촘촘한 화면) · XS 28(표 셀 안).',
     previewName: 'Select',
     preview: (
       <DemoRow gap="wide">
-        {(['lg', 'md', 'sm', 'xs'] as const).map((size) => (
+        {(['xl', 'lg', 'md', 'sm', 'xs'] as const).map((size) => (
           <DemoCol key={size} label={size}>
             <Select size={size} options={options} placeholder="Placeholder" />
           </DemoCol>
@@ -60,6 +60,7 @@ ${OPTIONS}
     ),
     code: `${IMPORT}
 
+<Select size="xl" options={options} placeholder="Placeholder" />
 <Select size="lg" options={options} placeholder="Placeholder" />
 <Select size="md" options={options} placeholder="Placeholder" />
 <Select size="sm" options={options} placeholder="Placeholder" />

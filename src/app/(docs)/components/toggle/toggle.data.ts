@@ -2,20 +2,21 @@
 
 export const TOGGLE_STATES = [
   { state: 'ON', track: '#1d7ff9', trackToken: '--color-accent-normal', desc: '활성화 상태' },
-  { state: 'OFF', track: '#e5e7eb', trackToken: undefined, desc: '비활성화 상태' },
-  { state: 'Disabled', track: '#e5e7eb + opacity 38%', trackToken: undefined, desc: '인터랙션 불가' },
+  { state: 'ON · AI', track: '#6f3ad0', trackToken: '--color-ai-normal', desc: 'AI 기능을 켜고 끌 때만(tone="ai")' },
+  { state: 'OFF', track: '#f2f4f6', trackToken: '--color-fill-normal', desc: '비활성화 상태' },
+  { state: 'Disabled', track: '현재 색 + opacity 38%', trackToken: undefined, desc: '인터랙션 불가' },
 ] as const;
 
 export const TOGGLE_SIZES = [
-  { size: 'md', width: '52px', height: '30px', thumb: '24px', offset: '3px' },
-  { size: 'sm', width: '40px', height: '24px', thumb: '18px', offset: '3px' },
+  { size: 'md', width: '40px', height: '24px', thumb: '20px', offset: '2px' },
+  { size: 'sm', width: '35px', height: '20px', thumb: '15px', offset: '2.5px' },
 ] as const;
 
 export const TOGGLE_TOKENS = [
   { prop: 'Track ON', token: '--color-accent-normal', value: '#1d7ff9' },
-  /* ⚠️ 구 표기 --color-fill-normal 은 오라벨 — 그 토큰의 실값은 #f2f4f6 이고 #e5e7eb 는
-   * 팔레트 미등재 값이다. 토큰화(또는 fill-strong #e8ebed 로 교정)는 디자인 결정 필요 */
-  { prop: 'Track OFF', token: '— (팔레트 미등재)', value: '#e5e7eb' },
+  { prop: 'Track ON (AI)', token: '--color-ai-normal', value: '#6f3ad0' },
+  /* 꺼짐 트랙은 코드·Figma 모두 fill/normal(2026-08-26 디자이너 연결) — 구 표기 #e5e7eb 는 옛 값이었다 */
+  { prop: 'Track OFF', token: '--color-fill-normal', value: '#f2f4f6' },
   { prop: 'Thumb', token: '--color-static-white', value: '#ffffff' },
   { prop: 'Disabled opacity', token: '—', value: '38%' },
   { prop: 'border-radius', token: '--radius-full', value: '999px' },

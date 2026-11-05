@@ -14,11 +14,33 @@ import type { SegmentControlProps, SegmentSize } from './types.js';
  * 같은 화면의 즉시 필터·뷰 전환 전용이고 항상 단일 선택이다. 페이지가
  * 이동하면 Tabs 를 쓴다.
  */
-const PILL_PAD = '8px 16px';
-const BOX_PAD = '12px 16px';
-const HEIGHTS: Record<SegmentSize, number> = { md: 48, sm: 36 };
-const RADIUS_ACTIVE = 12;
+/**
+ * 크기 사다리 — Button · InputField · Select 와 같은 전체 높이 48 · 40 · 32(2.0.0). 옆 컨트롤과 같은 size 를
+ * 주면 높이가 맞는다. 기본은 md(40) — 데스크톱 화면 규칙(폼 md · Page Header 버튼 40)과 같은 높이.
+ *
+ * 캡슐형(pill)은 틀이 없어 칸 높이가 곧 전체 높이다. 높이를 고정해 sm 이 37 같은 어중간한 값이 되지 않게 한다
+ * (1.2 까지는 여백 8 + 줄높이로 md 40 · sm 37).
+ */
+const PILL: Record<SegmentSize, { height: number; pad: string; font: string; count: string }> = {
+  lg: { height: 48, pad: '0 20px', font: font.body1Size, count: font.body3Size },
+  md: { height: 40, pad: '0 16px', font: font.body1Size, count: font.body3Size },
+  sm: { height: 32, pad: '0 14px', font: font.body2Size, count: font.caption1Size },
+};
+/**
+ * 상자형 칸 — 피그마 Size Large · Medium · Small 실측. 칸 40 · 32 · 24 + 틀 여백 4 = 전체 48 · 40 · 32.
+ * 틀 모서리 = 칸 모서리 + 여백 4(16 · 12 · 8).
+ */
+const BOX: Record<SegmentSize, { height: number; pad: string; gap: number; icon: number; radius: number; trackRadius: number; font: string }> = {
+  lg: { height: 40, pad: '0 16px', gap: 6, icon: 24, radius: 12, trackRadius: 16, font: font.body1Size },
+  md: { height: 32, pad: '0 12px', gap: 4, icon: 18, radius: 8, trackRadius: 12, font: font.body2Size },
+  sm: { height: 24, pad: '0 10px', gap: 4, icon: 18, radius: 4, trackRadius: 8, font: font.body3Size },
+};
 const RADIUS_IDLE = 20;
+/**
+ * 상자형(filled·outlined)의 바탕 틀 — 피그마 `SegmentControl Group`(2.0.0). 칸 둘레에 여백 4.
+ * 1.2 까지는 틀이 없어 흰 바탕에 놓인 outlined 가 배경과 구분되지 않았다.
+ */
+const TRACK_PAD = 4;
 /** outlined 선택 면 — Elevation sm (2026-08-26 디자이너 확정) */
 const OUTLINED_SHADOW = shadow.sm;
 
@@ -71,10 +93,16 @@ function SegmentControlBase({
    * 위치는 실측 — 항목 폭이 레이블 길이에 따라 다르고 layout=fill 이면 또 달라진다.
    */
   const listRef = useRef<HTMLDivElement>(null);
-  const [ink, setInk] = useState<{ left: number; width: number; height: number } | null>(null);
+  const [ink, setInk] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
   // 제어(value)·비제어(defaultValue) 둘 다 받는다
   const [inner, setInner] = useState(defaultValue ?? items[0]?.value);
-  const current = value !== undefined ? value : inner;
+  /*
+   * 세그먼트는 항상 하나가 골라져 있다 — 선택 안 된 상태가 없다(2026-11-02 디자인 확정).
+   * value 가 항목에 없으면(빈 값 · 오타 · 사라진 항목) 첫 번째 쓸 수 있는 항목을 고른 모습으로 그린다.
+   * 회색만 남으면 "아직 안 골랐다" 로 읽혀서, 답하지 않은 상태가 필요한 질문은 Radio 를 쓴다.
+   */
+  const raw = value !== undefined ? value : inner;
+  const current = items.some((it) => it.value === raw) ? raw : items.find((it) => !it.disabled)?.value;
 
   useEffect(() => {
     const list = listRef.current;
@@ -82,7 +110,7 @@ function SegmentControlBase({
     const measure = () => {
       const el = list.querySelector<HTMLElement>('[data-active="true"]');
       if (!el) return setInk(null);
-      setInk({ left: el.offsetLeft, width: el.offsetWidth, height: el.offsetHeight });
+      setInk({ left: el.offsetLeft, top: el.offsetTop, width: el.offsetWidth, height: el.offsetHeight });
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -93,7 +121,8 @@ function SegmentControlBase({
 
   const boxed = variant !== 'pill';
   const fill = layout === 'fill';
-  const fontSize = size === 'md' ? font.body1Size : font.body2Size;
+  const bx = BOX[size] ?? BOX.md;
+  const pl = PILL[size] ?? PILL.md;
 
   return (
     <div
@@ -102,10 +131,16 @@ function SegmentControlBase({
       ref={listRef}
       style={{
         position: 'relative',
+        boxSizing: 'border-box',
         display: fill ? 'flex' : 'inline-flex',
-        gap: boxed ? 2 : 4,
+        gap: boxed ? 0 : 4,
         alignItems: 'center',
-        ...(fill ? { width: '100%' } : null),
+        // hug 는 inline-flex 만으로는 세로 flex 부모(FormField · Stack)가 늘려 버린다 — 폭을 내용에 고정
+        ...(fill ? { width: '100%' } : { width: 'fit-content', maxWidth: '100%' }),
+        // 상자형 바탕 틀 — outlined 는 회색 트랙 위에서 흰 칸이 움직이고, filled 는 흰 틀(피그마와 같음)
+        ...(boxed
+          ? { padding: TRACK_PAD, borderRadius: bx.trackRadius, background: variant === 'outlined' ? color.fillNormal : color.backgroundBase }
+          : null),
       }}
     >
       {/* 움직이는 선택 면 — 항목보다 뒤에 깔린다 */}
@@ -116,9 +151,10 @@ function SegmentControlBase({
             position: 'absolute',
             zIndex: 0,
             left: ink.left,
+            top: ink.top,
             width: ink.width,
             height: ink.height,
-            borderRadius: boxed ? RADIUS_ACTIVE : 999,
+            borderRadius: boxed ? bx.radius : 999,
             background: boxed && variant === 'outlined' ? color.backgroundBase : color.accentNormal,
             ...(boxed && variant === 'outlined' ? { boxShadow: OUTLINED_SHADOW } : null),
             transition: `left ${motion.durationFast} ${motion.easeOut}, width ${motion.durationFast} ${motion.easeOut}`,
@@ -133,9 +169,10 @@ function SegmentControlBase({
         const pill: CSSProperties = {
           ...base,
           gap: 4,
-          padding: PILL_PAD,
+          height: pl.height,
+          padding: pl.pad,
           borderRadius: 999,
-          fontSize,
+          fontSize: pl.font,
           // 배경은 위 인디케이터가 그린다 — 여기서 켜면 이동 대신 점멸이 된다
           background: 'transparent',
           // 선택 시 글자는 accent 인디케이터(고정색) 위에 온다 — static-white
@@ -148,11 +185,11 @@ function SegmentControlBase({
         // padding 은 상태와 무관하게 같다 — 선택할 때 칸이 흔들리지 않아야 한다
         const box: CSSProperties = {
           ...base,
-          gap: 6,
-          height: HEIGHTS[size],
-          padding: BOX_PAD,
-          fontSize,
-          borderRadius: active ? RADIUS_ACTIVE : RADIUS_IDLE,
+          gap: bx.gap,
+          height: bx.height,
+          padding: bx.pad,
+          fontSize: bx.font,
+          borderRadius: active ? bx.radius : RADIUS_IDLE,
           background: 'transparent',
           transition: `color ${motion.durationFast} ${motion.easeOut}`,
           // 선택 면·그림자는 인디케이터 몫 — 여기서는 글자만 바꾼다
@@ -186,13 +223,14 @@ function SegmentControlBase({
             }}
           >
             {boxed && it.icon && (
-              <span style={{ display: 'flex', alignItems: 'center', width: 24, height: 24, flexShrink: 0 }}>{it.icon}</span>
+              <span style={{ display: 'flex', alignItems: 'center', width: bx.icon, height: bx.icon, flexShrink: 0 }}>{it.icon}</span>
             )}
-            <StableLabel bold={active}>{it.label}</StableLabel>
+            {/* outlined 선택은 굵기를 안 바꾼다(피그마 secondary Active = Medium) — 흰 칸과 그림자가 선택을 알린다 */}
+            <StableLabel bold={active && variant !== 'outlined'}>{it.label}</StableLabel>
             {!boxed && it.count !== undefined && (
               <span
                 style={{
-                  fontSize: font.body3Size,
+                  fontSize: pl.count,
                   fontWeight: 400,
                   color: active ? color.staticWhite : color.labelAssistive,
                 }}
@@ -210,6 +248,6 @@ function SegmentControlBase({
 export const SegmentControl = withSupported(SegmentControlBase, {
   variant: ['pill', 'filled', 'outlined'],
   layout: ['fill', 'hug'],
-  size: ['md', 'sm'],
+  size: ['lg', 'md', 'sm'],
   acceptsChildren: false,
 });

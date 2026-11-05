@@ -1,10 +1,19 @@
 import type { ReactNode } from 'react';
 import {
+  ActionBar,
   Button,
   Checkbox,
   Chip,
   DownloadIcon,
+  FormField,
+  Inline,
   InputField,
+  ListRow,
+  Card,
+  Gnb,
+  Lnb,
+  PageHeader,
+  StatusBadge,
   Menu,
   MenuItem,
   ProgressBar,
@@ -14,6 +23,7 @@ import {
   Select,
   Table,
   Tabs,
+  Textarea,
   Toast,
   Toggle,
   Tooltip,
@@ -137,6 +147,60 @@ export const COMPONENT_PREVIEWS: Record<string, ReactNode> = {
     </div>
   ),
   'date-picker': <DatePickerFigure mode="range" size="sm" open={false} />,
+  'form-field': (
+    <div style={{ width: 200 }}>
+      <FormField label="이메일" required helper="회사 이메일">
+        <InputField size="sm" placeholder="name@company.com" />
+      </FormField>
+    </div>
+  ),
+  textarea: (
+    <div style={{ width: 200 }}>
+      <Textarea placeholder="내용을 입력하세요" style={{ minHeight: 72 }} />
+    </div>
+  ),
+  'page-header': (
+    <div style={{ width: 240 }}>
+      <PageHeader as="h3" level="section" title="사용자 관리" actions={<Button size={24}>추가</Button>} />
+    </div>
+  ),
+  'status-badge': (
+    <Inline gap="2xs">
+      <StatusBadge tone="success">완료</StatusBadge>
+      <StatusBadge tone="error">오류</StatusBadge>
+    </Inline>
+  ),
+  card: <Card style={{ width: 200 }} isNew title="회의록" description="김하늘 · 오늘" />,
+  'list-row': (
+    <div style={{ width: 220, border: '1px solid var(--color-line-neutral)', borderRadius: 8, overflow: 'hidden' }}>
+      <ListRow title="언어" trailing="한국어" />
+      <ListRow title="계정" chevron />
+    </div>
+  ),
+  gnb: (
+    <div style={{ width: 640, zoom: 0.36, border: '1px solid var(--color-line-neutral)', borderRadius: 16, overflow: 'hidden' }}>
+      <Gnb sticky={false} brand="업무 지원" items={[{ label: '홈' }, { label: '신청', active: true }, { label: '결재' }]} />
+    </div>
+  ),
+  lnb: (
+    <div style={{ height: 120, border: '1px solid var(--color-line-neutral)', borderRadius: 8, overflow: 'hidden', zoom: 0.8 }}>
+      <Lnb sections={[{ items: [{ label: '휴가 신청' }, { label: '장비 대여', active: true }, { label: '설정' }] }]} style={{ width: 180, paddingBlock: 12 }} />
+    </div>
+  ),
+  'action-bar': (
+    <div style={{ width: 240 }}>
+      <ActionBar>
+        <Button variant="default" size={24}>취소</Button>
+        <Button size={24}>저장</Button>
+      </ActionBar>
+    </div>
+  ),
+  stack: (
+    <Inline gap="2xs">
+      <Button variant="default" size={24}>취소</Button>
+      <Button size={24}>저장</Button>
+    </Inline>
+  ),
   table: (
     <div className={s.tableTile}>
       <Table columns={TABLE_SAMPLE_COLUMNS} rows={TABLE_SAMPLE_ROWS.slice(0, 2)} />

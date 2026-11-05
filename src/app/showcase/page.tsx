@@ -3,9 +3,21 @@
 import { useState } from 'react';
 
 import {
+  ActionBar,
   Badge,
+  ListRow,
+  Gnb,
+  Lnb,
+  StatusBadge,
+  UserIcon,
   Button,
   Checkbox,
+  Container,
+  FormField,
+  Inline,
+  PageHeader,
+  Stack,
+  Textarea,
   Menu,
   Credit,
   Dim,
@@ -65,7 +77,6 @@ export default function Showcase() {
   const [tg1, setTg1] = useState(false);
   const [tg2, setTg2] = useState(true);
   const [tg3, setTg3] = useState(true);
-  const [badge, setBadge] = useState(true);
   const [popup, setPopup] = useState<null | 'one' | 'two'>(null);
   const [toast, setToast] = useState<null | 'success' | 'error'>(null);
 
@@ -109,6 +120,11 @@ export default function Showcase() {
         <Row label="error" align="start"><div style={{ width: 398 }}><InputField label="title" defaultValue="Text" error="Error text" fullWidth /></div></Row>
         <Row label="password" align="start"><div style={{ width: 398 }}><InputField label="title" defaultValue="secret" revealToggle fullWidth /></div></Row>
         <Row label="disabled" align="start"><div style={{ width: 398 }}><InputField label="title" defaultValue="Text" disabled fullWidth /></div></Row>
+        {/* 2.0.0 — 52(xl)은 칸 안 제목 로그인형, 48(lg)은 Button 48 과 한 줄 */}
+        <Row label="lg 48" align="start">
+          <div data-showcase="input-lg" style={{ width: 398 }}><InputField size="lg" placeholder="placholder" fullWidth /></div>
+          <Button size={48}>버튼</Button>
+        </Row>
       </Section>
 
       <Section title="Toggle" note="켜짐/꺼짐 상태를 즉시 전환할 때 사용">
@@ -150,6 +166,14 @@ export default function Showcase() {
             <Tabs value={tab2} onChange={setTab2} variant="secondary" items={OPTIONS.slice(0, 3)} />
           </div>
         </Row>
+        <Row label="secondary · 숫자" align="start">
+          <Tabs variant="secondary" layout="hug" defaultValue="a"
+            items={[{ value: 'a', label: 'Text', count: '24' }, { value: 'b', label: 'Text', count: '18' }]} />
+        </Row>
+        <Row label="secondary · small" align="start">
+          <Tabs variant="secondary" size="small" layout="hug" defaultValue="a"
+            items={[{ value: 'a', label: 'Text', count: '24' }, { value: 'b', label: 'Text', count: '18' }]} />
+        </Row>
       </Section>
 
       <Section title="Segment" note="선택 또는 필터링하는 컨트롤 영역에서 사용">
@@ -163,10 +187,30 @@ export default function Showcase() {
         <Row label="outlined">
           <SegmentControl value={seg3} onChange={setSeg3} variant="outlined" items={OPTIONS.slice(0, 2)} />
         </Row>
+        <Row label="pill · large">
+          <SegmentControl value={seg} onChange={setSeg} variant="pill" size="lg"
+            items={[{ value: 'a', label: 'Text', count: 'num' }, { value: 'b', label: 'Text', count: 'num' }]} />
+        </Row>
+        <Row label="filled · large">
+          <SegmentControl value={seg2} onChange={setSeg2} variant="filled" size="lg" items={OPTIONS.slice(0, 2)} />
+        </Row>
+        <Row label="outlined · large">
+          <SegmentControl value={seg3} onChange={setSeg3} variant="outlined" size="lg" items={OPTIONS.slice(0, 2)} />
+        </Row>
+        <Row label="pill · small">
+          <SegmentControl value={seg} onChange={setSeg} variant="pill" size="sm"
+            items={[{ value: 'a', label: 'Text', count: 'num' }, { value: 'b', label: 'Text', count: 'num' }]} />
+        </Row>
+        <Row label="filled · small">
+          <SegmentControl value={seg2} onChange={setSeg2} variant="filled" size="sm" items={OPTIONS.slice(0, 2)} />
+        </Row>
+        <Row label="outlined · small">
+          <SegmentControl value={seg3} onChange={setSeg3} variant="outlined" size="sm" items={OPTIONS.slice(0, 2)} />
+        </Row>
       </Section>
 
       <Section title="Select" note="옵션이 5개 이상일 때 사용. 눌러서 메뉴를 열어보세요.">
-        {(['lg', 'md', 'sm', 'xs'] as const).map((s) => (
+        {(['xl', 'lg', 'md', 'sm', 'xs'] as const).map((s) => (
           <Row key={s} label={s} align="start">
             <div style={{ width: 312 }}>
               <Select size={s} options={OPTIONS} value={sel[s]} onChange={(v) => setSel((p) => ({ ...p, [s]: v }))} />
@@ -186,15 +230,12 @@ export default function Showcase() {
         </Row>
       </Section>
 
-      <Section title="Badge / Credit" note="Badge 는 선택·필터 태그, Credit 은 AI 크레딧 잔량">
-        <Row label="badge">
-          <Badge>Text</Badge>
-          <Badge selected>Text</Badge>
-          <Badge selected={badge} onClick={() => setBadge((v) => !v)}>Text</Badge>
-        </Row>
-        <Row label="size sm">
-          <Badge size="sm">Text</Badge>
-          <Badge size="sm" selected>Text</Badge>
+      <Section title="Badge / Credit" note="Badge 는 읽기만 하는 라벨(2.0.0, 누를 수 없음), Credit 은 AI 크레딧 잔량">
+        <Row label="md · sm">
+          <div data-showcase="badge" style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+            <Badge>Text</Badge>
+            <Badge size="sm">Text</Badge>
+          </div>
         </Row>
         <Row label="credit">
           <Credit value={10} />
@@ -272,6 +313,97 @@ export default function Showcase() {
         <Row label="변형" align="start">
           <DarkStage><Dim loading /></DarkStage>
           <DarkStage><Dim loading={false} /></DarkStage>
+        </Row>
+      </Section>
+
+      {/* 2026-10-26 신설 — Input 대조(verify-figma)가 첫 입력칸을 잡으므로 Input 섹션 뒤(여기)에 둔다 */}
+      <Section title="Page Header" note="화면 맨 위 제목 영역. page = Heading2 24, section = Heading3 20. 버튼은 아래쪽 정렬, 주요 버튼은 하나.">
+        <div data-showcase="page-header" style={{ width: '100%' }}>
+          <Stack gap="3xl">
+            <PageHeader title="사용자 관리" description="회사 구성원의 권한과 사용량을 관리해요."
+              actions={<><Button variant="default" size={40}>내보내기</Button><Button size={40}>구성원 추가</Button></>} />
+            <PageHeader level="section" title="최근 활동" description="지난 7일 동안의 변경 내역이에요."
+              actions={<Button variant="default" size={32}>전체 보기</Button>} />
+          </Stack>
+        </div>
+      </Section>
+
+      <Section title="Form Field / Textarea" note="FormField 는 제목·필수 표시·입력칸·도움말을 묶는다. 오류 문구는 FormField 가, 입력칸은 테두리만. Textarea 는 최소 128, 내용이 길면 늘어난다.">
+        <div data-showcase="form-field" style={{ width: '100%' }}>
+          <Inline gap="lg" align="start">
+            <FormField label="이름" required helper="실명으로 적어 주세요." style={{ width: 280 }}>
+              <InputField size="md" placeholder="홍길동" />
+            </FormField>
+            <FormField label="이메일" required error="이메일 형식이 아니에요." style={{ width: 280 }}>
+              <InputField size="md" defaultValue="name@" />
+            </FormField>
+            <FormField label="요청 내용" helper="어디에 쓰려는지 함께 알려 주세요." style={{ width: 280 }}>
+              <Textarea placeholder="내용을 입력하세요" maxLength={2000} showCount />
+            </FormField>
+          </Inline>
+        </div>
+        <Row label="Textarea" align="start">
+          <div data-showcase="textarea" style={{ width: 280 }}><Textarea placeholder="내용을 입력하세요" maxLength={2000} showCount /></div>
+          <div style={{ width: 280 }}><Textarea invalid placeholder="내용을 입력하세요" /></div>
+          <div style={{ width: 280 }}><Textarea disabled placeholder="내용을 입력하세요" /></div>
+        </Row>
+      </Section>
+
+      <Section title="Stack / Inline / Container" note="코드 전용 레이아웃 부품. 간격은 spacing 토큰 이름, 폭은 sm 720 · md 960 · lg 1200.">
+        <Container size="sm" style={{ border: '1px dashed var(--color-line-normal)' }}>
+          <Stack gap="lg">
+            <Inline gap="2xs"><Button size={32}>주요</Button><Button variant="default" size={32}>보조</Button></Inline>
+            <Inline justify="between"><span>왼쪽</span><span>오른쪽</span></Inline>
+          </Stack>
+        </Container>
+      </Section>
+
+      <Section title="Status Badge / List Row / Action Bar" note="2.0.0 신설. Status Badge 는 상태 표시(누를 수 없음), List Row 는 목록·설정의 한 줄(최소 56), Action Bar 는 폼 아래 버튼 줄(데스크톱 40 · 모바일 48).">
+        <Row label="Status Badge" align="start">
+          <div data-showcase="status-badge" style={{ display: 'flex', gap: 8 }}>
+            <StatusBadge>대기</StatusBadge>
+            <StatusBadge tone="info">안내</StatusBadge>
+            <StatusBadge tone="success">완료</StatusBadge>
+            <StatusBadge tone="warning">확인 필요</StatusBadge>
+            <StatusBadge tone="error">오류</StatusBadge>
+          </div>
+        </Row>
+        <Row label="List Row" align="start">
+          <div data-showcase="list-row" style={{ width: 560, border: '1px solid var(--color-line-neutral)', borderRadius: 12, overflow: 'hidden' }}>
+            <ListRow leading={<UserIcon size={24} />} title="계정" description="이름과 이메일을 바꿔요" chevron onClick={() => {}} />
+            <ListRow title="언어" trailing="한국어" />
+            <ListRow title="알림 받기" trailing={<Toggle checked aria-label="알림 받기" onChange={() => {}} />} />
+            <ListRow title="비밀번호" description="마지막 변경 3개월 전" trailing={<Button variant="default" size={32}>변경</Button>} />
+          </div>
+        </Row>
+        <Row label="GNB" align="start">
+          <div data-showcase="gnb" style={{ width: 1000 }}>
+            <Gnb sticky={false} brand="업무 지원" items={[{ label: '홈' }, { label: '신청', active: true }, { label: '결재' }, { label: '관리' }]} />
+          </div>
+        </Row>
+        <Row label="LNB" align="start">
+          <div style={{ display: 'flex', gap: 24, height: 320 }}>
+            {(['text', 'icon', 'rail'] as const).map((t) => (
+              <div key={t} data-showcase={`lnb-${t}`} style={{ border: '1px solid var(--color-line-neutral)' }}>
+                <Lnb
+                  variant={t === 'text' ? 'text' : 'icon'}
+                  collapsed={t === 'rail'}
+                  sections={[
+                    { label: '신청', items: [{ label: '휴가 신청', icon: <UserIcon /> }, { label: '장비 대여', icon: <UserIcon />, active: true }] },
+                    { label: '관리', items: [{ label: '설정', icon: <UserIcon /> }] },
+                  ]}
+                />
+              </div>
+            ))}
+          </div>
+        </Row>
+        <Row label="Action Bar" align="start">
+          <div data-showcase="action-bar" style={{ width: 720 }}>
+            <ActionBar message="저장하지 않은 변경이 있어요">
+              <Button variant="default">취소</Button>
+              <Button>저장</Button>
+            </ActionBar>
+          </div>
         </Row>
       </Section>
 

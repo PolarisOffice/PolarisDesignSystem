@@ -109,4 +109,9 @@
   .previewGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  /* 두 칸이면 무대가 160 남짓 — 240~280 짜리 견본(Action Bar · Input)이 양옆으로 잘렸다(2026-11-02 모바일 검수).
+     목록 썸네일이라 통째로 줄여 담는다. 터치 화면엔 hover 확대가 없어 transform 이 겹치지 않는다 */
+  .previewInner {
+    transform: scale(0.6);
+  }
 }

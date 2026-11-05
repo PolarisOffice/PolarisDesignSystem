@@ -26,6 +26,7 @@ export const CHIP_ANATOMY = [
 
 /** 크기 이름과 쓰는 자리 — Design 탭 Size 그림의 이름표, Code 탭 Size 예제가 함께 읽는다 */
 export const CHIP_SIZES = [
+  { size: 'lg', height: '32px', use: '모바일(767 이하) 터치 크기. 글자 14, 아이콘 16' },
   { size: 'md', height: '28px', use: '기본' },
   { size: 'sm', height: '24px', use: '표 셀 안처럼 좁은 곳' },
 ] as const;
@@ -61,12 +62,12 @@ export const CHIP_USAGE = {
   ],
 } as const;
 
-/** Chip 과 Badge 를 고르는 기준 — 두 컴포넌트가 실제로 가진 것만 적는다 */
+/** Chip 과 Badge 를 고르는 기준 — 두 컴포넌트가 실제로 가진 것만 적는다(2.0.0 부터 Badge 는 누를 수 없다) */
 export const CHIP_VS_BADGE = [
-  { item: '글자', chip: '작고 가볍게', badge: '크고 굵게' },
+  { item: '모양', chip: '둥근 알약', badge: '모서리가 살짝 둥근 네모' },
+  { item: '누를 수 있나', chip: '있어요(× 로 지우기, 눌러서 켜고 끄기)', badge: '없어요. 읽기만 해요' },
   { item: '붙일 수 있는 것', chip: '앞 아이콘, 지우기(×), 체크 표시', badge: '없음' },
-  { item: '크기', chip: '두 단계', badge: '하나' },
-  { item: '쓰는 자리', chip: '걸린 조건을 보여 주고 지우거나, 여러 개를 골라 켜고 끌 때', badge: '글자만 있는 굵은 태그를 켜고 끌 때' },
+  { item: '쓰는 자리', chip: '걸린 조건을 보여 주고 지우거나, 여러 개를 골라 켜고 끌 때', badge: '표 셀의 역할 · 플랜 · 분류처럼 읽기만 하는 값' },
 ] as const;
 
 /* ── Code 탭 Specification ─────────────────────────────── */

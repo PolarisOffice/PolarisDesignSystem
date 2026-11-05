@@ -1,16 +1,17 @@
 import type { ReactNode } from 'react';
 
-/** 글자 크기가 곧 이름 — md 14px(body2) / sm 12px(caption1). 패딩 4/12 는 같다 */
+/** md = 높이 24 · 글자 13(body3) / sm = 높이 20 · 글자 12(caption1). 표 셀처럼 좁은 자리는 sm */
 export type BadgeSize = 'md' | 'sm';
 
+/**
+ * 읽기만 하는 라벨(역할 · 속성 · 분류). 누를 수 없다 — 눌러서 고르는 건 Chip type="select",
+ * 상태(완료 · 오류)는 Status Badge.
+ * 2.0.0 에서 selected · onClick 을 뺐다(1.x 의 켜고 끄는 Badge 는 Chip type="select" 로 옮긴다).
+ */
 export interface BadgeProps {
-  /** 라벨. Button 과 같이 자식으로 받는다 */
+  /** 라벨. 짧게(편집자 · Beta · 무료) */
   children: ReactNode;
-  /** 선택됨. 누를 수 있는 필터로 쓸 때의 켜진 상태 */
-  selected?: boolean;
-  /** 누를 수 있게 한다. 넘기면 button 으로 렌더된다 */
-  onClick?: () => void;
-  /** 기본 md. 표 셀처럼 좁은 자리에는 sm */
+  /** @default 'md' */
   size?: BadgeSize;
   className?: string;
 }

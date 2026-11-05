@@ -13,7 +13,7 @@
 ## 사용 규칙
 
 - **Base** — Simple(placeholder 만)과 Labeled(title 포함). 폼 입력에는 Labeled 를 권장해요.
-- **Size** — Select 와 같은 4단계예요. LG 52(폼) · MD 40(검색) · SM 32(표 툴바·촘촘한 화면) · XS 28(표 셀 안). MD 부터는 제목을 그리지 않으니 label 은 접근성 이름으로만 쓰여요.
+- **Size** — Select 와 같은 5단계예요. XL 52(로그인형, 칸 안 제목) · LG 48(큰 폼, Button 48 과 한 줄) · MD 40(기본, 폼·검색) · SM 32(표 툴바·촘촘한 화면) · XS 28(표 셀 안). XL 밖은 제목을 그리지 않으니 label 은 접근성 이름으로만 쓰여요.
 - **Password** — 비밀번호 필드에는 항상 눈 아이콘(Right Icon)을 제공해요. 기본 상태는 숨김(eye-off).
 - **Left Icon** — 이메일·아이디처럼 입력 유형을 아이콘으로 암시할 때. 좌측 아이콘이 있으면 padding-x 는 46px.
 - **Error** — 빨간 테두리만으론 부족해요. 반드시 Error Message 로 원인을 구체적으로 알려요.

@@ -2,8 +2,8 @@
 
 /** Anatomy 항목 — 세 표시의 역할 한 줄씩 */
 export const LOADING_ANATOMY = [
-  { n: '01', title: 'Progress Circle', desc: '1~4초의 짧은 로딩. 버튼 안이나 전체 화면 딤 위' },
-  { n: '02', title: 'Progress Bar', desc: '4초 이상, 진행률을 아는 작업' },
+  { n: '01', title: 'Progress Circle', desc: '진행률을 모르는 작업. 버튼 안 같은 좁은 자리, 전체 화면 딤 위, 백그라운드 작업' },
+  { n: '02', title: 'Progress Bar', desc: '사용자가 그 자리에서 기다리는 작업' },
   { n: '03', title: 'Skeleton', desc: '첫 진입과 목록 로딩. 실제 콘텐츠 자리에 골격만' },
 ] as const;
 
@@ -16,13 +16,15 @@ export const CIRCLE_SIZES = [
   { size: 48, ring: 32, stroke: 4, use: '전체 화면 딤 위' },
 ] as const;
 
-/** 소요 시간 기준 — Loading 세 컴포넌트가 공유하는 선택 기준이다 */
-export const DURATION_RULES = [
-  { duration: '1초 이내', rule: '표시하지 않아요.' },
-  { duration: '1~4초', rule: 'Progress Circle 또는 Skeleton' },
-  { duration: '4~10초', rule: 'Skeleton 또는 Progress Bar' },
-  { duration: '10초 이상', rule: 'Progress Bar + 예상 소요 시간' },
-  { duration: '1분 이상', rule: '백그라운드 처리 또는 취소 수단' },
+/** 고르는 기준 — 걸리는 시간이 아니라 사용자가 그 자리에서 기다리는지로 고른다(2026-11-04 C13, Figma 설명과 같음).
+ *  시간 기준은 "4초를 넘는데 진행률을 모르는 작업" 에 답이 없었다 */
+export const LOADING_RULES = [
+  { situation: '1초 안에 끝나요', rule: '표시하지 않아요.' },
+  { situation: '그 자리에서 기다리고, 진행률을 알아요', rule: 'Progress Bar Determinate. 10초를 넘으면 예상 소요 시간도 보여줘요.' },
+  { situation: '그 자리에서 기다리는데, 진행률을 몰라요', rule: 'Progress Bar Indeterminate' },
+  { situation: '버튼 안처럼 좁은 자리, 전체 화면 딤 위', rule: 'Progress Circle. 걸리는 시간과 관계없어요.' },
+  { situation: '다른 일을 하는 동안 백그라운드로 돌아요', rule: 'Progress Circle. 막대는 시작과 끝이 있는 작업으로 읽혀서 쓰지 않아요.' },
+  { situation: '레이아웃이 정해진 화면의 첫 진입, 목록 로딩', rule: 'Skeleton' },
 ] as const;
 
 export const CIRCLE_COLORS = [
@@ -43,13 +45,13 @@ export const CIRCLE_MOTION = [
 
 export const CIRCLE_USAGE = {
   do: [
-    '1~4초의 짧은 로딩에 써요.',
-    '버튼 안, 전체 화면 딤 위에 써요.',
+    '진행률을 모르는 작업에 써요.',
+    '버튼 안, 전체 화면 딤 위, 백그라운드 작업에 써요. 걸리는 시간과 관계없어요.',
     '어두운 배경에선 흰색으로 바꿔요.',
   ],
   dont: [
     '1초 안에 끝나는 작업엔 안 띄워요.',
-    '진행률이 필요한 작업엔 Progress Bar 를 써요.',
+    '그 자리에서 기다리는 작업엔 Progress Bar 를 써요.',
     '한 영역에 하나만 둬요.',
     '실패하면 로딩을 걷고 오류와 다음 행동을 안내해요.',
   ],
@@ -87,13 +89,14 @@ export const BAR_MOTION = [
 
 export const BAR_USAGE = {
   do: [
-    '4초 이상, 진행률을 아는 작업에 써요.',
+    '사용자가 그 자리에서 기다리는 작업에 써요. 진행률을 알면 Determinate, 모르면 Indeterminate.',
     '10초를 넘으면 예상 시간도 보여줘요.',
     '화면 전체 진행은 헤더 아래 전체 폭으로 둬요.',
     '항목별 진행은 그 항목 아래에 둬요.',
   ],
   dont: [
     '진행률을 모르는데 아는 것처럼 채워 보이지 않아요.',
+    '백그라운드 작업엔 쓰지 않아요.',
     '1초 안에 끝나는 작업엔 안 띄워요.',
     '한 영역에 하나만 둬요.',
     '실패하면 막대를 걷고 오류와 다음 행동을 안내해요.',

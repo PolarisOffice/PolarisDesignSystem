@@ -1,6 +1,6 @@
 /** Date Picker 스펙 — 정본: Figma Action → Date Picker(2026-10-14).
  *  하루 칸 32 · 빠른 선택 104×32 · 패널 모서리 md · 그림자 md. 패키지 date-picker/index.tsx 의 값과 같다.
- *  입력칸은 Input Field 를 그대로 쓴다(크기 4단계·제목·오류 문구 동작이 같다). */
+ *  입력칸은 Input Field 를 그대로 쓴다(크기 5단계·제목·오류 문구 동작이 같다). */
 
 export const DATE_PICKER_MODES = [
   {
@@ -68,7 +68,7 @@ export const DATE_PICKER_USAGE = {
 /* ── Code 탭 Specification ─────────────────────────────── */
 
 export const DATE_PICKER_SIZE_SPEC = [
-  { prop: '입력칸', value: 'Input Field 와 같음 (lg 52 · md 40 · sm 32 · xs 28)' },
+  { prop: '입력칸', value: 'Input Field 와 같음 (xl 52 · lg 48 · md 40 · sm 32 · xs 28)' },
   { prop: '입력칸 너비 (기본)', value: '날짜 하나 200px · 기간 280px' },
   { prop: '입력칸 ↔ 패널', value: '4px' },
   { prop: '패널 border-radius', value: '12px (radius-md)' },

@@ -6,7 +6,7 @@ import UsageGrid from '@/components/docs/UsageGrid';
 import { TabSwitchLink } from '@/components/docs/DocTabs';
 import { CaseList, CaseBlock } from '@/components/docs/CaseList';
 import { DemoCol, DemoRow, DemoSurface } from '@/components/docs/Demo';
-import { Menu, MenuDivider, MenuItem } from '@polarisoffice/pds-react';
+import { CalendarIcon, DownloadIcon, Menu, MenuDivider, MenuItem, SearchIcon } from '@polarisoffice/pds-react';
 import {
   MENU_ANATOMY,
   MENU_CASES,
@@ -14,10 +14,21 @@ import {
   MENU_ITEM_STATEFUL,
   MENU_LIST_SPEC,
   MENU_MULTI_COLUMNS,
+  MENU_RICH_ITEM_SPEC,
   MENU_SCROLL_ITEMS,
+  MENU_SELECTED_VARS,
   MENU_USAGE,
+  type MenuCaseIcon,
 } from './context-menu.data';
 import s from './context-menu.module.css';
+
+const CASE_ICONS = { search: SearchIcon, download: DownloadIcon, calendar: CalendarIcon } as const;
+function caseIcon(icon: MenuCaseIcon | undefined) {
+  if (icon == null) return undefined;
+  if (typeof icon === 'object') return icon.emoji;
+  const Icon = CASE_ICONS[icon];
+  return <Icon size={18} />;
+}
 
 /**
  * Context & Menu Item — Design 탭.
@@ -62,6 +73,10 @@ export default function ContextMenuDesign() {
         Default · Hover(배경 채움) · Selected(굵은 글씨) 세 상태예요.{' '}
         <TabSwitchLink to="code">코드로 보기</TabSwitchLink>
       </p>
+      <p>
+        선택 바탕은 회색이 기본이에요. 제품에 맞춰 필요하면 선택 바탕과 글자 색을 바꿔 써도 돼요. 이때도 한
+        화면의 강조색은 하나로 맞춰요.
+      </p>
 
       <H3>Single List</H3>
       <p>
@@ -74,15 +89,17 @@ export default function ContextMenuDesign() {
 
       <H3>아이템 구성</H3>
       <p>
-        구성은 세 가지예요. Case 1·2 는 한 메뉴에 섞일 수 있고(체브론은 하위 메뉴가 있을 때만), Case 3
-        선택 목록은 거의 단독으로 써요.
+        구성은 네 가지예요. Case 1·2 는 한 메뉴에 섞일 수 있고(체브론은 하위 메뉴가 있을 때만), Case 3
+        선택 목록은 거의 단독으로 써요. Case 4 는 아이콘과 한 줄 설명을 붙인 두 줄 항목이라 한 줄 항목과 한
+        메뉴에 섞지 않아요. 아이콘 자리에는 디자인 시스템의 선 아이콘을 넣어요. 이모지는 기기마다 모양과 색이
+        달라서 기능 메뉴에는 쓰지 않고, 안내 · 환영 · 축하 문구에서만 써요.
       </p>
       {/* 버튼 Hierarchy 형 케이스 블록 (2026-08-28 피드백 — "그레이박스로 싸서 위계 분리").
           견본은 MENU_CASES.sample 단일 소스, 실물 Menu/MenuItem 렌더 */}
       <CaseList>
         {MENU_CASES.map((c) => (
           <CaseBlock key={c.n} badge={c.n} title={c.title} sub={c.desc}>
-            <div className={s.caseMenu} inert aria-hidden="true">
+            <div className={c.sample.some((i) => i.description) ? s.caseMenuWide : s.caseMenu} inert aria-hidden="true">
               <Menu>
                 {c.sample.map((item) => (
                   <MenuItem
@@ -90,6 +107,8 @@ export default function ContextMenuDesign() {
                     hideCheck={!item.check}
                     hasSubmenu={item.submenu}
                     selected={item.selected}
+                    icon={caseIcon(item.icon)}
+                    description={item.description}
                   >
                     {item.label}
                   </MenuItem>
@@ -196,6 +215,28 @@ export function ContextMenuSpecification() {
           { key: 'value', header: '값', width: '60%' },
         ]}
         rows={MENU_ITEM_COMMON.map((r) => ({ prop: r.prop, value: <SpecVal>{r.value}</SpecVal> }))}
+      />
+
+      <H3>Item · 설명형</H3>
+      <SpecTable
+        caption="설명 항목(icon + description) 스펙"
+        columns={[
+          { key: 'prop', header: '속성', width: '25%' },
+          { key: 'value', header: '값', width: '45%' },
+          { key: 'desc', header: '설명', width: '30%' },
+        ]}
+        rows={MENU_RICH_ITEM_SPEC.map((r) => ({ prop: r.prop, value: <SpecVal>{r.value}</SpecVal>, desc: r.desc }))}
+      />
+
+      <H3>선택 색</H3>
+      <SpecTable
+        caption="선택 색을 바꾸는 CSS 변수"
+        columns={[
+          { key: 'prop', header: '변수', width: '40%' },
+          { key: 'value', header: '값', width: '35%' },
+          { key: 'desc', header: '쓰는 곳', width: '25%' },
+        ]}
+        rows={MENU_SELECTED_VARS.map((r) => ({ prop: <SpecVal>{r.prop}</SpecVal>, value: <SpecVal>{r.value}</SpecVal>, desc: r.desc }))}
       />
     </>
   );

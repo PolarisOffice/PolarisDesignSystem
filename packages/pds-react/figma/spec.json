@@ -74,7 +74,7 @@
         "color": "rgb(255, 255, 255)"
       },
       "delete": {
-        "backgroundColor": "rgb(249, 92, 92)",
+        "backgroundColor": "rgb(203, 75, 75)",
         "color": "rgb(255, 255, 255)"
       }
     },
@@ -88,22 +88,29 @@
     }
   },
   "input": {
-    "_node": "649:13814 (Input Filed)",
+    "_node": "649:13814 (Input Field — 2.0.0 Size 48 추가, 52 좌우 16, 52 모서리 12)",
     "height": 52,
-    "borderRadius": "8px",
+    "borderRadius": "12px",
     "fontSize": "14px",
     "border": {
       "default": "rgb(232, 235, 237)",
       "focus": "rgb(29, 127, 249)",
-      "error": "rgb(249, 92, 92)"
+      "error": "rgb(203, 75, 75)"
     },
-    "titleFontSize": "12px"
+    "titleFontSize": "12px",
+    "padX": "16px",
+    "lg": {
+      "height": 48,
+      "borderRadius": "12px",
+      "paddingLeft": "16px"
+    }
   },
   "toggle": {
-    "_node": "1097:36718 / 1097:36728",
-    "width": 35,
-    "height": 20,
-    "knob": 15,
+    "_node": "1097:36718(Size=MD 4448:1299 · SM 1097:36717) / 1097:36728",
+    "width": 40,
+    "height": 24,
+    "knob": 20,
+    "_size": "MD(기본) 40×24 · SM 35×20 — 2026-11-03",
     "off": "rgb(242, 244, 246)",
     "on": "rgb(29, 127, 249)",
     "labelledWidth": 61,
@@ -114,7 +121,7 @@
     "_node": "1097:36806",
     "hit": 32,
     "box": 21,
-    "borderRadius": "6.8px",
+    "borderRadius": "6px",
     "borderWidth": "2px",
     "checked": "rgb(29, 127, 249)",
     "tone_ai": "rgb(111, 58, 208)"
@@ -130,7 +137,7 @@
   },
   "tab": {
     "_node": "652:54836",
-    "height": 60,
+    "height": 48,
     "fontSize": "16px",
     "indicator": "2px",
     "primaryActive": {
@@ -142,14 +149,26 @@
       "fontWeight": "500"
     },
     "idle": {
-      "color": "rgb(114, 120, 127)"
+      "color": "rgb(114, 119, 127)"
+    },
+    "count": {
+      "_node": "652:54836 (숫자 속성, 2.0.0)",
+      "fontSize": "13px",
+      "idleColor": "rgb(158, 164, 170)",
+      "activeColor": "rgb(114, 119, 127)"
+    },
+    "small": {
+      "_node": "Size=Small(2.0.0) — 40",
+      "height": 40,
+      "fontSize": "14px",
+      "countSize": "12px"
     }
   },
   "segment": {
     "_node": "1043:9161",
-    "boxHeight": 48,
+    "boxHeight": 32,
     "pillRadius": "999px",
-    "activeRadius": "12px",
+    "activeRadius": "8px",
     "idleRadius": "20px",
     "filledActive": {
       "backgroundColor": "rgb(29, 127, 249)",
@@ -161,14 +180,54 @@
     },
     "_rule": "선택 여부와 무관하게 항목 폭이 같아야 한다(디자인은 140 고정)",
     "_noteShadow": "outlined 선택 면 = Elevation sm (2026-08-26 디자이너 확정). 이전 원시값 0 0 2px 0.08 을 대체.",
-    "outlinedShadow": "rgba(0, 0, 0, 0.04) 0px 1px 8px 0px"
+    "outlinedShadow": "rgba(0, 0, 0, 0.04) 0px 1px 8px 0px",
+    "_groupNode": "4064:1095",
+    "_noteGroup": "SegmentControl Group(2.0.0) — filled·outlined 바탕 틀. Large 48 · Medium 40 · Small 32(칸 40 · 32 · 24 + 여백 4), 모서리 16 · 12 · 8. outlined = fill/normal 회색 트랙, filled = background/base 흰 틀",
+    "groupHeight": 40,
+    "groupPadding": "4px",
+    "groupRadius": "12px",
+    "outlinedGroupBg": "rgb(242, 244, 246)",
+    "filledGroupBg": "rgb(255, 255, 255)",
+    "small": {
+      "_node": "Size=Small(2.0.0)",
+      "_note": "칸 24 · Body3 13 · 아이콘 18 · 선택 모서리 4, Group 전체 32 · 모서리 8",
+      "itemHeight": 24,
+      "fontSize": "13px",
+      "activeRadius": "4px",
+      "groupHeight": 32,
+      "groupRadius": "8px"
+    },
+    "pill": {
+      "_node": "Solid-round Large · Medium · Small",
+      "_note": "Large 48 · Body1 16(2.0.0 신설) · Medium 40 · Body1 16 · Small 32 · Body2 14, 숫자 13 · 13 · 12",
+      "lgHeight": 48,
+      "mdHeight": 40,
+      "smHeight": 32,
+      "smFontSize": "14px",
+      "smCountSize": "12px"
+    },
+    "_note": "기본 Size=Medium(2.0.0) — 칸 32 · 틀 여백 4 = 전체 40. 크기 사다리 48 · 40 · 32 는 Button · Input · Select 와 같다",
+    "large": {
+      "_node": "Size=Large(2.0.0)",
+      "_note": "칸 40 · Body1 16 · 아이콘 24 · 선택 모서리 12, Group 전체 48 · 모서리 16",
+      "itemHeight": 40,
+      "fontSize": "16px",
+      "activeRadius": "12px",
+      "groupHeight": 48,
+      "groupRadius": "16px"
+    }
   },
   "select": {
-    "_node": "852:7542",
+    "_node": "852:7542 (DropdownList — 2.0.0 Size 48 추가, 52 왼쪽 16, 52 모서리 12)",
     "sizes": {
-      "lg": {
+      "xl": {
         "height": 52,
-        "borderRadius": "8px",
+        "borderRadius": "12px",
+        "fontSize": "14px"
+      },
+      "lg": {
+        "height": 48,
+        "borderRadius": "12px",
         "fontSize": "14px"
       },
       "md": {
@@ -207,10 +266,11 @@
     "_noteShadow": "의도적 이탈(2026-08-25) — Figma 노드는 shadow-md 지만, \"스트로크 두른 메뉴가 싫다\"는 피드백으로 보더를 걷어내면서 분리를 그림자만으로 감당하게 됐다. Toast 와 같은 최상위 티어(xl) 사용."
   },
   "table": {
-    "_node": "1154:4527",
+    "_node": "1154:4527 + Table Header Cell 3692:116 + Table Body Cell 3692:153",
     "containerRadius": "16px",
-    "cellPadding": "16px 24px",
-    "fontSize": "14px",
+    "cellPadding": "12px 24px",
+    "headerFontSize": "13px",
+    "cellFontSize": "14px",
     "headerBg": "rgb(247, 248, 249)",
     "headerColor": "rgb(69, 76, 83)",
     "cellBg": "rgb(255, 255, 255)",
@@ -218,18 +278,12 @@
   },
   "badge": {
     "_node": "1096:32446",
-    "borderRadius": "99px",
-    "padding": "4px 12px",
-    "fontSize": "14px",
-    "fontWeight": "700",
-    "idle": {
-      "backgroundColor": "rgb(242, 244, 246)",
-      "color": "rgb(114, 120, 127)"
-    },
-    "selected": {
-      "backgroundColor": "rgb(217, 234, 255)",
-      "color": "rgb(29, 127, 249)"
-    }
+    "borderRadius": "6px",
+    "fontWeight": "500",
+    "backgroundColor": "rgb(242, 244, 246)",
+    "color": "rgb(69, 76, 83)",
+    "md": { "height": "24px", "padding": "0px 8px", "fontSize": "13px" },
+    "sm": { "height": "20px", "padding": "0px 6px", "fontSize": "12px" }
   },
   "credit": {
     "_node": "1096:32451",
@@ -257,8 +311,8 @@
     "fontSize": "14px"
   },
   "tooltip": {
-    "_node": "656:66163",
-    "borderRadius": "4px",
+    "_node": "656:66163 (말풍선 Frame 656:66166)",
+    "borderRadius": "6px",
     "padding": "4px 8px",
     "fontSize": "12px",
     "backgroundColor": "rgb(38, 40, 43)",
@@ -274,7 +328,7 @@
   "popup": {
     "_node": "2674:812 / 2674:824 (Property=web)",
     "_note": "모바일 변형(1065:27348, 버튼 48/45·제목 18px)은 추후 반영",
-    "width": 343,
+    "width": 400, "_noteWidth": "2026-11-04 C52 — web 400, 좁은 화면은 화면 폭 - 32(375 화면이면 343)",
     "borderRadius": "16px",
     "boxShadow": "rgba(0, 0, 0, 0.08) 0px 4px 16px 0px",
     "dim": "rgba(0, 0, 0, 0.5)",
@@ -314,7 +368,7 @@
         "stroke": 4
       }
     },
-    "indicator": "rgb(114, 120, 127)",
+    "indicator": "rgb(114, 119, 127)",
     "_noteIndicator": "label/alternative 기본. 어두운 배경·Black 버튼 위는 static/white — 48 박스를 픽셀로 읽어 확인(트랙 없음)",
     "cycleMs": 2000,
     "trimEndMs": 1667,
@@ -354,5 +408,136 @@
     "opacity": "100% → 30% → 100%",
     "ease": "ease-in-out",
     "_noteFill": "fill/normal 하나만 — 오버레이가 없어 다크 별도 지정 불필요. shimmer 그라데이션 아님"
+  },
+  "textarea": {
+    "_node": "3972:4224 (Textarea 컴포넌트셋, 2026-10-26)",
+    "minHeight": "128px",
+    "padding": "12px 16px",
+    "borderRadius": "8px",
+    "borderWidth": "1px",
+    "border": {
+      "default": "rgb(232, 235, 237)",
+      "focus": "rgb(29, 127, 249)",
+      "error": "rgb(203, 75, 75)"
+    },
+    "background": {
+      "default": "rgb(255, 255, 255)",
+      "disabled": "rgb(247, 248, 249)"
+    },
+    "fontSize": "14px"
+  },
+  "formField": {
+    "_node": "3973:4264 (Form Field 컴포넌트셋, 2026-10-26)",
+    "gap": "8px",
+    "label": {
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "color": "rgb(69, 76, 83)"
+    },
+    "required": "rgb(203, 75, 75)",
+    "helper": {
+      "fontSize": "12px",
+      "color": "rgb(114, 119, 127)"
+    },
+    "error": "rgb(203, 75, 75)"
+  },
+  "pageHeader": {
+    "_node": "3973:4376 (Page Header 컴포넌트셋, 2026-10-26)",
+    "gap": "24px",
+    "textGap": "8px",
+    "title": {
+      "page": {
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "color": "rgb(38, 40, 43)"
+      },
+      "section": {
+        "fontSize": "20px",
+        "fontWeight": "700"
+      }
+    },
+    "description": {
+      "fontSize": "14px",
+      "color": "rgb(114, 119, 127)"
+    },
+    "actionsGap": "8px"
+  },
+  "statusBadge": {
+    "_node": "Status Badge 컴포넌트셋 (Contents, 2.0.0)",
+    "height": 24,
+    "borderRadius": "99px",
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "background": "rgb(247, 248, 249)",
+    "color": "rgb(69, 76, 83)",
+    "dot": 6
+  },
+  "listRow": {
+    "_node": "List Row 컴포넌트셋 (Contents, 2.0.0)",
+    "minHeight": "56px",
+    "padding": "12px 16px",
+    "gap": "12px",
+    "title": {
+      "fontSize": "14px",
+      "fontWeight": "500"
+    },
+    "description": {
+      "fontSize": "13px",
+      "color": "rgb(114, 119, 127)"
+    }
+  },
+  "actionBar": {
+    "_node": "Action Bar 컴포넌트셋 (Action, 2.0.0)",
+    "padding": "16px 0px",
+    "gap": "8px",
+    "borderTop": "rgb(232, 235, 237)",
+    "buttonHeight": 40
+  },
+  "gnb": {
+    "_node": "GNB 컴포넌트셋 4037:1050 Breakpoint=Desktop (Action, 2.0.0)",
+    "height": 56,
+    "paddingX": "24px",
+    "background": "rgb(255, 255, 255)",
+    "brand": {
+      "fontSize": "16px",
+      "fontWeight": "700"
+    },
+    "menuGap": "20px",
+    "itemPadding": "0px 10px",
+    "menu": {
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "active": "rgb(38, 40, 43)",
+      "idle": "rgb(114, 119, 127)"
+    }
+  },
+  "lnb": {
+    "_node": "LNB 컴포넌트셋 4038:1096 (Action, 2.0.0)",
+    "text": {
+      "width": 240,
+      "padding": "24px 16px",
+      "itemPadding": "0px 10px 0px 24px", "_noteItemPadding": "2026-11-04 Figma item 높이 40 · 좌우 10 / 24(묶음 안 들여쓰기) — 코드는 높이 40 고정이라 위아래 0",
+      "itemFontSize": "13px",
+      "radius": "8px",
+      "activeBackground": "rgb(242, 244, 246)",
+      "activeWeight": "500",
+      "label": {
+        "fontSize": "12px",
+        "fontWeight": "500",
+        "color": "rgb(158, 164, 170)"
+      }
+    },
+    "icon": {
+      "width": 240,
+      "paddingX": "12px",
+      "itemHeight": 40,
+      "itemFontSize": "13px",
+      "gap": "10px",
+      "divider": "1px solid rgb(232, 235, 237)"
+    },
+    "rail": {
+      "width": 64,
+      "cell": 40
+    }
   }
 }

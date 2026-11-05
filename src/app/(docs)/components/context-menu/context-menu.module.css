@@ -32,3 +32,10 @@
   width: 168px;
   margin-inline: auto;
 }
+
+/* 설명 항목 견본(Case 4) — 폭 280 은 설명형 항목 권장 폭 280~360 의 하한 */
+.caseMenuWide {
+  width: 280px;
+  max-width: 100%; /* 좁은 화면에서 케이스 블록 밖으로 넘치지 않게 */
+  margin-inline: auto;
+}

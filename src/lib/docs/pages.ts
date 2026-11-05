@@ -63,6 +63,28 @@ export const PAGES: PageMeta[] = [
   { path: '/components/table', title: 'Table', description: '표 형식 데이터' },
   { path: '/components/chip', title: 'Chip', description: '조건을 보여 주거나 여러 개를 고르는 칩' },
   { path: '/components/date-picker', title: 'Date Picker', description: '날짜 하나나 기간을 고르는 입력칸과 달력' },
+  { path: '/components/textarea', title: 'Textarea', description: '여러 줄 글을 받는 입력칸' },
+  { path: '/components/form-field', title: 'Form Field', description: '제목·필수 표시·입력칸·도움말을 묶는 폼 항목 한 줄' },
+  { path: '/components/page-header', title: 'Page Header', description: '화면 맨 위 제목·설명·버튼 영역' },
+  { path: '/components/stack', title: 'Stack · Inline · Container', description: '간격과 폭을 이름으로 정하는 레이아웃 부품' },
+  { path: '/components/status-badge', title: 'Status Badge', description: '상태를 점 하나로 보여 주는 배지' },
+  { path: '/components/list-row', title: 'List Row', description: '목록·설정 화면의 한 줄' },
+  { path: '/components/card', title: 'Card', description: '정보 한 묶음을 담는 면' },
+  { path: '/components/gnb', title: 'GNB', description: '화면 맨 위 한 줄(앱 이름·메뉴·도구)' },
+  { path: '/components/lnb', title: 'LNB', description: '화면 왼쪽 세로 메뉴' },
+  { path: '/components/action-bar', title: 'Action Bar', description: '폼·설정 화면 아래 버튼 줄' },
+
+  // 2026-10-29 신설 — 화면 템플릿(목록 · 상세 · 미리보기는 src/templates/templates.data.ts 를 함께 읽는다)
+  { path: '/templates', title: 'Templates', description: 'PDS 컴포넌트로 짠 화면 한 장. 골라서 내용만 바꿔 쓰는 템플릿' },
+  { path: '/templates/list', title: '목록 · 표', description: '상태 탭과 검색 줄이 붙은 표 화면' },
+  { path: '/templates/form', title: '입력 폼', description: '칸을 채워 한 번에 보내는 신청 · 등록 화면' },
+  { path: '/templates/detail', title: '상세', description: '한 건을 자세히 보고 처리하는 화면' },
+  { path: '/templates/settings', title: '설정', description: '바꾸면 바로 적용되는 설정 화면' },
+  { path: '/templates/library', title: '문서 보관함', description: '종류 탭과 파일 카드가 깔린 보관함 화면' },
+  { path: '/templates/dashboard', title: '대시보드', description: '숫자 · 목록 · 파일 카드를 모은 첫 화면' },
+  { path: '/templates/result', title: '완료 · 오류', description: '신청 완료 · 권한 없음 · 페이지 없음 · 점검 중 화면' },
+  { path: '/templates/landing', title: '랜딩', description: '서비스를 소개하고 시작하게 하는 첫 페이지' },
+  { path: '/templates/board', title: '게시판', description: '공지 · 글 목록과 글 읽기 화면' },
 
   { path: '/ai', title: 'Skill 파일', description: 'PDS 스킬 파일 다운로드와 AI 툴 설치 안내' },
   // 킷 전용(PAX 동봉본엔 없음) — 사이드바 항목은 nav.ts 가 IS_EMBED 로 뺀다. 공개 서버(IS_HOSTED)는 업로드 없는 MCP 연결 안내

@@ -19,7 +19,7 @@ const CHECK_PATH = 'M3.5 8.2l3 3 6-6.4';
  * 눌리는 칩인지 알 수 없다:
  *  · default(조건 칩) — 걸린 조건·값을 보여 준다. 회색 면. 앞 아이콘(leftIcon)·지우기(onRemove)
  *  · select(선택 칩)  — 눌러서 켜고 끈다. 흰 면에 테두리, 켜지면 파란 면 + 앞에 체크(checkIcon 으로 끌 수 있다)
- * Badge(14px·굵게, 켜고 끄는 태그)는 그대로 남는다.
+ * Badge 는 2.0.0 부터 읽기만 하는 네모 라벨이다(켜고 끄는 기능은 이 select 로 옮겼다 — 2026-10-29).
  *
  * md 는 Figma Filter Chip 실측(높이 28 · 13/500 · 여백 12, × 쪽 6). sm·아이콘 쪽 여백은 같은 비례로 정했다.
  */
@@ -33,6 +33,8 @@ const SIZES: Record<
   { fontSize: string; line: number; padX: number; padIcon: number; padRemove: number; icon: number; removeBox: number; glyph: number }
 > = {
   // 13px × 1.5 = 19.5 면 칩 높이가 27.5 가 된다 — 줄 높이를 px 로 박는다(20 + 8 = 28, 16 + 8 = 24)
+  // lg = 모바일(767 이하) 터치 크기 32 — 글자 14, 아이콘 16, 좌우 12 (2026-11-04 C20)
+  lg: { fontSize: font.body2Size, line: 24, padX: 12, padIcon: 10, padRemove: 8, icon: 16, removeBox: 20, glyph: 14 },
   md: { fontSize: font.body3Size, line: 20, padX: 12, padIcon: 8, padRemove: 6, icon: 16, removeBox: 18, glyph: 14 },
   sm: { fontSize: font.caption1Size, line: 16, padX: 10, padIcon: 6, padRemove: 4, icon: 14, removeBox: 16, glyph: 12 },
 };
@@ -209,4 +211,4 @@ function ChipBase({
 }
 
 /** 선택 여부는 상호작용으로 정해지므로 축으로 선언하지 않는다 — 종류와 크기만 */
-export const Chip = withSupported(ChipBase, { type: ['default', 'select'], size: ['md', 'sm'] });
+export const Chip = withSupported(ChipBase, { type: ['default', 'select'], size: ['lg', 'md', 'sm'] });

@@ -142,3 +142,23 @@ export function SortDescIcon({ size, ...rest }: IconProps) {
     </svg>
   );
 }
+
+/** 햄버거 — 좁은 화면에서 GNB 메뉴·LNB 서랍을 연다 */
+export function MenuIcon({ size, ...rest }: IconProps) {
+  return (
+    <svg {...base(size)} {...rest}>
+      <path d="M4 6h16M4 12h16M4 18h16" {...stroke} />
+    </svg>
+  );
+}
+
+/** 더보기(⋯) — Card 오른쪽 위 동작 등. Figma Icon 세트 ellipsis 24 모양(지름 4 점 셋, 가운데 12) */
+export function MoreIcon({ size, ...rest }: IconProps) {
+  return (
+    <svg {...base(size)} {...rest}>
+      <circle cx="5.33" cy="12" r="2" fill="currentColor" />
+      <circle cx="12" cy="12" r="2" fill="currentColor" />
+      <circle cx="18.67" cy="12" r="2" fill="currentColor" />
+    </svg>
+  );
+}

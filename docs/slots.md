@@ -36,7 +36,7 @@ segment/filled             Type=Primary(채움)
 
 | 축 | 값 |
 |---|---|
-| `variant` | `primary` · `default` · `ai` · `sub` · `gray` · `black` · `delete` · `ghost` · `blackGhost` · `deleteGhost` |
+| `variant` | `primary` · `default` · `ai` · `sub` · `gray` · `black` · `delete` · `ghost` · `blackGhost` · `deleteGhost` · `text` |
 | `size` | `64` · `54` · `48` · `40` · `32` · `24` (숫자) |
 
 **상태** — 구멍을 따로 뚫지 않습니다. `hover` 는 컴포넌트가 처리하고, 비활성은 `disabled`, 진행 중은 `loading` 을 넘깁니다.
@@ -65,12 +65,12 @@ Status 는 prop 이 아니라 **상호작용과 값으로 결정**됩니다. 구
 
 | 옵션 | prop |
 |---|---|
-| 좌측 아이콘 | `leftIcon={<Icon/>}` (lg·md 18×18, sm·xs 16×16 — 아이콘에 `size` 를 주지 않으면 자리에 맞춰집니다) |
+| 좌측 아이콘 | `leftIcon={<Icon/>}` (xl·lg·md 18×18, sm·xs 16×16 — 아이콘에 `size` 를 주지 않으면 자리에 맞춰집니다) |
 | 비밀번호 표시/숨김 | `revealToggle` |
 | 가로 채움 | `fullWidth` |
-| 크기 | `size` — `lg`(52, 기본) · `md`(40) · `sm`(32) · `xs`(28). lg 밖은 제목을 그리지 않습니다 |
+| 크기 | `size` — `xl`(52, 칸 안 제목 로그인형) · `lg`(48) · `md`(40) · `sm`(32) · `xs`(28). 안 주면 label 이 있을 때 xl, 없을 때 lg. xl 밖은 제목을 그리지 않습니다 |
 
-구멍 이름에는 크기가 없습니다 — 구멍은 `lg` 기준이고, 다른 크기는 연결 코드에 `size` 를 적어 씁니다.
+구멍 이름에는 크기가 없습니다 — 구멍은 `xl`(칸 안 제목) 기준이고, 다른 크기는 연결 코드에 `size` 를 적어 씁니다.
 
 ---
 
@@ -84,7 +84,7 @@ Status 는 prop 이 아니라 **상호작용과 값으로 결정**됩니다. 구
        <Toggle checked={on} onChange={setOn} label="Text" />
 ```
 
-`label` 을 주면 넓은 형태(61×25), 없으면 기본(35×20)입니다. 비활성은 `disabled`.
+`label` 을 주면 넓은 형태(61×25), 없으면 기본 MD(40×24)입니다. 촘촘한 자리는 `size="sm"`(35×20). 비활성은 `disabled`.
 
 ---
 
@@ -165,9 +165,9 @@ Status 는 prop 이 아니라 **상호작용과 값으로 결정**됩니다. 구
 
 | Figma Type | prop |
 |---|---|
-| `solid-round` | `pill` — 캡슐형. `count` 로 개수 배지 |
+| `Solid-round` | `pill` — 캡슐형. `count` 로 개수 배지 |
 | `Primary` | `filled` — 선택 항목을 accent 로 채움 |
-| `secondary` | `outlined` — 선택 항목이 흰 배경 + 그림자 |
+| `Secondary` | `outlined` — 선택 항목이 흰 배경 + 그림자 |
 
 **주의** — 선택해도 항목 폭이 변하지 않아야 합니다(디자인은 140 고정). `filled`·`outlined` 는 자동으로 균등 분할됩니다.
 
@@ -175,16 +175,16 @@ Status 는 prop 이 아니라 **상호작용과 값으로 결정**됩니다. 구
 
 ## 8. Select
 
-**Figma** `Overlay → DropdownList` · Property 1 = Default / Variant2(열림) · Size = 52 / 40 / 32 / 28
+**Figma** `Overlay → DropdownList` · State = Placeholder / Selected / Open(열림) / Error(테두리만 — `invalid`) · Size = 40(기본) / 48 / 52 / 32 / 28
 
 ```
-구멍   select/{lg|md|sm|xs}
+구멍   select/{xl|lg|md|sm|xs}
 연결   <Select size="lg" options={[…]} value={v} onChange={setV} />
 ```
 
 | 축 | 값 |
 |---|---|
-| `size` | `lg`(52) · `md`(40) · `sm`(32) · `xs`(28) — InputField 와 같은 4단계 |
+| `size` | `xl`(52) · `lg`(48, 기본) · `md`(40) · `sm`(32) · `xs`(28) — InputField 와 같은 5단계 |
 
 열림 상태는 클릭하면 나옵니다 — 테두리가 accent 로 바뀌고 메뉴가 트리거와 같은 너비로 열립니다. 메뉴는 Context & Menu Item 을 그대로 씁니다.
 
@@ -207,8 +207,10 @@ Status 는 prop 이 아니라 **상호작용과 값으로 결정**됩니다. 구
 | `hasSubmenu` | 우측 화살표 |
 | `hideCheck` | 좌측 체크 자리 없앰 |
 | `disabled` | 비활성 |
+| `icon` | 왼쪽 아이콘 18(선 아이콘이나 이모지). 주면 체크 자리 대신 쓴다 |
+| `description` | 레이블 아래 한 줄 설명 — 두 줄 항목(피그마 `Type=Description`) |
 
-폭은 부모를 채웁니다 — 고정 px 를 주지 않는 것이 규칙입니다.
+폭은 부모를 채웁니다 — 고정 px 를 주지 않는 것이 규칙입니다. 선택 색은 CSS 변수 `--pds-menu-selected-bg` · `--pds-menu-selected-color` 로 바꿉니다.
 
 ---
 
@@ -226,10 +228,10 @@ Status 는 prop 이 아니라 **상호작용과 값으로 결정**됩니다. 구
 
 ### Chip
 
-**Figma** `Action → Chip` · Type Default / Select · Size 28 / 24 · State Default / Selected · Icon · Remove · Check
+**Figma** `Action → Chip` · Type Default / Select · Size 32 / 28 / 24 · State Default / Selected · Show Icon · Show Remove · Show Check(켜고 끄는 속성)
 
 ```
-구멍   chip/{default|select}/{md|sm}/{default|selected}
+구멍   chip/{default|select}/{lg|md|sm}/{default|selected}
 연결   <Chip>Text</Chip>
        <Chip leftIcon={<UserIcon size={16} />} onRemove={…}>Text</Chip>
        <Chip type="select" size="sm" selected onClick={…}>Text</Chip>
@@ -321,6 +323,19 @@ Status 는 prop 이 아니라 **상호작용과 값으로 결정**됩니다. 구
 
 `onClose` 는 Esc·딤 클릭에 연결됩니다. X 표시는 `showCloseButton` 이 따로 정합니다 — 레이블이 '닫기'면 끕니다.
 
+### 넓은 팝업 (size="wide")
+
+**Figma** `Feedback → Popup` · `Size=Wide` · 입력칸 3개 이상 · 본문은 `Content` 슬롯(Form Field 를 넣는다)
+
+```
+연결   <Popup size="wide" open title="업무 추가" onClose={…}
+              footer={<><Button variant="default">취소</Button><Button>추가</Button></>}>
+         <Stack gap="sm">{FormField …}</Stack>
+       </Popup>
+```
+
+폭 480, 머리(제목 + 닫기 X) · 본문(넘치면 스크롤) · 버튼 줄(위 구분선). 바깥(딤)을 눌러도 닫지 않습니다 — X · Esc 로만. 입력칸 1~2개면 기본 팝업 본문에 넣습니다.
+
 ---
 
 ## 16. Dim
@@ -340,7 +355,7 @@ Status 는 prop 이 아니라 **상호작용과 값으로 결정**됩니다. 구
 
 ## 17. Icon Button
 
-**Figma** 없음 — md 스펙(`icon-button`)만 있습니다.
+**Figma** `Action → IconButton` · Type Ghost / Filled · State Default / Hover / Pressed / Disabled · Size 40 / 32 / 28 (코드 `variant="ghost" | "filled"`)
 
 ```
 구멍   icon-button/{40|32|28}
@@ -419,20 +434,106 @@ Status 는 prop 이 아니라 **상호작용과 값으로 결정**됩니다. 구
 연결   <Pagination page={1} pageSize={10} total={95} onPageChange={…} />
 ```
 
-`TableEmpty` 는 표의 `emptyState` 자리에만 둡니다. `TableToolbar` 와 표 사이 12px 은 쓰는 쪽이 줍니다. 적용 필터 칩은 `below` 에 `Chip`(onRemove)을 놓습니다.
+`Pagination` 은 이전 · 번호 · 다음을 함께 그립니다. 번호는 처음 · 끝과 지금 주변만 보이고 나머지는 `…` 로 접습니다(479 이하는 지금 페이지만).
+
+`TableEmpty` 는 표의 `emptyState` 자리에만 둡니다. `TableToolbar` 와 표 사이 12px 은 쓰는 쪽이 줍니다. 적용 필터 칩은 `below` 에 `Chip`(onRemove)을 놓습니다. 767 이하에서는 `start` 의 첫 칸(검색)이 한 줄을 다 쓰고, 나머지 칸과 `end` 가 다음 줄을 나눠 씁니다.
 
 ---
 
-## 22. 아이콘
+## 23. Textarea · Form Field
+
+**Figma** `Action → Textarea` · `Action → Form Field` (2026-10-26)
+
+```
+구멍   textarea/{default|error|disabled}      form-field/{default|error}
+연결   <Textarea maxLength={2000} showCount />
+       <FormField label="이메일" required helper="…" error={err}><InputField size="md" /></FormField>
+```
+
+FormField 의 입력칸은 하나(InputField size md · Textarea · Select). 오류 문구는 FormField 가 그리고 입력칸은 `invalid` 로 테두리만 바뀐다(FormField 가 자동으로 넣는다).
+
+---
+
+## 24. Page Header
+
+**Figma** `Contents → Page Header` · Level 2 · Breakpoint 2(Desktop · Mobile — 코드는 화면 폭 767 이하에서 저절로 Mobile) · Secondary(보조 버튼 · 더보기 = `moreActions`)
+
+```
+구멍   page-header/{page|section}
+연결   <PageHeader title="사용자 관리" description="…" moreActions={[{ label: '내보내기', icon, onClick }]} actions={<Button>추가</Button>} />
+```
+
+화면 맨 위에 하나(page). 화면 안 구역 제목은 section. 버튼 크기는 PageHeader 가 정한다(page 40 · section 32, 767 이하 32. size 를 주지 않는다). 주 버튼은 `actions` 에 하나, 보조 동작은 `moreActions`. 767 이하에서는 제목 줄 더보기(⋯)로 접힙니다.
+
+---
+
+## 25. Stack · Inline · Container (코드 전용)
+
+피그마는 오토 레이아웃이 같은 역할을 하므로 컴포넌트가 없다. 간격·폭은 이름으로만 받는다(Foundation → Layout).
+
+```
+구멍   stack   inline   container/{sm|md|lg|full}
+연결   <Container size="lg"><Stack gap="lg">…</Stack></Container>
+```
+
+---
+
+## 26. Status Badge · List Row · Action Bar
+
+**Figma** `Contents → Status Badge` · `Contents → List Row` · `Action → Action Bar` (1.3.0)
+
+```
+구멍   status-badge/{neutral|info|success|warning|error}   list-row   action-bar
+연결   <StatusBadge tone="success">완료</StatusBadge>
+       <ListRow leading={<UserIcon size={24} />} title="계정" description="…" chevron onClick={…} />
+       <ActionBar message="저장하지 않은 변경이 있어요"><Button variant="default">취소</Button><Button>저장</Button></ActionBar>
+```
+
+Status Badge 는 누를 수 없다(켜고 끄는 태그는 Chip select). List Row 여러 개는 카드 안에 붙여 쌓고 구분선을 두지 않는다. Action Bar 의 버튼에는 size 를 주지 않는다(데스크톱 40 · 모바일 48 로 맞춘다).
+
+---
+
+## 27. GNB · LNB · AppShell
+
+**Figma** `Action → GNB` · `Action → LNB` (1.3.0)
+
+```
+구멍   gnb   lnb/{text|icon}   app-shell
+연결   <AppShell gnb={<Gnb brand={…} items={[…5개 이하]} actions={…} />}>…</AppShell>
+       <AppShell gnb={<Gnb brand={…} actions={…} />} lnb={<Lnb variant="icon" sections={[…]} />}>…</AppShell>
+```
+
+메뉴 5개 이하는 GNB 가운데(틀 1), 6개 이상이거나 묶음이 있으면 GNB 메뉴를 비우고 LNB(틀 2). LNB 는 text 232 · icon 240 · icon + collapsed 64 레일. 960 이하는 GNB 햄버거가 서랍을 연다.
+
+---
+
+## 28. 아이콘
 
 ```
 구멍   download-icon · user-icon · search-icon · close-icon · filter-icon
        chevron-left-icon · chevron-right-icon · chevron-down-icon
-       sort-icon · sort-asc-icon · sort-desc-icon
+       sort-icon · sort-asc-icon · sort-desc-icon · more-icon
 연결   <SearchIcon />            크기·색은 부모를 따른다(1.25em, currentColor)
 ```
 
 문서 예제와 표(검색·필터·정렬·페이지 이동)가 쓰는 최소 세트입니다 — PDS 아이콘 시스템 전체가 아닙니다.
+
+---
+
+## 29. Card · New Badge
+
+**Figma** `Contents → Card` · `Contents → Badge`(New) (2.0.0)
+
+```
+구멍   card/{default|hover|selected|disabled}   new-badge/{sm|md|lg}
+연결   <Card media={<Thumb />} isNew title="하반기 사업 계획.pptx" description="김하늘 · 10분 전"
+             action={<IconButton size={28} icon={<MoreIcon size={18} />} aria-label="더보기" />} />
+       <Card title="결재 대기" isNew flush>{rows}</Card>
+       <Card selected={on} onClick={toggle} title="회의록" description="…" />
+       <NewBadge />
+```
+
+겉모양(테두리 line-neutral · 모서리 12 · 여백 20)만 정하고 안은 다른 컴포넌트로 채운다. 제목 옆 배지는 하나(`badge`). New 는 `isNew` — 미디어가 있으면 미리보기 오른쪽 위, 없으면 제목 옆. 카드 전체가 눌리는 카드(`onClick`·`href`·`selected`)에는 `action` 을 두지 않는다. `selected` 를 주면 고르는 카드 — 체크는 미디어가 있으면 왼쪽 위, 없으면 오른쪽 위(제목 줄 끝).
 
 ---
 

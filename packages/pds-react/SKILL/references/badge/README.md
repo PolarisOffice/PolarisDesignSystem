@@ -8,20 +8,19 @@
 
 **Badge**
 
-선택·필터 태그. 눌러서 켜고 끄는 칩 형태.
+읽기만 하는 라벨. 역할 · 속성 · 분류를 모서리 6 의 작은 네모로 보여 준다(누를 수 없다).
 
 ## 사용 규칙
 
-- 필터·카테고리 선택처럼 여러 개를 동시에 켤 수 있는 자리에 쓴다. 단일 선택 전환은 SegmentControl.
-- `selected` 로 켜짐을 표시하고 `onClick` 으로 토글한다.
-- `size="sm"` 은 글자 12px — 표 셀처럼 좁은 자리. 기본 md 는 14px.
+- 표 셀의 역할(편집자) · 플랜(무료) · 표시(Beta)처럼 읽기만 하는 값에 쓴다. 눌러서 고르는 건 Chip type="select", 상태(완료 · 오류)는 StatusBadge.
+- 2.0.0 부터 `selected` · `onClick` 이 없다. 1.x 에서 켜고 끄던 Badge 는 Chip type="select" 로 옮긴다.
+- `size="sm"` 은 높이 20 · 글자 12 — 표 셀처럼 좁은 자리. 기본 md 는 높이 24 · 글자 13.
 
 ## 예제
 
 ```tsx
 import { Badge } from '@/components/pds';
 
-<Badge selected onClick={() => {}}>디자인</Badge>
-<Badge onClick={() => {}}>개발</Badge>
-<Badge size="sm">편집자</Badge>
+<Badge>편집자</Badge>
+<Badge size="sm">Beta</Badge>
 ```

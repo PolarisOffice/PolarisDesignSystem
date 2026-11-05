@@ -66,7 +66,8 @@ function search(query: string): Entry[] {
   return scored.sort((a, b) => b.score - a.score).slice(0, 20).map((x) => x.e);
 }
 
-export default function SearchDialog() {
+/** onOpen — 열릴 때 부른다. 헤더가 모바일 목차 드로어를 닫는 데 쓴다(드로어 위에 검색이 겹쳐 보였다, 2026-11-02 모바일 검수) */
+export default function SearchDialog({ onOpen }: { onOpen?: () => void }) {
   const router = useRouter();
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -96,13 +97,14 @@ export default function SearchDialog() {
   }, []);
 
   const open = useCallback(() => {
+    onOpen?.();
     reportedRef.current = false;
     setQuery('');
     setCursor(0);
     dialogRef.current?.showModal();
     // showModal 이 autofocus 를 이미 처리하지만, 재오픈 시를 위해 명시
     requestAnimationFrame(() => inputRef.current?.focus());
-  }, []);
+  }, [onOpen]);
 
   const close = useCallback(() => {
     report(false);

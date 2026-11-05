@@ -42,12 +42,12 @@ import s from './toast.module.css';
  * 원본은 `packages/pds-react/src/components/toast/index.tsx` 의 `StatusIcon`(20px 자리
  * 안의 16px 글리프, 원+기호 일체형 self-contained SVG)인데 export 되지 않고, Toast
  * 전체를 표 셀에 앉힐 수도 없어 소스의 지오메트리와 토큰 참조(원 = state-error /
- * state-success 폴백 포함 그대로, 기호 = static-white)를 축자로 옮겼다 — 임의 창작
+ * po-green-50 — 패키지 tokens.ts toastSuccess 와 같음, 기호 = static-white)를 축자로 옮겼다 — 임의 창작
  * 아님. **원본 StatusIcon 이 바뀌면 여기도 같이 고칠 것.**
  */
 function StatusIconSample({ type, decorative = false }: { type: 'success' | 'error'; decorative?: boolean }) {
   const tint =
-    type === 'success' ? 'var(--color-state-success, #51b41b)' : 'var(--color-state-error, #f95c5c)';
+    type === 'success' ? 'var(--primitive-po-green-50, #51b41b)' : 'var(--color-state-error, #cb4b4b)';
   const glyph = 'var(--color-static-white, #ffffff)';
   return (
     <span

@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { H2 } from '@/components/docs/Heading';
+import Link from 'next/link';
 import PageLead from '@/components/docs/PageLead';
 import SpecTable from '@/components/docs/SpecTable';
 import { pageMeta } from '@/lib/docs/pages';
 import { BREAKPOINTS, GRID_TERMS, SVG_COL_XS } from './grid.data';
+import { CONTAINER_WIDTHS, PAGE_MARGIN } from '../layout.data';
 import s from './grid.module.css';
 
 const meta = pageMeta('/foundation/grid')!;
@@ -94,6 +96,21 @@ export default function GridPage() {
           gutters: b.gutters,
           margins: b.margins,
         }))}
+      />
+
+      <H2>콘텐츠 폭</H2>
+      <p>
+        화면 성격에 따라 본문 최대 폭을 골라요. {PAGE_MARGIN} 화면 틀은 <Link href="/components/gnb">GNB</Link>, 완성된 화면 예는{' '}
+        <Link href="/templates">Templates</Link> 에 있어요.
+      </p>
+      <SpecTable
+        caption="콘텐츠 폭(Container)"
+        columns={[
+          { key: 'size', header: '단계', width: '16%' },
+          { key: 'width', header: '최대 폭', width: '20%' },
+          { key: 'use', header: '쓰는 화면', width: '64%' },
+        ]}
+        rows={CONTAINER_WIDTHS.map((c) => ({ size: c.size, width: c.width, use: c.use }))}
       />
     </>
   );

@@ -14,8 +14,13 @@ import {
   POPUP_CONTEXT,
   POPUP_TYPOGRAPHY,
   POPUP_USAGE,
+  POPUP_VS_INPUT,
   POPUP_X_RULES,
+  POPUP_WIDE_CONTAINER,
 } from './popup.data';
+import Link from 'next/link';
+import { TemplateThumb } from '@/components/docs/TemplateFrame';
+import { ConfirmPreview, ShortInputPreview, WidePreview } from './popup.demo';
 import s from './popup.module.css';
 
 /**
@@ -28,6 +33,16 @@ import s from './popup.module.css';
  * 디자인 검토 반영(2026-08-28): Case > 의도와 맥락의 각 케이스에 실물 Popup 프리뷰 —
  * 포지셔닝만 중화한 진짜 컴포넌트(toast 확정 패턴), 구 "예) …" 텍스트 줄은 프리뷰가 대신한다.
  */
+/** '입력이 있을 때' 경우별 견본 — POPUP_VS_INPUT 순서(확인 · 짧은 입력 · 넓은 팝업 · 입력 폼 화면). 화면은 템플릿 썸네일로 그 템플릿에 보낸다 */
+const INPUT_PREVIEWS = [
+  <ConfirmPreview key="c" />,
+  <ShortInputPreview key="a" />,
+  <WidePreview key="b" />,
+  <Link key="f" href="/templates/form" className={s.formThumb} aria-label="입력 폼 템플릿 보기">
+    <TemplateThumb slug="form" />
+  </Link>,
+];
+
 export default function PopupDesign() {
   return (
     <>
@@ -129,6 +144,20 @@ export default function PopupDesign() {
         </CaseBlock>
       </CaseList>
 
+      <H3>입력이 있을 때</H3>
+      <p>
+        입력칸 수로 고르면 돼요. 1~2개는 기본 팝업에 넣고, 3개 이상은 폭이 넓은 팝업(<code>size=&quot;wide&quot;</code>)을 써요.
+        설명 · 첨부까지 있는 긴 입력은 팝업 대신 화면으로 보내요. <TabSwitchLink to="code">코드에서 열어 보기</TabSwitchLink>
+      </p>
+      <CaseList>
+        {/* 경우마다 실물 팝업을 펼쳐 둔다 — 열고 닫는 데모는 Code 탭(2026-11-02 디자인 검토) */}
+        {POPUP_VS_INPUT.map((c, i) => (
+          <CaseBlock key={c.title} badge={String(i + 1).padStart(2, '0')} title={c.title} sub={c.desc}>
+            {INPUT_PREVIEWS[i]}
+          </CaseBlock>
+        ))}
+      </CaseList>
+
       <H2>Guidelines</H2>
       <UsageGrid do={[...POPUP_USAGE.do]} dont={[...POPUP_USAGE.dont]} />
 
@@ -189,6 +218,17 @@ export function PopupSpecification() {
           primary: <SpecVal>{r.primary}</SpecVal>,
           secondary: <SpecVal>{r.secondary}</SpecVal>,
         }))}
+      />
+
+      <H3>넓은 팝업 (size="wide")</H3>
+      <SpecTable
+        caption="넓은 팝업 스펙"
+        columns={[
+          { key: 'prop', header: '속성', width: '28%' },
+          { key: 'value', header: '값', width: '36%' },
+          { key: 'desc', header: '설명', width: '36%' },
+        ]}
+        rows={POPUP_WIDE_CONTAINER.map((r) => ({ prop: r.prop, value: <SpecVal>{r.value}</SpecVal>, desc: r.desc }))}
       />
 
       <H3>Typography</H3>

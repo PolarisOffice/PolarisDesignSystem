@@ -1,11 +1,15 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { Children, Fragment, cloneElement, isValidElement, useEffect, useRef, useState } from 'react';
 
 import { color, font, motion, radius } from '../../tokens.js';
 import { withSupported } from '../../supported.js';
+import { DatePicker } from '../date-picker/index.js';
+import { InputField } from '../input/index.js';
+import { Select } from '../select/index.js';
+import { useMedia } from '../table/cell.js';
 
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactElement, ReactNode } from 'react';
 import type { TableToolbarProps } from './types.js';
 
 /**
@@ -16,12 +20,29 @@ import type { TableToolbarProps } from './types.js';
  * 일괄 작업 중엔 보이지 않게 하되 자리는 남긴다 — 행을 고르는 순간 표가 올라가지 않게(2026-10-08 디자인 결정).
  *
  * 바깥 여백은 갖지 않는다 — 표와의 간격 12px 은 쓰는 쪽이 준다.
+ *
+ * 좁은 화면(767 이하)에서는 start 의 첫 칸(검색)이 한 줄을 다 쓰고, 나머지 칸과 end 가 다음 줄을 나눠 쓴다
+ * (2026-10-30 — 그전엔 줄바꿈되며 end 만 혼자 다음 줄 오른쪽에 떨어졌다).
  */
 const ROW_MIN_H = 40;
 const GAP = 8;
 const END_GAP = 12;
 const BELOW_GAP = 8;
 const CLEAR_H = 24;
+
+const MOBILE = '(max-width: 767px)';
+
+/** start 를 칸 단위로 편다 — 쓰는 쪽은 보통 <>…</> 로 넘긴다 */
+const flat = (n: ReactNode): ReactNode[] =>
+  Children.toArray(n).flatMap((c) => (isValidElement<{ children?: ReactNode }>(c) && c.type === Fragment ? flat(c.props.children) : [c]));
+
+/** 좁은 화면에서 칸을 늘린다 — 폭을 스스로 정하는 InputField · Select · DatePicker 만 폭을 100% 로 바꾼다 */
+const stretch = (c: ReactNode) => {
+  if (!isValidElement(c)) return c;
+  if (c.type === InputField) return cloneElement(c as ReactElement<{ fullWidth?: boolean }>, { fullWidth: true });
+  if (c.type === Select || c.type === DatePicker) return cloneElement(c as ReactElement<{ width?: number | string }>, { width: '100%' });
+  return c;
+};
 
 const row: CSSProperties = {
   display: 'flex',
@@ -85,8 +106,29 @@ function ClearButton({ label, onClick }: { label: string; onClick: () => void })
   );
 }
 
+/** 좁은 화면 1행 — 첫 칸 한 줄, 나머지 칸이 남는 폭을 나눠 갖고 end 는 그 줄 끝 */
+function NarrowRows({ start, end }: { start?: ReactNode; end?: ReactNode }) {
+  const [first, ...rest] = flat(start);
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: GAP }}>
+      {first && <div style={{ display: 'flex', alignItems: 'center', minHeight: ROW_MIN_H }}>{stretch(first)}</div>}
+      {(rest.length > 0 || end) && (
+        <div style={{ ...row, flexWrap: 'nowrap' }}>
+          {rest.map((c, i) => (
+            <div key={i} style={{ display: 'flex', flex: '1 1 0', minWidth: 0 }}>
+              {stretch(c)}
+            </div>
+          ))}
+          {end && <div style={{ display: 'flex', alignItems: 'center', gap: END_GAP, marginLeft: 'auto', flexShrink: 0 }}>{end}</div>}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function TableToolbarBase({ start, end, below, selection, className }: TableToolbarProps) {
   const selecting = !!selection && selection.count > 0;
+  const narrow = useMedia(MOBILE);
   // 숨긴 칩 줄에 포커스·클릭이 가지 않게 inert 를 건다 — JSX 속성은 React 18 이 경고하므로(peer react>=18) 요소에 직접 쓴다
   const belowRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -115,6 +157,8 @@ function TableToolbarBase({ start, end, below, selection, className }: TableTool
           {selection.actions && <div style={{ display: 'flex', alignItems: 'center', gap: GAP }}>{selection.actions}</div>}
           <ClearButton label={selection.clearLabel ?? '선택 해제'} onClick={selection.onClear} />
         </div>
+      ) : narrow ? (
+        <NarrowRows start={start} end={end} />
       ) : (
         <div style={row}>
           {start && <div style={{ ...row, flex: '1 1 auto', minHeight: undefined }}>{start}</div>}

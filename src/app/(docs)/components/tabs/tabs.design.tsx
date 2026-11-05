@@ -105,7 +105,7 @@ export default function TabsDesign() {
 
       <H3>Size</H3>
       <p>
-        Medium(44px) · Small(40px) 두 단계예요.
+        Medium(48) · Small(40) 두 단계예요. 표 위에서 상태로 범위를 나눌 때는 Small 을 써요.
       </p>
       <div className={s.typePreview} inert aria-hidden="true">
         <figure className={s.previewCol}>

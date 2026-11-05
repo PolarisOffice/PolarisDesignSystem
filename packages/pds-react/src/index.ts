@@ -53,7 +53,7 @@ export { Credit } from './components/credit/index.js';
 export type { CreditProps } from './components/credit/types.js';
 
 export { Toggle } from './components/toggle/index.js';
-export type { ToggleProps, ToggleSize } from './components/toggle/types.js';
+export type { ToggleProps, ToggleSize, ToggleTone } from './components/toggle/types.js';
 
 export { Checkbox } from './components/checkbox/index.js';
 export type { CheckboxProps, CheckboxSize, CheckboxVariant } from './components/checkbox/types.js';
@@ -80,10 +80,12 @@ export {
   SortIcon,
   SortAscIcon,
   SortDescIcon,
+  MenuIcon,
+  MoreIcon,
 } from './icons/index.js';
 
 export { IconButton } from './components/icon-button/index.js';
-export type { IconButtonProps, IconButtonSize } from './components/icon-button/types.js';
+export type { IconButtonProps, IconButtonSize, IconButtonVariant } from './components/icon-button/types.js';
 
 export { ProgressCircle } from './components/progress-circle/index.js';
 export type { ProgressCircleProps, ProgressCircleSize } from './components/progress-circle/types.js';
@@ -93,3 +95,65 @@ export type { ProgressBarProps, ProgressBarType } from './components/progress-ba
 
 export { Skeleton } from './components/skeleton/index.js';
 export type { SkeletonProps, SkeletonShape } from './components/skeleton/types.js';
+
+export { Textarea } from './components/textarea/index.js';
+export type { TextareaProps } from './components/textarea/types.js';
+
+export { FormField } from './components/form-field/index.js';
+export type { FormFieldProps } from './components/form-field/types.js';
+
+export { PageHeader } from './components/page-header/index.js';
+export type { PageHeaderProps, PageHeaderLevel, PageHeaderMoreAction } from './components/page-header/types.js';
+
+export { Stack, Inline, Container } from './components/stack/index.js';
+export type { StackProps, InlineProps, ContainerProps, ContainerSize, StackAlign, InlineJustify } from './components/stack/types.js';
+export type { SpacingToken } from './tokens.js';
+
+export { StatusBadge } from './components/status-badge/index.js';
+export type { StatusBadgeProps, StatusBadgeTone } from './components/status-badge/types.js';
+
+export { ListRow } from './components/list-row/index.js';
+export type { ListRowProps } from './components/list-row/types.js';
+
+export { Card } from './components/card/index.js';
+export type { CardProps } from './components/card/types.js';
+export { NewBadge } from './components/new-badge/index.js';
+export type { NewBadgeProps, NewBadgeSize } from './components/new-badge/types.js';
+
+export { Gnb } from './components/gnb/index.js';
+export type { GnbProps, GnbItem } from './components/gnb/types.js';
+export { Lnb } from './components/lnb/index.js';
+export type { LnbProps, LnbItem, LnbSection, LnbVariant } from './components/lnb/types.js';
+export { AppShell } from './components/app-shell/index.js';
+export type { AppShellProps } from './components/app-shell/types.js';
+
+
+export { ActionBar } from './components/action-bar/index.js';
+export type { ActionBarProps } from './components/action-bar/types.js';
+
+// 링크 부품 설정(2026-11-02) — 앱에 한 번 <PdsProvider link={Link}> 를 두면 PDS 링크가 Next 링크가 된다
+export { PdsProvider } from './link.js';
+export type { PdsProviderProps } from './link.js';
+
+// 화면 템플릿(2026-11-02) — 화면 틀(GNB · LNB) 없이 본문만. AppShell 안에 넣어 쓴다
+export { ListTemplate } from './templates/list/index.js';
+export type { ListTemplateProps, ListTemplateTab, ListTemplateSearch } from './templates/list/types.js';
+export { DetailTemplate } from './templates/detail/index.js';
+export type { DetailTemplateProps, DetailTemplateSection } from './templates/detail/index.js';
+export { FormTemplate } from './templates/form/index.js';
+export type { FormTemplateProps, FormTemplateSection } from './templates/form/index.js';
+export { SettingsTemplate } from './templates/settings/index.js';
+export type { SettingsTemplateProps, SettingsTemplateGroup } from './templates/settings/index.js';
+export { ResultTemplate } from './templates/result/index.js';
+export type { ResultTemplateProps } from './templates/result/index.js';
+export type { TemplateRow, TemplateSideCard, TemplateHeaderProps } from './templates/types.js';
+export { LibraryTemplate } from './templates/library/index.js';
+export type { LibraryTemplateProps } from './templates/library/index.js';
+export { DashboardTemplate } from './templates/dashboard/index.js';
+export type { DashboardTemplateProps, DashboardStat, DashboardNotice } from './templates/dashboard/index.js';
+export { LandingTemplate } from './templates/landing/index.js';
+export type { LandingTemplateProps } from './templates/landing/index.js';
+export { BoardTemplate, BoardPostTemplate } from './templates/board/index.js';
+export type { BoardTemplateProps, BoardPost, BoardPostTemplateProps, BoardComment } from './templates/board/index.js';
+export type { TemplateTab, TemplateSearch } from './templates/types.js';
+export type { TemplateEmpty } from './templates/empty.js';

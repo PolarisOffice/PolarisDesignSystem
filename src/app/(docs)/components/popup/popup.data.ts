@@ -5,7 +5,7 @@
 export const POPUP_ANATOMY = [
   { n: '01', title: 'Title', desc: '팝업의 목적을 나타내는 굵은 제목' },
   { n: '02', title: 'Close (X)', desc: '팝업을 닫는 아이콘 버튼. 선택적으로 사용' },
-  { n: '03', title: 'Body', desc: '상황 설명 또는 선택 안내 텍스트' },
+  { n: '03', title: 'Body', desc: '상황 설명 · 선택 안내, 또는 짧은 입력칸(1~2개)' },
   { n: '04', title: 'Secondary Button', desc: '취소 또는 보조 액션. 선택적으로 사용' },
   { n: '05', title: 'Primary CTA', desc: '주요 액션 버튼. 항상 포함' },
   { n: '06', title: '다시 보지 않기 (Optional)', desc: '반복 노출 방지 옵션. 필요 시에만 사용' },
@@ -60,8 +60,8 @@ export const POPUP_CONTEXT = [
 export const POPUP_ANTI_CASES = [
   '응답이 필요 없는 알림(저장 완료 등)은 Toast',
   '오래 떠 있어야 하는 공지는 Banner/Alert',
-  '입력 폼·다단계 작업은 별도 페이지나 Bottom Sheet',
-  '버튼이 3개 이상이면 선택지를 줄이거나 전용 화면으로',
+  '입력칸이 3개 이상이면 넓은 팝업(size="wide"), 설명 · 첨부가 있는 긴 입력이나 여러 단계 작업은 입력 폼 화면',
+  '버튼이 4개 이상이면 선택지를 줄이거나 전용 화면으로(삭제 같은 보조 동작이 있을 때만 3개)',
 ] as const;
 
 export const POPUP_USAGE = {
@@ -72,13 +72,36 @@ export const POPUP_USAGE = {
     "'다시 보지 않기' 는 정보성 팝업에만",
     // 구 dont 목록에 있던 지시문 — 하라는 규칙이라 do 로 옮김(2026-09-18)
     '위험 액션의 Primary 는 Delete(Red) 버튼',
+    '기본 팝업의 입력칸은 2개까지 — 3개 이상이면 size="wide"',
   ],
   dont: [
     '흐름을 불필요하게 막는 팝업 남발',
     '긴 본문을 팝업에 넣기(별도 페이지로)',
-    '버튼 3개 이상',
+    '버튼 4개 이상. 3개는 삭제 같은 보조 동작이 따로 있을 때만, 그 버튼을 왼쪽 끝에',
   ],
 } as const;
+
+/**
+ * 입력이 있을 때 무엇을 쓰나(2026-11-02) — 확인 · 짧은 입력은 기본 Popup, 입력칸 3개 이상은 Popup size="wide", 더 길면 화면.
+ * 키 이름의 VS_ 가 pds.md 에서 "다른 컴포넌트와 구분" 으로 실린다.
+ */
+export const POPUP_VS_INPUT = [
+  { title: '확인 팝업 (Popup)', desc: '삭제 · 저장 여부처럼 확인만 받을 때. 폭 400(좁은 화면은 화면 폭 - 32), 버튼 2개까지. 삭제 같은 보조 동작이 따로 있으면 3개.' },
+  { title: '짧은 입력 팝업 (Popup)', desc: '이름 바꾸기 · 사유 적기처럼 입력칸 1~2개. 본문에 InputField · Textarea 를 fullWidth 로 넣어요.' },
+  { title: '넓은 팝업 (Popup size="wide")', desc: '업무 추가 · 송장 등록처럼 입력칸이 3개 이상일 때. 폭 480, 오른쪽 위 닫기(X), 본문만 스크롤, 버튼 줄 위 구분선. 바깥을 눌러도 닫히지 않아요.' },
+  { title: '입력 폼 화면 (FormTemplate)', desc: '입력칸이 많거나 설명 · 첨부까지 있는 긴 입력, 여러 단계 작업은 팝업 대신 화면으로.' },
+] as const;
+
+export const POPUP_WIDE_CONTAINER = [
+  { prop: 'width', value: '480px', desc: '좁은 화면은 화면 폭 - 32' },
+  { prop: 'max-height', value: '100dvh - 64px', desc: '넘치면 본문만 스크롤' },
+  { prop: 'border-radius', value: 'radius-lg (16px)', desc: '기본 팝업과 같음' },
+  { prop: 'box-shadow', value: 'shadow-lg', desc: '기본 팝업과 같음' },
+  { prop: 'overlay', value: '--color-layer-overlay', desc: '바깥을 눌러도 닫지 않음(X · Esc 로만)' },
+  { prop: 'header padding', value: '16px 16px 8px 24px', desc: '제목 18 / 700 + 닫기 IconButton 32' },
+  { prop: 'body padding', value: '8px 24px 24px', desc: 'FormField 사이 16(Stack gap sm)' },
+  { prop: 'footer', value: 'padding 16px 24px · 위 구분선 line-neutral', desc: '버튼 기본 크기 40, 오른쪽이 주 버튼' },
+] as const;
 
 export const POPUP_X_RULES = [
   { case: "버튼 레이블이 '닫기'", x: '✗ 불필요 (닫기 버튼으로 대체)' },
@@ -88,13 +111,13 @@ export const POPUP_X_RULES = [
 ] as const;
 
 export const POPUP_CONTAINER = [
-  { prop: 'width', value: '343px', desc: '' },
+  { prop: 'width', value: '400px', desc: '좁은 화면은 화면 폭 - 32(375 화면이면 343)' },
   { prop: 'border-radius', value: 'radius-lg (16px)', desc: '' },
   { prop: 'padding', value: '12px 16px 16px', desc: 'top / horizontal / bottom' },
   { prop: 'gap (header ↔ footer)', value: '24px', desc: '' },
   { prop: 'background', value: '--color-background-base (white)', desc: '' },
-  { prop: 'box-shadow', value: '0px 2px 8px rgba(0,0,0,0.1)', desc: 'popover shadow' },
-  { prop: 'overlay', value: 'rgba(0,0,0,0.4)', desc: '배경 딤 처리' },
+  { prop: 'box-shadow', value: 'shadow-lg', desc: '' },
+  { prop: 'overlay', value: '--color-layer-overlay', desc: '배경 딤 처리(검정 50%)' },
 ] as const;
 
 export const POPUP_BUTTON = [

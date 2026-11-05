@@ -1,18 +1,18 @@
-import { color, radius } from '../../tokens.js';
+import { color, controlRadius } from '../../tokens.js';
 
 import type { CSSProperties } from 'react';
 import type { ButtonSize, ButtonVariant } from './types.js';
 
-/** 크기별 치수 — 높이(px)가 곧 size 값 */
+/** 크기별 치수 — 높이(px)가 곧 size 값. 모서리는 controlRadius(높이) — InputField · Select 와 한 규칙 */
 export const SIZES: Record<ButtonSize, CSSProperties> = {
   // 64 만 Heading4 타이포(행간 1.4·자간 −1.5%) — Figma Size=64 변형(2026-09-18 대조)
-  64: { height: 64, padding: '0 32px', fontSize: 18, fontWeight: 700, lineHeight: 1.4, letterSpacing: '-0.015em', borderRadius: radius.md },
-  54: { height: 54, padding: '0 20px', fontSize: 16, fontWeight: 700, borderRadius: radius.md },
-  48: { height: 48, padding: '0 16px', fontSize: 16, fontWeight: 700, borderRadius: radius.md },
-  40: { height: 40, padding: '0 12px', fontSize: 14, fontWeight: 500, borderRadius: radius.sm },
-  32: { height: 32, padding: '0 10px', fontSize: 14, fontWeight: 500, borderRadius: radius.sm },
+  64: { height: 64, padding: '0 32px', fontSize: 18, fontWeight: 700, lineHeight: 1.4, letterSpacing: '-0.015em', borderRadius: controlRadius(64) },
+  54: { height: 54, padding: '0 20px', fontSize: 16, fontWeight: 700, borderRadius: controlRadius(54) },
+  48: { height: 48, padding: '0 16px', fontSize: 16, fontWeight: 700, borderRadius: controlRadius(48) },
+  40: { height: 40, padding: '0 12px', fontSize: 14, fontWeight: 500, borderRadius: controlRadius(40) },
+  32: { height: 32, padding: '0 10px', fontSize: 14, fontWeight: 500, borderRadius: controlRadius(32) },
   // 24 는 radius/xs(6px) — Figma Size=24 변형(2026-09-18 대조, 구 4px 은 낡은 스냅샷)
-  24: { height: 24, padding: '0 8px', fontSize: 13, fontWeight: 500, borderRadius: radius.xs },
+  24: { height: 24, padding: '0 8px', fontSize: 13, fontWeight: 500, borderRadius: controlRadius(24) },
 };
 
 /** 아이콘 간격 — 전 사이즈 4px(Figma 2026-09-18: 48·40·32·24 itemSpacing 0→4, 64·54 는 원래 4) */
@@ -85,6 +85,11 @@ export const FACES: Record<ButtonVariant, Face> = {
   },
   deleteGhost: {
     base: { ...TRANSPARENT, color: color.stateError, border: `1px solid ${color.lineNeutral}` },
+    hover: { backgroundColor: color.interactionHover },
+  },
+  // 면도 테두리도 없는 텍스트 버튼 — 더 보기 · 초기화 같은 작은 보조 동작. Ghost 는 테두리가 있어 확정 버튼처럼 무거웠다(2026-11-04 C28)
+  text: {
+    base: { ...TRANSPARENT, color: color.labelNeutral, border: 'none' },
     hover: { backgroundColor: color.interactionHover },
   },
 };

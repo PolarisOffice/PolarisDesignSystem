@@ -4,14 +4,15 @@
 
 - 소스: `src/components/toggle/` — 이 폴더를 **수정 없이** `components/pds/components/toggle/` 로 복사한다(공용 파일과 함께, SKILL.md 규칙 1).
 - import: `import { Toggle } from '@/components/pds';`
-- 타입: `ToggleProps`, `ToggleSize` — prop 이름·허용값은 `src/components/toggle/types.ts` 가 정본이다. 여기 없는 prop 은 쓰지 않는다.
+- 타입: `ToggleProps`, `ToggleSize`, `ToggleTone` — prop 이름·허용값은 `src/components/toggle/types.ts` 가 정본이다. 여기 없는 prop 은 쓰지 않는다.
 
 켜짐/꺼짐 전환
 
 ## 사용 규칙
 
 - **Base** — ON / OFF / Disabled 세 가지 상태.
-- **Size** — md · sm 두 단계. md(52px×30px) · sm(40px×24px)
+- **AI 색** — AI 기능을 켜고 끌 때만 tone="ai" 로 보라색을 써요. Checkbox 의 tone 과 같아요.
+- **Size** — md · sm 두 단계. md(40px×24px) · sm(35px×20px)
 - **Label · Description** — 무엇을 켜고 끄는지 밝혀야 하면 레이블을, 결과를 짐작하기 어려우면 설명을 붙여요.
 - **Controlled** — 상태를 바깥에서 관리할 때.
 

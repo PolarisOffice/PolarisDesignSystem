@@ -76,7 +76,7 @@ ${ITEMS}
   {
     id: 'size',
     title: 'Size',
-    desc: 'Medium 44px · Small 40px.',
+    desc: 'medium 48 · small 40. 표 위에서 상태로 범위를 나눌 때는 small.',
     previewName: 'Tabs',
     preview: (
       <DemoRow stack>
@@ -108,6 +108,42 @@ import { useState } from 'react';
 const [tab, setTab] = useState('all');
 
 <Tabs items={items} value={tab} onChange={setTab} />`,
+  },
+  {
+    id: 'count',
+    title: 'Count',
+    desc: '목록·표 위에서 상태로 범위를 나눌 때 레이블 옆에 숫자를 붙여요. Secondary 와 함께 써요.',
+    previewName: 'Tabs',
+    preview: (
+      <DemoRow>
+        <Tabs
+          variant="secondary"
+          size="small"
+          layout="hug"
+          items={[
+            { value: 'all', label: '전체', count: 24 },
+            { value: 'active', label: '활성', count: 18 },
+            { value: 'invited', label: '초대 대기', count: 4 },
+            { value: 'off', label: '비활성', count: 2 },
+          ]}
+          defaultValue="all"
+        />
+      </DemoRow>
+    ),
+    code: `${IMPORT}
+
+<Tabs
+  variant="secondary"
+  size="small"
+  layout="hug"
+  items={[
+    { value: 'all', label: '전체', count: 24 },
+    { value: 'active', label: '활성', count: 18 },
+    { value: 'invited', label: '초대 대기', count: 4 },
+    { value: 'off', label: '비활성', count: 2 },
+  ]}
+  defaultValue="all"
+/>`,
   },
   {
     id: 'disabled',

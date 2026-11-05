@@ -58,7 +58,7 @@ export const RESPONSIVE_STYLES: ResponsiveStyle[] = [
   { name: 'Body2', labelPx: 12, pc: '14px', mobile: '13px' },
   { name: 'Body3', labelPx: 12, pc: '13px', mobile: '12px' },
   { name: 'Caption1', labelPx: 12, pc: '12px', mobile: '11px' },
-  { name: 'Caption2', labelPx: 12, pc: '11px', mobile: '10px' },
+  { name: 'Caption2', labelPx: 12, pc: '11px', mobile: '11px' },
 ];
 
 /** 버튼 전용 스타일 2종 — tokens.css §5 (weight 포함 유일한 스타일 토큰) */

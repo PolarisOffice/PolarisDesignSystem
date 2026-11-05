@@ -580,10 +580,53 @@
   .main {
     padding-top: var(--spacing-lg);
   }
+}
+
+/* 휴대폰(720 이하) — 이전·다음 카드 두 장이 세로로 쌓여 자리를 많이 먹었다(2026-11-02 모바일 검수).
+   이전·다음은 A안: 카드 모양은 그대로 두고 두 장을 나란히, 여백을 줄여 높이를 절반으로.
+   푸터는 회사 이름 · 저작권 · (이용약관 · 버전 · 업데이트) 세 줄, 위에 선 하나 */
+@media (max-width: 720px) {
   .prevNext {
-    grid-template-columns: 1fr;
+    gap: var(--spacing-2xs);
+    margin-top: var(--spacing-3xl);
+    margin-bottom: var(--spacing-lg);
   }
-  .pnNext {
-    grid-column: 1;
+  .pnLink {
+    min-width: 0;
+    padding: 10px var(--spacing-xs);
+  }
+  .pnTitle {
+    overflow-wrap: anywhere;
+  }
+  .footer {
+    justify-content: flex-start;
+    gap: 0;
+    padding-top: var(--spacing-sm);
+    padding-bottom: var(--spacing-lg);
+    border-top: 1px solid var(--color-line-neutral);
+    line-height: 1.7;
+  }
+  .footerMain {
+    display: contents;
+  }
+  .footerPart {
+    flex-basis: 100%;
+  }
+  .footerSep {
+    display: none;
+  }
+  .footerMeta {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0;
+  }
+  .footerMeta::before,
+  .footerUpdated::before {
+    content: '·';
+    margin: 0 var(--spacing-3xs);
+    color: var(--color-label-assistive);
+  }
+  .footerVersion {
+    font-size: var(--font-size-xxs);
   }
 }

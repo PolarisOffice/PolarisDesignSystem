@@ -33,7 +33,7 @@ export const EXAMPLES: CodeExampleSpec[] = [
   {
     id: 'variant',
     title: 'Variant',
-    desc: 'Pill(필터링) · Filled(뷰 전환) · Outlined(2차 컨트롤).',
+    desc: 'Pill(카테고리 고르기) · Filled(뷰 전환) · Outlined(설정 값 · 2차 컨트롤).',
     previewName: 'SegmentControl',
     preview: (
       <DemoRow stack>

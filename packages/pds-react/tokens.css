@@ -53,7 +53,7 @@
   --primitive-gray-40: #c9cdd2;
   --primitive-gray-50: #b3b8bd;
   --primitive-gray-60: #9ea4aa;
-  --primitive-gray-70: #72787f;
+  --primitive-gray-70: #72777f;
   --primitive-gray-80: #454c53;
   --primitive-gray-90: #26282b;
 
@@ -112,7 +112,7 @@
   --primitive-po-red-30: #fcadad;
   --primitive-po-red-40: #fa8c8c;
   --primitive-po-red-50: #f95c5c;
-  --primitive-po-red-60: #d34e4e;
+  --primitive-po-red-60: #cb4b4b;
   --primitive-po-red-70: #ad4040;
   --primitive-po-red-80: #883232;
   --primitive-po-red-90: #632424;
@@ -195,8 +195,8 @@
 
   /* Darkmode Gray */
   --primitive-darkmode-gray-10: #d8d8d8;
-  --primitive-darkmode-gray-20: #9e9e9e;
-  --primitive-darkmode-gray-30: #797979;
+  --primitive-darkmode-gray-20: #b0b0b0;
+  --primitive-darkmode-gray-30: #8e8e8e;
   --primitive-darkmode-gray-40: #6b6b6b;
   --primitive-darkmode-gray-50: #595959;
   --primitive-darkmode-gray-55: #4a4a4a;
@@ -295,9 +295,15 @@
   --color-link-strong:  var(--primitive-po-blue-70);
   --color-link-visited: #404dc2;  /* 팔레트 미등재 원시값 */
 
-  /* ── State ── */
-  --color-state-new:   var(--primitive-etc-red);
-  --color-state-error: var(--primitive-po-red-50);
+  /* ── State ──
+     success·warning·info 는 2026-10-26 추가(피그마 Semantic_color state/* 와 같은 팔레트).
+     error 는 2026-11-03 글자 대비 때문에 라이트 red-50 → red-60(#cb4b4b), 다크 red-50 → red-40.
+     흰 바탕 위 본문 글자 대비는 4.5:1 에 못 미칠 수 있어 아이콘·짧은 라벨·테두리용이다. */
+  --color-state-new:     var(--primitive-etc-red);
+  --color-state-error:   var(--primitive-po-red-60);
+  --color-state-success: var(--primitive-po-green-60);
+  --color-state-warning: var(--primitive-po-orange-60);
+  --color-state-info:    var(--primitive-po-blue-50);
 
   /* ── Label — 텍스트 색상 ── */
   --color-label-normal:      var(--primitive-gray-90);
@@ -422,13 +428,16 @@
   --color-link-visited: #353f9f;
 
   /* ── State ── */
-  --color-state-new:   var(--primitive-etc-red);
-  --color-state-error: var(--primitive-po-red-50);
+  --color-state-new:     var(--primitive-etc-red);
+  --color-state-error:   var(--primitive-po-red-40);
+  --color-state-success: var(--primitive-po-green-50);
+  --color-state-warning: var(--primitive-po-orange-50);
+  --color-state-info:    var(--primitive-po-blue-40);
 
-  /* ── Label — 다크 그레이 램프 (팔레트 미등재) ── */
+  /* ── Label — 다크 그레이 램프 (neutral·alternative 만 darkmode_gray 팔레트, 2026-11-04 C21 대비 보정) ── */
   --color-label-normal:      #d8d8d8;
-  --color-label-neutral:     #9e9e9e;
-  --color-label-alternative: #797979;
+  --color-label-neutral:     var(--primitive-darkmode-gray-20);
+  --color-label-alternative: var(--primitive-darkmode-gray-30);
   --color-label-assistive:   #6b6b6b;
   --color-label-inverse:     #232323;
 
@@ -471,7 +480,9 @@
   --spacing-none: 0px;
   --spacing-4xs:  2px;
   --spacing-3xs:  4px;
+  --spacing-6:    6px;    /* 2026-11-03 3xs·2xs 사이 — 컴포넌트 안 좁은 간격(피그마 360곳에서 쓰던 생값) */
   --spacing-2xs:  8px;
+  --spacing-10:   10px;   /* 2026-11-03 2xs·xs 사이 */
   --spacing-xs:   12px;
   --spacing-sm:   16px;
   --spacing-md:   20px;
@@ -510,56 +521,56 @@
 
 /* ── Desktop (기본값) ── */
 :root {
-  --typography-display-font-family: Pretendard;
+  --typography-display-font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --typography-display-font-size: 40px;
   --typography-display-line-height: 1.4;
 
-  --typography-title-font-family: Pretendard;
+  --typography-title-font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --typography-title-font-size: 32px;
   --typography-title-line-height: 1.4;
 
-  --typography-heading1-font-family: Pretendard;
+  --typography-heading1-font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --typography-heading1-font-size: 28px;
   --typography-heading1-line-height: 1.4;
 
-  --typography-heading2-font-family: Pretendard;
+  --typography-heading2-font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --typography-heading2-font-size: 24px;
   --typography-heading2-line-height: 1.4;
 
-  --typography-heading3-font-family: Pretendard;
+  --typography-heading3-font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --typography-heading3-font-size: 20px;
   --typography-heading3-line-height: 1.4;
 
-  --typography-heading4-font-family: Pretendard;
+  --typography-heading4-font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --typography-heading4-font-size: 18px;
   --typography-heading4-line-height: 1.4;
 
-  --typography-body1-font-family: Pretendard;
+  --typography-body1-font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --typography-body1-font-size: 16px;
   --typography-body1-line-height: 1.5;
 
-  --typography-body2-font-family: Pretendard;
+  --typography-body2-font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --typography-body2-font-size: 14px;
   --typography-body2-line-height: 1.5;
 
-  --typography-body3-font-family: Pretendard;
+  --typography-body3-font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --typography-body3-font-size: 13px;
   --typography-body3-line-height: 1.5;
 
-  --typography-caption1-font-family: Pretendard;
+  --typography-caption1-font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --typography-caption1-font-size: 12px;
   --typography-caption1-line-height: 1.3;
 
-  --typography-caption2-font-family: Pretendard;
+  --typography-caption2-font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --typography-caption2-font-size: 11px;
   --typography-caption2-line-height: 1.3;
 
-  --typography-label-button-font-family: Pretendard;
+  --typography-label-button-font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --typography-label-button-font-size: 16px;
   --typography-label-button-font-weight: 700;
   --typography-label-button-line-height: 1.4;
 
-  --typography-label-button-sm-font-family: Pretendard;
+  --typography-label-button-sm-font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --typography-label-button-sm-font-size: 14px;
   --typography-label-button-sm-font-weight: 500;
   --typography-label-button-sm-line-height: 1.4;
@@ -579,7 +590,8 @@
     --typography-body2-font-size: 13px;
     --typography-body3-font-size: 12px;
     --typography-caption1-font-size: 11px;
-    --typography-caption2-font-size: 10px;
+    /* Caption2 는 내리지 않는다 — 11px 아래 글자는 두지 않는다(피그마 font-size/xxxs mobile 도 11) */
+    --typography-caption2-font-size: 11px;
   }
 }
 
@@ -598,4 +610,18 @@
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out:    cubic-bezier(0, 0, 0.2, 1);
   --ease-in:     cubic-bezier(0.4, 0, 1, 1);
+}
+
+
+/* ============================================================
+   7. PAGE BASE — 페이지 기본층 (2026-10-26)
+      토큰 파일을 불러온 앱은 별도 설정 없이 본문 글꼴·글자색·바탕이 PDS 로 맞춰진다.
+      :where() 로 구체도를 0 으로 둬서 앱이 body 에 준 스타일이 항상 이긴다.
+      글꼴 파일 자체는 앱이 불러온다(pretendard 패키지 — pds.md 원칙 '글꼴과 페이지 바탕').
+   ============================================================ */
+
+:where(body) {
+  font-family: var(--typography-body2-font-family);
+  color: var(--color-label-normal);
+  background: var(--color-background-base);
 }

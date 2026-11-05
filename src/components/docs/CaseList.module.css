@@ -36,7 +36,7 @@
   border-radius: var(--radius-full);
   background: var(--color-label-normal);
   color: var(--color-background-base);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   flex-shrink: 0;
 }

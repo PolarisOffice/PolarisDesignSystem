@@ -1,6 +1,6 @@
 'use client';
 
-import { color, font } from '../../tokens.js';
+import { color, font, radius } from '../../tokens.js';
 import { withSupported } from '../../supported.js';
 
 import type { CSSProperties } from 'react';
@@ -9,62 +9,41 @@ import type { BadgeProps, BadgeSize } from './types.js';
 /**
  * PDS Figma `Component/Contents → badge` 실측.
  *
- * Selected 배경(#d9eaff)은 디자인에서 `color/po_blue/10` 을 가리킨다. 정본
- * 팔레트에 같은 이름이 없고 hex 가 같은 것은 format-word-hover 뿐인데, 포맷
- * 색은 그 포맷 맥락에서만 쓰는 규칙이라 빌려오지 않고 여기 남긴다.
+ * 2.0.0: 읽기만 하는 라벨로 좁혔다(2026-10-29 결정, B안). 1.x 의 selected · onClick(눌러서 켜고 끄기)은
+ * Chip 선택 칩과 같은 일을 다른 생김새로 해서 한 필터 줄에 토글 두 가지가 섞였다 — 고르는 건 Chip 하나로 모은다.
+ * 모양도 알약(누르는 칩)과 갈라 모서리 6 의 네모로 바꿨다. 높이 md 24 · sm 20.
  */
-const PAD_X = 12;
-const PAD_Y = 4;
-const RADIUS = 99;
-
-// 2026-10-19 sm 추가 — 표 셀에서 14px 배지가 본문(14px)보다 도드라져 12px 이 필요했다
-const FONT_SIZE: Record<BadgeSize, string> = { md: font.body2Size, sm: font.caption1Size };
-const LINE_HEIGHT: Record<BadgeSize, string> = { md: font.body2LineHeight, sm: font.caption1LineHeight };
-
-const base: CSSProperties = {
-  boxSizing: 'border-box',
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  padding: `${PAD_Y}px ${PAD_X}px`,
-  borderRadius: RADIUS,
-  border: 'none',
-  fontFamily: font.family,
-  fontWeight: 500,
-  whiteSpace: 'nowrap',
+const SIZES: Record<BadgeSize, { height: number; padX: number; fontSize: string; lineHeight: string }> = {
+  md: { height: 24, padX: 8, fontSize: font.body3Size, lineHeight: font.body3LineHeight },
+  sm: { height: 20, padX: 6, fontSize: font.caption1Size, lineHeight: font.caption1LineHeight },
 };
 
-function BadgeBase({ children, selected = false, onClick, size = 'md', className }: BadgeProps) {
-  const face: CSSProperties = {
-    fontSize: FONT_SIZE[size],
-    lineHeight: LINE_HEIGHT[size],
-    ...(selected
-      ? { background: color.subFill, color: color.accentNormal }
-      : { background: color.fillNormal, color: color.labelAlternative }),
-  };
-
-  if (onClick) {
-    return (
-      <button
-        type="button"
-        onClick={onClick}
-        aria-pressed={selected}
-        className={className}
-        style={{ ...base, ...face, cursor: 'pointer' }}
-      >
-        {children}
-      </button>
-    );
+function BadgeBase({ children, size = 'md', className, ...rest }: BadgeProps) {
+  if (process.env.NODE_ENV !== 'production' && ('onClick' in rest || 'selected' in rest)) {
+    console.warn('[pds] Badge: 2.0.0 부터 누를 수 없어요(selected · onClick 제거). 눌러서 고르는 건 <Chip type="select"> 를 쓰세요.');
   }
+  const s = SIZES[size] ?? SIZES.md;
+  const style: CSSProperties = {
+    boxSizing: 'border-box',
+    display: 'inline-flex',
+    alignItems: 'center',
+    height: s.height,
+    padding: `0 ${s.padX}px`,
+    borderRadius: radius.xs,
+    background: color.fillNormal,
+    color: color.labelNeutral,
+    fontFamily: font.family,
+    fontSize: s.fontSize,
+    lineHeight: s.lineHeight,
+    fontWeight: 500,
+    whiteSpace: 'nowrap',
+  };
   return (
-    <span className={className} style={{ ...base, ...face }}>
+    <span className={className} style={style}>
       {children}
     </span>
   );
 }
 
-/**
- * 견본은 라벨을 children 으로 넘긴다 — 그대로 받는다.
- * variant 축은 없다(선택 여부 하나). size 는 md·sm.
- */
-export const Badge = withSupported(BadgeBase, { size: Object.keys(FONT_SIZE) });
+/** 라벨은 children 으로 받는다. 축은 size(md · sm) 하나 */
+export const Badge = withSupported(BadgeBase, { size: Object.keys(SIZES) });

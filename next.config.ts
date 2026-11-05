@@ -42,6 +42,8 @@ const nextConfig: NextConfig = {
       { source: '/brand/typeface', destination: '/foundation/typography', permanent: true },
       // 2026-08-25 AI 섹션을 스킬 다운로드 한 페이지로 축소 — 구 하위 라우트는 /ai 로
       { source: '/ai/skill', destination: '/ai', permanent: true },
+      // 2026-10-29 Layout 페이지 폐지 — 자리별 값은 Spacing·Typography·Grid, 완성 예는 Templates
+      { source: '/foundation/layout', destination: '/templates', permanent: true },
     ];
   },
 };

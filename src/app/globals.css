@@ -35,10 +35,8 @@
      accent-normal 에서 합성한다 — 라이트/다크 양쪽에서 자동으로 맞는다. */
   --kit-brand-soft: color-mix(in srgb, var(--color-accent-normal) 12%, transparent);
 
-  /* 성공 상태색 — PDS semantic 에 success 가 없다. (PDS landing.html 이 `--color-state-success`
-     를 참조하는데 tokens.css 에 그 이름의 선언이 없어 현재 무효로 떨어진다 — 우리 쪽 문제가
-     아니라 PDS 토큰 공백이다.) 값이 정해지면 이 한 줄만 semantic 참조로 바꾸면 된다. */
-  --kit-state-success: var(--primitive-green-70);
+  /* 성공 상태색 — 2.0.0 에서 생긴 PDS semantic `--color-state-success` 를 그대로 쓴다 */
+  --kit-state-success: var(--color-state-success);
 }
 
 * {

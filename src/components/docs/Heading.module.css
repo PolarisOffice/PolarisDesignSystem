@@ -94,3 +94,13 @@
     animation: none;
   }
 }
+
+/* 휴대폰 — 섹션 사이가 104 라 한 화면의 1/8 이 빈칸이었다(2026-11-02 모바일 검수). h2 48 · h3 32 로 줄인다 */
+@media (max-width: 720px) {
+  .h2 {
+    margin-top: var(--spacing-3xl);
+  }
+  .h3 {
+    margin-top: var(--spacing-xl);
+  }
+}

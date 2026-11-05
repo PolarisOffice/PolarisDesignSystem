@@ -71,6 +71,10 @@ const named = new Set(Object.values(slots).filter((s) => s.component).map((s) =>
 for (const s of Object.values(slots)) if (s.container) named.add(s.container.component);
 const exported = Object.entries(pkg)
   .filter(([n, v]) => typeof v === 'function' && /^[A-Z]/.test(n))
+  // 화면 템플릿(…Template)은 피그마 슬롯이 아니라 컴포넌트를 조합한 화면이다 — 명세 대상 밖(2026-11-02)
+  .filter(([n]) => !n.endsWith('Template'))
+  // 설정 부품(PdsProvider)도 화면에 그려지는 컴포넌트가 아니다
+  .filter(([n]) => !n.endsWith('Provider'))
   .map(([n]) => n);
 const unlisted = exported.filter((n) => !named.has(n));
 checks++;

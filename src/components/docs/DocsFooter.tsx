@@ -17,8 +17,12 @@ const YEAR = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }).
 export default function DocsFooter() {
   return (
     <footer className={s.footer}>
-      <span>
-        {FOOTER_MESSAGE} · © {YEAR} Polaris Office. All rights reserved. ·{' '}
+      {/* 조각마다 감싼다 — 휴대폰에서는 회사 이름 · 저작권 · 이용약관과 버전을 한 줄씩 놓는다(DocsShell.module.css) */}
+      <span className={s.footerMain}>
+        <span className={s.footerPart}>{FOOTER_MESSAGE}</span>
+        <span className={s.footerSep}> · </span>
+        <span className={s.footerPart}>© {YEAR} Polaris Office. All rights reserved.</span>
+        <span className={s.footerSep}> · </span>
         <Link href="/terms" className={s.footerLink}>
           이용약관
         </Link>

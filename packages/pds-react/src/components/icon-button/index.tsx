@@ -29,8 +29,10 @@ function Placeholder({ size }: { size: number }) {
   );
 }
 
-function IconButtonBase({ icon, size = 40, disabled, style, ...rest }: IconButtonProps) {
+function IconButtonBase({ icon, size = 40, variant = 'ghost', disabled, style, ...rest }: IconButtonProps) {
   const [hover, setHover] = useState(false);
+  // 누르는 동안 — Figma State=Pressed(interaction/pressed)와 같다(D1)
+  const [pressed, setPressed] = useState(false);
   const s = SIZES[size] ?? SIZES[40];
 
   const face: CSSProperties = {
@@ -43,7 +45,13 @@ function IconButtonBase({ icon, size = 40, disabled, style, ...rest }: IconButto
     padding: 0,
     border: 'none',
     borderRadius: radius.md,
-    background: hover && !disabled ? color.interactionHover : 'transparent',
+    // ghost = 평소 면 없음 · filled = 회색 면(툴바처럼 버튼임을 늘 보여야 할 때) — 2026-11-04 D1 피그마 등록과 함께
+    background:
+      pressed && !disabled
+        ? color.interactionPressed
+        : variant === 'filled'
+          ? hover && !disabled ? color.fillStrong : color.fillNormal
+          : hover && !disabled ? color.interactionHover : 'transparent',
     color: color.labelNeutral,
     cursor: disabled ? 'not-allowed' : 'pointer',
     transition: 'background-color 120ms ease-out',
@@ -56,7 +64,9 @@ function IconButtonBase({ icon, size = 40, disabled, style, ...rest }: IconButto
       type="button"
       disabled={disabled}
       onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
+      onMouseLeave={() => { setHover(false); setPressed(false); }}
+      onMouseDown={() => setPressed(true)}
+      onMouseUp={() => setPressed(false)}
       style={face}
       {...rest}
     >
@@ -65,4 +75,4 @@ function IconButtonBase({ icon, size = 40, disabled, style, ...rest }: IconButto
   );
 }
 
-export const IconButton = withSupported(IconButtonBase, { size: [40, 32, 28], acceptsChildren: false });
+export const IconButton = withSupported(IconButtonBase, { size: [40, 32, 28], variant: ['ghost', 'filled'], acceptsChildren: false });

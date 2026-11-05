@@ -22,7 +22,7 @@ export function DatePickerFigure({
 }: {
   mode?: 'single' | 'range';
   open?: boolean;
-  size?: 'lg' | 'md' | 'sm' | 'xs';
+  size?: 'xl' | 'lg' | 'md' | 'sm' | 'xs';
 }) {
   return (
     <div style={{ display: 'inline-flex', flexDirection: 'column', gap: 4 }}>

@@ -31,24 +31,26 @@ export const TABS_VARIANT_USAGE = {
     '최상단 메인 네비게이션은 Primary',
     '섹션 안 서브 카테고리는 Secondary',
     '2 depth 면 Primary 아래 Secondary',
+    '목록·표 위에서 상태로 범위를 나눌 때는 Secondary Small 에 숫자를 붙여요',
   ],
   dont: [
     '같은 계층에 Primary 와 Secondary 혼용',
-    '드롭다운·필터 대신 탭 쓰기',
+    '여러 조건을 겹쳐 거는 필터를 탭으로 만들기(Chip·Select 몫)',
     '페이지 간 이동(네비게이션 몫)',
   ],
 } as const;
 
 /** 탭 대신 다른 컴포넌트를 써야 하는 상황 — 플랫폼 무관 결정 표 */
 export const TABS_ALTERNATIVES = [
-  { situation: '옵션이 2–4개이고 즉시 필터링', alternative: 'Segment Control' },
+  { situation: '설정 값처럼 몇 개 중 하나를 바로 고를 때', alternative: 'Segment Control' },
+  { situation: '여러 조건을 겹쳐 걸 때', alternative: 'Chip (select)' },
   { situation: '항목이 많거나 동적으로 변함', alternative: 'Select' },
   { situation: '다른 페이지로 이동', alternative: 'Navigation / Link' },
 ] as const;
 
 export const TABLIST_SPEC = [
-  { prop: 'height (medium)', value: '44px', desc: '기본 높이' },
-  { prop: 'height (small)', value: '40px', desc: '소형 높이' },
+  { prop: 'height (medium)', value: '48px', desc: '기본 높이 · 글자 16' },
+  { prop: 'height (small)', value: '40px', desc: '소형 높이 · 글자 14 · 숫자 12. 표 위 상태 범위' },
   { prop: 'indicator-height', value: '2px', desc: '선택 탭 하단 강조선' },
   { prop: 'divider-height', value: '1px', desc: '탭바 하단 구분선' },
   { prop: 'indicator-transition', value: 'duration-fast (150ms)', desc: 'Indicator 슬라이드 전환' },

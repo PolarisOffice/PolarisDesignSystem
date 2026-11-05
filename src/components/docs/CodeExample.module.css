@@ -79,11 +79,20 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  /* safe — 견본이 칸보다 넓으면 가운데 정렬이 왼쪽까지 잘라 먹었다(표 첫 열 · 카드 왼쪽이 사라짐, 2026-11-02 모바일 검수).
+     넘칠 때는 왼쪽부터 놓고 옆으로 밀어 본다 */
+  justify-content: safe center;
+  overflow-x: auto;
   gap: var(--spacing-xs);
   min-height: 132px;
   padding: 48px 24px;
   background: var(--color-fill-neutral);
+}
+
+@media (max-width: 720px) {
+  .preview {
+    padding: 32px 16px;
+  }
 }
 
 /* 패키지 미발행 자리표시 — 조용하게. 예제마다 사과문을 반복하지 않는다 */

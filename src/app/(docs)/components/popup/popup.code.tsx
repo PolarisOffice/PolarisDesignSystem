@@ -2,7 +2,7 @@ import { CodeExample, CodeTabShell, type CodeExampleSpec } from '@/components/do
 import { DemoRow } from '@/components/docs/Demo';
 import { PDS_PACKAGE } from '@/lib/docs/package';
 
-import { TwoBtnDemo, OneBtnDemo, CloseXDemo, DontShowAgainDemo } from './popup.demo';
+import { TwoBtnDemo, OneBtnDemo, CloseXDemo, DontShowAgainDemo, ShortInputDemo, WideDemo } from './popup.demo';
 
 const IMPORT = `import { Popup, Button } from '${PDS_PACKAGE}';`;
 
@@ -105,6 +105,84 @@ const remove = () => { /* 삭제 처리 */ close(); };
   footer={<Button variant="primary">확인</Button>}
 >
   Body 내용이 들어가는 영역입니다.
+</Popup>`,
+  },
+  {
+    id: 'short-input',
+    title: '짧은 입력',
+    desc: '입력칸 1~2개는 팝업 본문에 넣어요. 입력칸은 fullWidth.',
+    previewName: 'Popup',
+    preview: (
+      <DemoRow>
+        <ShortInputDemo />
+      </DemoRow>
+    ),
+    code: `import { Popup, Button, InputField, Stack } from '${PDS_PACKAGE}';
+import { useState } from 'react';
+
+const [open, setOpen] = useState(false);
+const [name, setName] = useState('하반기 사업 계획.pptx');
+const close = () => setOpen(false);
+
+<Popup
+  open={open}
+  onClose={close}
+  title="이름 바꾸기"
+  footer={
+    <>
+      <Button variant="default" onClick={close}>취소</Button>
+      <Button onClick={close}>바꾸기</Button>
+    </>
+  }
+>
+  <Stack gap="xs">
+    <span>문서 이름을 새로 적어 주세요.</span>
+    <InputField aria-label="문서 이름" value={name} onChange={(e) => setName(e.target.value)} fullWidth />
+  </Stack>
+</Popup>`,
+  },
+  {
+    id: 'wide',
+    title: '넓은 팝업 (입력칸 3개 이상)',
+    desc: '입력칸이 3개 이상이면 `size="wide"` 를 줘요. 폭 480, 닫기(X) · Esc 로 닫고 바깥을 눌러도 닫히지 않아요.',
+    previewName: 'Popup wide',
+    preview: (
+      <DemoRow>
+        <WideDemo />
+      </DemoRow>
+    ),
+    code: `import { Popup, Button, FormField, InputField, Select, DatePicker, Textarea, Stack } from '${PDS_PACKAGE}';
+import { useState } from 'react';
+
+const [open, setOpen] = useState(false);
+const close = () => setOpen(false);
+
+<Popup
+  size="wide"
+  open={open}
+  onClose={close}
+  title="업무 추가"
+  footer={
+    <>
+      <Button variant="default" onClick={close}>취소</Button>
+      <Button onClick={add}>추가</Button>
+    </>
+  }
+>
+  <Stack gap="sm">
+    <FormField label="업무 이름" required>
+      <InputField placeholder="예: 11월 뉴스레터 기획" fullWidth />
+    </FormField>
+    <FormField label="담당자">
+      <Select options={PEOPLE} placeholder="고르세요" width="100%" />
+    </FormField>
+    <FormField label="마감일">
+      <DatePicker value={due} onChange={setDue} width="100%" />
+    </FormField>
+    <FormField label="설명">
+      <Textarea fullWidth />
+    </FormField>
+  </Stack>
 </Popup>`,
   },
 ];

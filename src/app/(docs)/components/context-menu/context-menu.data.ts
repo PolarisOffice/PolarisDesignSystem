@@ -17,8 +17,14 @@ export const MENU_ANATOMY = [
 /** 아이템 구성 케이스 — Figma 1054:24690 Case 밴드 (case1·case2 는 2026-08-21 추가분).
  *  2026-08-28: 텍스트 나열 → 버튼 Hierarchy 형 케이스 블록으로 개편, sample 은 기존
  *  인라인 견본(디자인 탭)을 데이터로 이동한 것(값 동일·창작 없음). */
+/** 설명 항목(Case 4)의 아이콘 — design 탭이 패키지 아이콘으로 바꿔 그린다. 이모지는 글자 그대로 */
+export type MenuCaseIcon = 'search' | 'download' | 'calendar' | { emoji: string };
+
 export interface MenuCaseItem {
   label: string;
+  /** 설명 항목(2026-10-29): 왼쪽 아이콘 + 레이블 아래 한 줄 설명 */
+  icon?: MenuCaseIcon;
+  description?: string;
   /** true 면 체크 자리 유지(선택 목록) — false/미지정이면 hideCheck 렌더 */
   check?: boolean;
   selected?: boolean;
@@ -66,6 +72,16 @@ export const MENU_CASES: readonly { n: string; title: string; desc: string; samp
       { label: '다크 모드', check: true },
     ],
   },
+  {
+    n: '05',
+    title: 'Case 4 · 아이콘 + 설명',
+    desc: '기능을 고르는 메뉴. 항목마다 아이콘과 한 줄 설명을 붙여요. GNB 에서 펼치는 메뉴나 만들기 메뉴에 써요.',
+    sample: [
+      { label: '문서 찾기', icon: 'search', description: '제목과 내용으로 찾아요.' },
+      { label: 'PDF로 내려받기', icon: 'download', description: '지금 문서를 PDF로 저장해요.' },
+      { label: '일정 만들기', icon: 'calendar', description: '문서 내용으로 일정을 잡아요.' },
+    ],
+  },
 ];
 
 /** Multi-column + Scroll 프리뷰 견본 (2026-08-28 디자인 검토 반영 — Design 탭 실물 프리뷰용).
@@ -82,21 +98,25 @@ export const MENU_USAGE = {
     '항목이 많으면 높이를 제한하고 스크롤',
     '그룹 구분이 필요하면 Divider',
     '선택된 항목은 Selected 로 표시',
+    '기능을 고르는 메뉴는 아이콘과 한 줄 설명을 붙이기(Case 4)',
+    '선택 색은 필요하면 제품에 맞춰 바꾸기(기본은 회색 바탕)',
   ],
   dont: [
     '한 메뉴에 10개 이상(그룹 분리 검토)',
-    '아이템 안에 이미지·멀티라인 같은 복잡한 UI',
+    '아이템 안에 이미지·버튼 같은 복잡한 UI(설명은 한 줄까지)',
+    '설명 항목과 한 줄 항목을 한 메뉴에 섞기',
+    '기능 메뉴에 이모지 쓰기(이모지는 안내 · 축하 문구에서만)',
     '고정 너비 지정',
   ],
 } as const;
 
 export const MENU_LIST_SPEC = [
   { prop: 'background', value: '--color-background-base (#ffffff)', desc: '' },
-  { prop: 'border-radius', value: '8px', desc: '' },
+  { prop: 'border-radius', value: '8px', desc: '설명 항목이 있으면 12px (항목 8 + 안쪽 4)' },
   { prop: 'box-shadow', value: '0 2px 6px rgba(0,0,0,0.06)', desc: 'shadow/shadow-md' },
   { prop: 'padding', value: '4px', desc: '아이템 간 gap: 4px' },
   { prop: 'width', value: 'fill (부모 기준)', desc: '고정 너비 사용 금지' },
-  { prop: 'max-height (scroll)', value: '220px', desc: '초과 시 overflow-y: auto' },
+  { prop: 'max-height (scroll)', value: '228px', desc: '항목 7개(패딩 포함). 설명 항목이 있으면 445px. 초과 시 overflow-y: auto' },
 ] as const;
 
 /** 상태별로 값이 갈리는 행 + 공통 행이 한 표에 섞여 있다 — 원본 구조 유지 */
@@ -114,6 +134,24 @@ export const MENU_ITEM_STATEFUL = [
     selected: '--color-label-normal (#26282b)',
   },
   { prop: 'font-weight', default: '400', hover: '400', selected: '500' },
+] as const;
+
+/** 선택 색 바꾸기(2026-10-29 결정 — 기본은 회색, 제품이 필요하면 바꾼다) */
+export const MENU_SELECTED_VARS = [
+  { prop: '--pds-menu-selected-bg', value: '기본 --color-interaction-pressed', desc: '선택 항목 바탕' },
+  { prop: '--pds-menu-selected-color', value: '기본 --color-label-normal', desc: '선택 항목 글자(설명 항목은 제목)' },
+] as const;
+
+/** 설명 항목(icon + description) — 피그마 MenuItem Type=Description */
+export const MENU_RICH_ITEM_SPEC = [
+  { prop: 'height', value: '내용에 맞춤', desc: '설명 한 줄이면 59px' },
+  { prop: 'padding', value: '8px 12px', desc: '' },
+  { prop: 'border-radius', value: '8px', desc: '' },
+  { prop: 'icon', value: '18px', desc: '제목 첫 줄(21px) 가운데' },
+  { prop: 'icon-text gap', value: '12px', desc: '' },
+  { prop: 'title', value: 'Body2 14px · 500 · --color-label-normal', desc: '한 줄, 넘치면 말줄임' },
+  { prop: 'description', value: 'Body3 13px · 400 · --color-label-alternative', desc: '제목과 사이 2px, 두 줄까지' },
+  { prop: 'selected', value: '바탕만 바뀜', desc: '체크 아이콘 없음' },
 ] as const;
 
 export const MENU_ITEM_COMMON = [

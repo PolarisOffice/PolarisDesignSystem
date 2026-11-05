@@ -13,9 +13,9 @@
 export const BUTTON_SIZES = [
   { size: 64, height: 64, padX: 32, gap: 4, fontSize: 18, weight: 700, radius: 12, usage: '마케팅·프로모션 전용' },
   { size: 54, height: 54, padX: 20, gap: 4, fontSize: 16, weight: 700, radius: 12, usage: '히어로 영역 주요 CTA, 대형 액션' },
-  { size: 48, height: 48, padX: 16, gap: 4, fontSize: 16, weight: 700, radius: 12, usage: '기본 UI 액션 (권장)' },
-  { size: 40, height: 40, padX: 12, gap: 4, fontSize: 14, weight: 500, radius: 8, usage: '컴팩트 레이아웃, 필터, 검색' },
-  { size: 32, height: 32, padX: 10, gap: 4, fontSize: 14, weight: 500, radius: 8, usage: '인라인 액션, 태그 영역' },
+  { size: 48, height: 48, padX: 16, gap: 4, fontSize: 16, weight: 700, radius: 12, usage: '큰 폼 · 모바일 화면의 주요 액션. 모바일 Action Bar' },
+  { size: 40, height: 40, padX: 12, gap: 4, fontSize: 14, weight: 500, radius: 8, usage: '기본 UI 액션(기본 크기 — 767 이하는 48). 데스크톱 화면의 폼 · 제목 영역 · 검색' },
+  { size: 32, height: 32, padX: 10, gap: 4, fontSize: 14, weight: 500, radius: 8, usage: '표 툴바, 설정 행, 카드 안 인라인 액션' },
   { size: 24, height: 24, padX: 8, gap: 4, fontSize: 13, weight: 500, radius: 6, usage: '테이블, 뱃지 내부 등 초소형' },
 ] as const;
 
@@ -26,14 +26,15 @@ export const BUTTON_SOLID_VARIANTS = [
   { name: 'sub', label: 'Sub', bg: '#d9eaff', bgToken: '--color-format-word-hover', fg: '#1458ad', fgToken: '--color-accent-strong', usage: 'Primary와 쌍을 이루는 보조 액션' },
   { name: 'gray', label: 'Gray', bg: '#f2f4f6', bgToken: '--color-fill-normal', fg: '#26282b', fgToken: '--color-label-normal', usage: '중립적인 보조 액션' },
   { name: 'black', label: 'Black', bg: '#000000', bgToken: '--color-action-normal', fg: '#ffffff', fgToken: '--color-label-inverse', usage: '다크 배경·강렬한 톤이 필요할 때' },
-  { name: 'delete', label: 'Delete', bg: '#f95c5c', bgToken: '--color-state-error', fg: '#ffffff', fgToken: '--color-static-white', usage: '되돌릴 수 없는 삭제 액션' },
+  { name: 'delete', label: 'Delete', bg: '#cb4b4b', bgToken: '--color-state-error', fg: '#ffffff', fgToken: '--color-static-white', usage: '되돌릴 수 없는 삭제 액션' },
 ] as const;
 
-/** 배경 없이 아웃라인만 있는 형태 */
+/** 배경 없는 형태 — Ghost 3종은 테두리만, Text 는 테두리도 없다 */
 export const BUTTON_GHOST_VARIANTS = [
   { name: 'ghost', label: 'Ghost', fg: '#1d7ff9', fgToken: '--color-accent-normal', border: '#e8ebed', borderToken: '--color-line-neutral', usage: 'UI 밀도를 낮추고 싶을 때' },
   { name: 'blackGhost', label: 'Black Ghost', fg: '#26282b', fgToken: '--color-label-normal', border: '#e8ebed', borderToken: '--color-line-neutral', usage: '중립 톤 아웃라인' },
-  { name: 'deleteGhost', label: 'Delete Ghost', fg: '#f95c5c', fgToken: '--color-state-error', border: '#e8ebed', borderToken: '--color-line-neutral', usage: '삭제 액션의 보조 짝' },
+  { name: 'deleteGhost', label: 'Delete Ghost', fg: '#cb4b4b', fgToken: '--color-state-error', border: '#e8ebed', borderToken: '--color-line-neutral', usage: '삭제 액션의 보조 짝' },
+  { name: 'text', label: 'Text', fg: '#454c53', fgToken: '--color-label-neutral', border: 'transparent', borderToken: '없음', usage: '더 보기 · 초기화 같은 작은 보조 동작. 면 · 테두리 없이 마우스를 올렸을 때만 면이 생겨요' },
 ] as const;
 
 /**
@@ -147,6 +148,6 @@ export const BUTTON_TOKENS = [
   { token: '--color-fill-normal', value: '#f2f4f6', usage: 'Gray 배경' },
   { token: '--color-fill-strong', value: '#e8ebed', usage: 'Disabled 배경' },
   { token: '--color-label-assistive', value: '#9ea4aa', usage: 'Disabled 텍스트' },
-  { token: '--color-state-error', value: '#f95c5c', usage: 'Delete 배경' },
+  { token: '--color-state-error', value: '#cb4b4b', usage: 'Delete 배경' },
   { token: '--color-line-neutral', value: '#e8ebed', usage: 'Ghost 계열·Disabled 테두리' },
 ] as const;

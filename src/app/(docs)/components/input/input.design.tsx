@@ -115,7 +115,7 @@ export default function InputDesign() {
 
       <H3>Size</H3>
       <p>
-        Select 와 같은 4단계예요. 필드 안 제목은 LG 에만 있어요.
+        Select 와 같은 5단계예요. 필드 안 제목은 XL(52)에만 있어서 로그인처럼 칸이 한두 개뿐인 화면에만 써요. 크기를 안 정하면 제목이 있을 때 XL, 없을 때 MD 예요.
       </p>
       <SpecTable
         caption="Input 사이즈별 실물과 쓰는 자리"
@@ -125,10 +125,11 @@ export default function InputDesign() {
           { key: 'use', header: '쓰는 자리', width: '50%' },
         ]}
         rows={[
-          { size: <strong>LG</strong>, preview: <SizePreview size="lg" />, use: '폼. 기본 크기예요' },
-          { size: <strong>MD</strong>, preview: <SizePreview size="md" />, use: '검색' },
-          { size: <strong>SM</strong>, preview: <SizePreview size="sm" />, use: '표 툴바, 촘촘한 화면' },
-          { size: <strong>XS</strong>, preview: <SizePreview size="xs" />, use: '표 셀 안처럼 좁은 곳' },
+          { size: <strong>XL · 52</strong>, preview: <SizePreview size="xl" />, use: '로그인처럼 칸이 한두 개뿐인 화면. 칸 안에 제목이 들어가요' },
+          { size: <strong>LG · 48</strong>, preview: <SizePreview size="lg" />, use: '큰 폼, 모바일. Button 48 과 한 줄에 서요' },
+          { size: <strong>MD · 40</strong>, preview: <SizePreview size="md" />, use: '기본 크기예요(767 이하는 LG 48). 폼(Form Field 안), 검색. Button 40 과 한 줄에 서요' },
+          { size: <strong>SM · 32</strong>, preview: <SizePreview size="sm" />, use: '표 툴바, 촘촘한 화면' },
+          { size: <strong>XS · 28</strong>, preview: <SizePreview size="xs" />, use: '표 셀 안처럼 좁은 곳' },
         ]}
       />
 
@@ -171,13 +172,15 @@ export function InputSpecification() {
         caption="Input 사이즈별 치수"
         columns={[
           { key: 'prop', header: '', width: '20%' },
-          { key: 'lg', header: 'LG', width: '20%' },
-          { key: 'md', header: 'MD', width: '20%' },
-          { key: 'sm', header: 'SM', width: '20%' },
-          { key: 'xs', header: 'XS', width: '20%' },
+          { key: 'xl', header: 'XL', width: '16%' },
+          { key: 'lg', header: 'LG', width: '16%' },
+          { key: 'md', header: 'MD', width: '16%' },
+          { key: 'sm', header: 'SM', width: '16%' },
+          { key: 'xs', header: 'XS', width: '16%' },
         ]}
         rows={INPUT_SIZES.map((r) => ({
           prop: <strong>{r.prop}</strong>,
+          xl: <SpecVal>{r.xl}</SpecVal>,
           lg: <SpecVal>{r.lg}</SpecVal>,
           md: <SpecVal>{r.md}</SpecVal>,
           sm: <SpecVal>{r.sm}</SpecVal>,

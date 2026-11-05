@@ -41,7 +41,7 @@ ${BUTTON_SOLID_VARIANTS.map((v) => `<Button variant="${v.name}">${v.label}</Butt
   {
     id: 'ghost',
     title: 'Ghost',
-    desc: '배경 없이 아웃라인만 있는 형태예요. 시선을 콘텐츠에 집중시키고 싶을 때 써요.',
+    desc: '배경 없는 형태예요. Ghost 3종은 테두리만 있고, Text 는 테두리도 없어 더 보기 · 초기화 같은 작은 보조 동작에 써요.',
     previewName: 'Button',
     code: `${IMPORT}
 
@@ -73,7 +73,7 @@ ${BUTTON_GHOST_VARIANTS.map((v) => `<Button variant="${v.name}">${v.label}</Butt
   {
     id: 'size',
     title: 'Size',
-    desc: '64 · 54 · 48 · 40 · 32 · 24 여섯 단계. 기본 UI 액션은 48 을 권장해요.',
+    desc: '64 · 54 · 48 · 40 · 32 · 24 여섯 단계. 기본은 40, 767 이하는 48 이에요(2.0, 1.x 는 어디서나 48). 큰 폼은 48, 표 툴바 · 설정 행은 32.',
     previewName: 'Button',
     code: `${IMPORT}
 

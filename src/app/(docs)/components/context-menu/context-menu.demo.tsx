@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 
-import { Menu, MenuItem, MenuDivider } from '@polarisoffice/pds-react';
+import { CalendarIcon, DownloadIcon, Menu, MenuItem, MenuDivider, SearchIcon } from '@polarisoffice/pds-react';
 
 /**
  * 메뉴는 눌러서 고르는 물건이라 `selected` 를 고정해 두면 성질이 안 보인다 —
@@ -90,6 +90,61 @@ export function ScrollDemo() {
       <Menu>
         {items.map((item) => (
           <MenuItem key={item.id} selected={picked === item.id} onClick={() => setPicked(item.id)}>
+            {item.label}
+          </MenuItem>
+        ))}
+      </Menu>
+    </div>
+  );
+}
+
+const RICH = [
+  { icon: <SearchIcon size={18} />, label: '문서 찾기', description: '제목과 내용으로 찾아요.' },
+  { icon: <DownloadIcon size={18} />, label: 'PDF로 내려받기', description: '지금 문서를 PDF로 저장해요.' },
+  { icon: <CalendarIcon size={18} />, label: '일정 만들기', description: '문서 내용으로 일정을 잡아요.' },
+];
+
+/** 설명 항목(2026-10-29) — 기능을 고르는 메뉴. 폭 320 은 권장 폭 280~360 안 */
+export function RichDemo() {
+  const [picked, setPicked] = useState(0);
+  return (
+    <div style={{ width: 320 }}>
+      <Menu>
+        {RICH.map((item, i) => (
+          <MenuItem
+            key={item.label}
+            icon={item.icon}
+            description={item.description}
+            selected={picked === i}
+            onClick={() => setPicked(i)}
+          >
+            {item.label}
+          </MenuItem>
+        ))}
+      </Menu>
+    </div>
+  );
+}
+
+/** 선택 색 바꾸기 — 바깥 요소에 CSS 변수를 걸면 안쪽 메뉴가 따른다 */
+const ACCENT_SELECTED = {
+  '--pds-menu-selected-bg': 'color-mix(in srgb, var(--color-accent-normal) 8%, transparent)',
+  '--pds-menu-selected-color': 'var(--color-accent-normal)',
+} as CSSProperties;
+
+export function SelectedColorDemo() {
+  const [picked, setPicked] = useState(0);
+  return (
+    <div style={{ width: 320, ...ACCENT_SELECTED }}>
+      <Menu>
+        {RICH.slice(0, 2).map((item, i) => (
+          <MenuItem
+            key={item.label}
+            icon={item.icon}
+            description={item.description}
+            selected={picked === i}
+            onClick={() => setPicked(i)}
+          >
             {item.label}
           </MenuItem>
         ))}

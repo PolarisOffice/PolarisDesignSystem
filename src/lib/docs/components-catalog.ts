@@ -39,14 +39,19 @@ export const COMPONENT_GROUPS: ComponentGroup[] = [
     label: 'Action',
     items: [
       // 그룹 내 이름 오름차순 정렬 (2026-08-13) — 새 항목도 알파벳 자리에 넣는다
+      { slug: 'action-bar', name: 'Action Bar', desc: '폼·설정 화면 아래 저장·취소 버튼 줄이에요. 버튼 크기와 자리를 맞춰요.', since: '2.0.0' },
       { slug: 'button', name: 'Button', desc: '사용자의 액션을 유도하는 기본 인터랙션 컴포넌트예요.' },
       { slug: 'checkbox', name: 'Checkbox', desc: '여러 항목을 고르는 다중 선택 컴포넌트예요.' },
       { slug: 'chip', name: 'Chip', desc: '조건을 보여 주거나 여러 개를 고를 때 쓰는 알약 모양 칩이에요.', since: '1.2.0' },
       { slug: 'date-picker', name: 'Date Picker', desc: '날짜 하나나 기간을 고르는 입력칸과 달력이에요. 직접 칠 수도 있어요.', since: '1.2.0' },
+      { slug: 'form-field', name: 'Form Field', desc: '제목·필수 표시·입력칸·도움말을 한 묶음으로 놓는 폼 항목이에요.', since: '2.0.0' },
+      { slug: 'gnb', name: 'GNB', desc: '화면 맨 위 한 줄이에요. 앱 이름·메뉴·도구 자리를 맞춰요.', since: '2.0.0' },
       { slug: 'input', name: 'Input Field', desc: '사용자로부터 텍스트를 입력받는 컴포넌트예요.' },
+      { slug: 'lnb', name: 'LNB', desc: '화면 왼쪽 세로 메뉴예요. 메뉴가 많은 앱에서 GNB 와 짝으로 써요.', since: '2.0.0' },
       { slug: 'radio', name: 'Radio', desc: '여러 항목 중 하나만 고르는 단일 선택 컴포넌트예요.' },
-      { slug: 'segment-control', name: 'Segment Control', desc: '상호 배타적인 옵션 중 하나를 선택하거나 콘텐츠를 필터링해요.' },
+      { slug: 'segment-control', name: 'Segment Control', desc: '몇 개 중 하나를 골라 보기 방식이나 설정 값을 바로 바꿔요.' },
       { slug: 'tabs', name: 'Tabs', desc: '한 화면 내에서 콘텐츠를 탭 단위로 구분하여 전환하는 컴포넌트예요.' },
+      { slug: 'textarea', name: 'Textarea', desc: '여러 줄 글을 받는 입력칸이에요. 내용이 길면 늘어나요.', since: '2.0.0' },
       { slug: 'toggle', name: 'Toggle', desc: '켜짐/꺼짐 두 가지 상태를 즉시 전환할 때 사용해요.' },
     ],
   },
@@ -60,6 +65,11 @@ export const COMPONENT_GROUPS: ComponentGroup[] = [
   {
     label: 'Contents',
     items: [
+      { slug: 'card', name: 'Card', desc: '정보 한 묶음을 담는 면이에요. 겉모양만 정하고 안은 다른 컴포넌트로 채워요.', since: '2.0.0' },
+      { slug: 'list-row', name: 'List Row', desc: '목록·설정 화면의 한 줄이에요. 아이콘·제목·설명·오른쪽 자리를 맞춰요.', since: '2.0.0' },
+      { slug: 'page-header', name: 'Page Header', desc: '화면 맨 위 제목·설명·버튼 자리를 화면마다 같게 맞춰요.', since: '2.0.0' },
+      { slug: 'stack', name: 'Stack · Inline · Container', desc: '간격과 폭을 이름으로만 정하는 레이아웃 부품이에요.', since: '2.0.0' },
+      { slug: 'status-badge', name: 'Status Badge', desc: '완료·오류 같은 상태를 점 하나로 보여 주는 배지예요.', since: '2.0.0' },
       { slug: 'table', name: 'Table', desc: '행과 열로 구성된 데이터를 시각적으로 정렬하여 표시해요.' },
     ],
   },

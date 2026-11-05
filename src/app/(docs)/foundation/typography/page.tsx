@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import { H2 } from '@/components/docs/Heading';
+import Link from 'next/link';
 import PageLead from '@/components/docs/PageLead';
 import SpecTable, { SpecToken } from '@/components/docs/SpecTable';
 import { pageMeta } from '@/lib/docs/pages';
+import { LAYOUT_ROLES } from '../layout.data';
 import {
   FONT_SIZE_ALIASES,
   FONT_WEIGHTS,
@@ -92,6 +94,21 @@ export default function TypographyPage() {
           spec: `${t.px}px · ${t.weight} · ${t.lineHeight}`,
           usage: t.usage,
         }))}
+      />
+
+      <H2>자리별 글자 크기</H2>
+      <p>
+        화면을 짤 때 자리마다 쓰는 크기예요. 제목 자리는 Page Header 를 쓰면 저절로 맞아요. 완성된 화면 예는{' '}
+        <Link href="/templates">Templates</Link> 에 있어요.
+      </p>
+      <SpecTable
+        caption="자리별 글자 크기"
+        columns={[
+          { key: 'role', header: '자리', width: '40%' },
+          { key: 'value', header: '값(px)', width: '24%' },
+          { key: 'token', header: '토큰', width: '36%' },
+        ]}
+        rows={LAYOUT_ROLES.filter((r) => r.token.startsWith('typography')).map((r) => ({ role: r.role, value: r.value, token: r.token }))}
       />
 
       <H2>Usage</H2>

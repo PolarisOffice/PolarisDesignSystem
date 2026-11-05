@@ -107,32 +107,32 @@ export const INPUT_USAGE = {
   ],
 } as const;
 
-/** `### Size` — 2026-10 디자인 결정. Select 와 같은 4단계(52/40/32/28)로, 같은 높이의 Button 과
- *  한 줄에 선다. lg 밖은 필드 안 제목을 그리지 않는다(문자열 label 은 aria-label 로) */
+/** `### Size` — Select 와 같은 5단계(52/48/40/32/28)로, 같은 높이의 Button 과 한 줄에 선다.
+ *  2.0.0: 48(lg) 신설, 52 는 xl 로 이름이 바뀌고 좌우 여백 20 → 16. xl 밖은 필드 안 제목을 그리지 않는다(문자열 label 은 aria-label 로) */
 export const INPUT_SIZES = [
-  { prop: 'height', lg: '52px', md: '40px', sm: '32px', xs: '28px' },
-  { prop: 'padding-x', lg: '20px', md: '12px', sm: '10px', xs: '8px' },
-  { prop: 'font-size', lg: '14px', md: '14px', sm: '14px', xs: '13px' },
-  { prop: 'border-radius', lg: '8px', md: '8px', sm: '8px', xs: '6px' },
-  { prop: 'left icon', lg: '18×18px', md: '18×18px', sm: '16×16px', xs: '16×16px' },
-  { prop: 'icon gap', lg: '4px', md: '8px', sm: '6px', xs: '6px' },
-  { prop: 'clear button', lg: '24×24px', md: '24×24px', sm: '20×20px', xs: '20×20px' },
-  { prop: 'title', lg: '있음', md: '없음', sm: '없음', xs: '없음' },
+  { prop: 'height', xl: '52px', lg: '48px', md: '40px', sm: '32px', xs: '28px' },
+  { prop: 'padding-x', xl: '16px', lg: '16px', md: '12px', sm: '10px', xs: '8px' },
+  { prop: 'font-size', xl: '14px', lg: '14px', md: '14px', sm: '14px', xs: '13px' },
+  { prop: 'border-radius', xl: '12px', lg: '12px', md: '8px', sm: '8px', xs: '6px' },
+  { prop: 'left icon', xl: '18×18px', lg: '18×18px', md: '18×18px', sm: '16×16px', xs: '16×16px' },
+  { prop: 'icon gap', xl: '4px', lg: '8px', md: '8px', sm: '6px', xs: '6px' },
+  { prop: 'clear button', xl: '24×24px', lg: '24×24px', md: '24×24px', sm: '20×20px', xs: '20×20px' },
+  { prop: 'title', xl: '있음', lg: '없음', md: '없음', sm: '없음', xs: '없음' },
 ] as const;
 
-/** lg 기준 — 다른 크기의 값은 INPUT_SIZES */
+/** xl 기준 — 다른 크기의 값은 INPUT_SIZES */
 export const INPUT_CONTAINER = [
-  { prop: 'height', value: '52px', desc: 'simple · labeled 공통 (lg)' },
-  { prop: 'border-radius', value: '8px', desc: 'lg 기준, 다른 크기는 위 Size 표' },
+  { prop: 'height', value: '52px', desc: 'simple · labeled 공통 (xl)' },
+  { prop: 'border-radius', value: '12px', desc: 'xl 기준, 다른 크기는 위 Size 표. 높이로 정해서 같은 높이대 Button 과 같아요' },
   { prop: 'border-width', value: '1px', desc: '모든 상태 공통' },
-  { prop: 'padding-x', value: '20px', desc: '아이콘 없을 때 (lg)' },
-  { prop: 'padding-x (with left icon)', value: '46px', desc: '좌측 아이콘 존재 시 (lg)' },
+  { prop: 'padding-x', value: '16px', desc: '아이콘 없을 때 (xl)' },
+  { prop: 'padding-x (with left icon)', value: '42px', desc: '좌측 아이콘 존재 시 (xl)' },
 ] as const;
 
 export const INPUT_BORDER_STATES = [
   { state: 'Default', token: '--color-line-neutral', raw: '#e8ebed' },
   { state: 'Active', token: '--color-accent-normal', raw: '#1d7ff9' },
-  { state: 'Error', token: '--color-state-error', raw: '#f95c5c' },
+  { state: 'Error', token: '--color-state-error', raw: '#cb4b4b' },
   { state: 'Filled', token: '--color-line-neutral', raw: '#e8ebed' },
   { state: 'Disabled', token: '--label/disable', raw: 'opacity 35%' },
 ] as const;
@@ -141,7 +141,7 @@ export const INPUT_TYPOGRAPHY = [
   { el: 'Value', size: '14px (xs 13px)', weight: '400', color: '--color-label-normal (#26282b)' },
   { el: 'Placeholder', size: '14px (xs 13px)', weight: '400', color: '--color-label-assistive (#9ea4aa)' },
   { el: 'Title Label', size: '12px (lg 만)', weight: '400', color: '--color-label-assistive (#9ea4aa)' },
-  { el: 'Error Message', size: '13px', weight: '400', color: '--color-state-error (#f95c5c)' },
+  { el: 'Error Message', size: '13px', weight: '400', color: '--color-state-error (#cb4b4b)' },
 ] as const;
 
 export const INPUT_ICON = [
@@ -151,4 +151,5 @@ export const INPUT_ICON = [
   { prop: 'right icon position', value: '20px from edge', desc: 'lg 기준, 다른 크기는 위 Size 표' },
   { prop: 'error icon size', value: '16×16px', desc: '에러 메시지 앞 아이콘' },
   { prop: 'error message margin-top', value: '4px', desc: 'container 하단 간격' },
+  { prop: 'count', value: '12px · --color-label-assistive', desc: 'showCount + maxLength — 칸 오른쪽, 지우기 버튼 앞' },
 ] as const;

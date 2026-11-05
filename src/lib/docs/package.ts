@@ -62,6 +62,16 @@ export const PDS_LIVE_COMPONENTS: ReadonlySet<string> = new Set([
   'loading',
   'chip',
   'date-picker',
+  'textarea',
+  'form-field',
+  'page-header',
+  'stack',
+  'status-badge',
+  'list-row',
+  'card',
+  'action-bar',
+  'gnb',
+  'lnb',
 ]);
 
 /** 이 컴포넌트의 Code 탭이 실물을 렌더하는가 — 전역 스위치 AND 개별 배선 */

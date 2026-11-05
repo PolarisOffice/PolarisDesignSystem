@@ -8,6 +8,8 @@ export interface SpecColumn {
   /** 컬럼 폭 — 원본의 `<th style="width:18%">` 을 대체한다(<colgroup> 으로 렌더) */
   width?: string;
   align?: 'left' | 'center' | 'right';
+  /** 좁은 화면에서 칸 앞에 붙는 이름 — header 가 글자가 아닐 때만 준다(글자면 header 를 그대로 쓴다) */
+  label?: string;
 }
 
 export type SpecRow = Record<string, ReactNode>;
@@ -28,10 +30,13 @@ interface SpecTableProps {
 export default function SpecTable({ columns, rows, caption }: SpecTableProps) {
   const alignClass = (a?: SpecColumn['align']) =>
     a === 'center' ? s.alignCenter : a === 'right' ? s.alignRight : undefined;
+  // 좁은 화면(720 이하)은 줄마다 카드로 바뀌고, 둘째 칸부터 이 이름이 값 앞에 붙는다(SpecTable.module.css)
+  const labelOf = (c: SpecColumn) => c.label ?? (typeof c.header === 'string' && c.header ? c.header : undefined);
 
   return (
     <div className={s.outer}>
-      <table className={s.table}>
+      {/* role 을 적어 둔다 — 좁은 화면에서 display 를 바꾸면 브라우저가 표의 뜻을 지운다 */}
+      <table className={s.table} role="table">
         {caption && <caption className="sr-only">{caption}</caption>}
         {columns.some((c) => c.width) && (
           <colgroup>
@@ -41,9 +46,9 @@ export default function SpecTable({ columns, rows, caption }: SpecTableProps) {
           </colgroup>
         )}
         <thead>
-          <tr>
+          <tr role="row">
             {columns.map((c) => (
-              <th key={c.key} className={alignClass(c.align)} scope="col">
+              <th key={c.key} className={alignClass(c.align)} scope="col" role="columnheader">
                 {c.header}
               </th>
             ))}
@@ -51,10 +56,10 @@ export default function SpecTable({ columns, rows, caption }: SpecTableProps) {
         </thead>
         <tbody>
           {rows.map((row, i) => (
-            <tr key={i}>
+            <tr key={i} role="row">
               {columns.map((c) => (
-                <td key={c.key} className={alignClass(c.align)}>
-                  {row[c.key]}
+                <td key={c.key} className={alignClass(c.align)} role="cell" data-label={labelOf(c)}>
+                  <span className={s.cell}>{row[c.key]}</span>
                 </td>
               ))}
             </tr>

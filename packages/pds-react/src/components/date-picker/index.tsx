@@ -7,6 +7,7 @@ import { color, font, motion, radius, shadow } from '../../tokens.js';
 import { withSupported } from '../../supported.js';
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '../../icons/index.js';
 import { InputField } from '../input/index.js';
+import { useMedia } from '../table/cell.js';
 import { addDays, formatDate, monthWeeks, parseDate, parseRange, sameDay, startOfDay } from './date.js';
 
 import type { CSSProperties } from 'react';
@@ -22,7 +23,7 @@ import type { InputFieldSize } from '../input/types.js';
  */
 const CELL = 32;
 const GAP = 4; // 입력칸과 패널 사이
-const FIELD_HEIGHT: Record<InputFieldSize, number> = { lg: 52, md: 40, sm: 32, xs: 28 };
+const FIELD_HEIGHT: Record<InputFieldSize, number> = { xl: 52, lg: 48, md: 40, sm: 32, xs: 28 };
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 /** 팝오버 등장·퇴장 — Tooltip 과 같은 값(JS 타이머와 짝이라 숫자). 등장 150 = duration-fast, 퇴장 100 = duration-instant */
 const FADE_OUT = 100;
@@ -148,7 +149,7 @@ function NavButton({ dir, onClick }: { dir: 'prev' | 'next'; onClick: () => void
   );
 }
 
-function PresetButton({ label, selected, onClick }: { label: string; selected: boolean; onClick: () => void }) {
+function PresetButton({ label, selected, onClick, narrow }: { label: string; selected: boolean; onClick: () => void; narrow?: boolean }) {
   const [hover, setHover] = useState(false);
   const { ring, handlers } = useRing();
   return (
@@ -162,7 +163,8 @@ function PresetButton({ label, selected, onClick }: { label: string; selected: b
       style={{
         ...plainButton,
         ...text(font.body3Size, selected ? 700 : 400, selected ? color.labelNormal : color.labelNeutral),
-        width: 104,
+        // 좁은 화면은 위쪽 한 줄에 글자 폭대로 늘어선다
+        width: narrow ? 'auto' : 104,
         height: CELL,
         padding: '0 10px',
         borderRadius: radius.sm,
@@ -215,12 +217,15 @@ function CalendarBase(props: CalendarProps) {
   const move = (n: number) => setView(({ y, m }) => ({ y: m + n < 0 ? y - 1 : m + n > 11 ? y + 1 : y, m: (m + n + 12) % 12 }));
 
   const presets = props.mode === 'range' && props.presets !== false ? props.presets ?? DEFAULT_DATE_PRESETS : null;
+  // 빠른 선택 + 달력은 폭이 380 가까이 된다 — 좁은 화면(479 이하)은 빠른 선택을 달력 위 한 줄로 올린다(2026-11-02 모바일 검수)
+  const narrow = useMedia('(max-width: 479px)');
 
   return (
     <div
       className={props.className}
       style={{
         display: 'inline-flex',
+        flexDirection: presets && narrow ? 'column' : 'row',
         background: color.layerSurface,
         border: `1px solid ${color.lineNeutral}`,
         borderRadius: radius.md,
@@ -229,13 +234,25 @@ function CalendarBase(props: CalendarProps) {
       }}
     >
       {presets && (
-        <div role="group" aria-label="빠른 선택" style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: 8, borderRight: `1px solid ${color.lineNeutral}` }}>
+        <div
+          role="group"
+          aria-label="빠른 선택"
+          style={{
+            display: 'flex',
+            flexDirection: narrow ? 'row' : 'column',
+            flexWrap: narrow ? 'wrap' : 'nowrap',
+            gap: 2,
+            padding: 8,
+            ...(narrow ? { borderBottom: `1px solid ${color.lineNeutral}` } : { borderRight: `1px solid ${color.lineNeutral}` }),
+          }}
+        >
           {presets.map((p) => {
             const r = p.range(today);
             return (
               <PresetButton
                 key={p.label}
                 label={p.label}
+                narrow={narrow}
                 selected={!pending && sameDay(committed.start, r.start) && sameDay(committed.end, r.end)}
                 onClick={() => {
                   setPending(null);
@@ -284,7 +301,10 @@ export const Calendar = withSupported(CalendarBase, { mode: ['single', 'range'],
  * 입력칸에 YYYY.MM.DD(기간은 `시작 ~ 종료`)로 직접 칠 수도 있다. 칸을 벗어나거나 Enter 를 누르면 읽는다.
  */
 function DatePickerBase(props: DatePickerProps) {
-  const { size = 'lg', label, error, placeholder, disabled, width, today, id, className } = props;
+  const { label, error, placeholder, disabled, width, today, id, className } = props;
+  // InputField 와 같은 기본 — 제목이 있으면 xl(칸 안 제목), 없으면 md(40 — 2.0. 1.x 는 lg), 767 이하는 lg 48
+  const mobile = useMedia('(max-width: 767px)');
+  const size = props.size ?? (label ? 'xl' : mobile ? 'lg' : 'md');
   const range = props.mode === 'range';
   const autoId = useId();
   const panelId = `${id ?? autoId}-calendar`;
@@ -371,7 +391,10 @@ function DatePickerBase(props: DatePickerProps) {
       const fieldBottom = r.top + FIELD_HEIGHT[size];
       const below = fieldBottom + GAP;
       const up = below + h > window.innerHeight && r.top - GAP - h >= 0;
-      setPos({ top: up ? r.top - GAP - h : below, left: r.left, up });
+      // 오른쪽이 모자라면 화면 안으로 당긴다(양옆 8) — 좁은 화면에서 달력이 화면 밖으로 나가지 않게
+      const w = panelRef.current?.offsetWidth ?? 0;
+      const left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8));
+      setPos({ top: up ? r.top - GAP - h : below, left, up });
     };
     place();
     const opts = { capture: true, passive: true } as const;
@@ -401,7 +424,7 @@ function DatePickerBase(props: DatePickerProps) {
         disabled={disabled}
         leftIcon={<CalendarIcon />}
         // 제목은 lg 만 그린다(InputField). lg 빈 칸은 제목을 보여 주고, 눌러서 제목이 올라가면 형식 안내를 띄운다
-        placeholder={placeholder ?? (label && size === 'lg' && !focused ? undefined : range ? 'YYYY.MM.DD ~ YYYY.MM.DD' : 'YYYY.MM.DD')}
+        placeholder={placeholder ?? (label && size === 'xl' && !focused ? undefined : range ? 'YYYY.MM.DD ~ YYYY.MM.DD' : 'YYYY.MM.DD')}
         error={error ?? (badFormat ? FORMAT_ERROR : undefined)}
         value={draft ?? shown}
         onChange={(e) => {

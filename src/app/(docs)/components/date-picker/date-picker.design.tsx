@@ -80,9 +80,9 @@ export default function DatePickerDesign() {
       />
 
       <H3>Size</H3>
-      <p>입력칸 크기는 Input Field 와 같은 네 단계예요. 같은 줄의 다른 입력과 크기를 맞춰요. 달력 크기는 그대로예요.</p>
+      <p>입력칸 크기는 Input Field 와 같은 다섯 단계예요. 같은 줄의 다른 입력과 크기를 맞춰요. 달력 크기는 그대로예요.</p>
       <Options
-        items={(['lg', 'md', 'sm', 'xs'] as const).map((size) => ({
+        items={(['xl', 'lg', 'md', 'sm', 'xs'] as const).map((size) => ({
           label: size,
           node: <DatePickerFigure size={size} open={false} />,
         }))}

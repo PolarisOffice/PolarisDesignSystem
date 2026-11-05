@@ -2,7 +2,9 @@
 
 import { useState } from 'react';
 
-import { Popup, Button } from '@polarisoffice/pds-react';
+import { Popup, Button, DatePicker, FormField, InputField, Select, Stack, Textarea } from '@polarisoffice/pds-react';
+
+import s from './popup.module.css';
 
 /**
  * 팝업은 화면 전체를 덮는 fixed 오버레이라 문서 안에 펼쳐 둘 수 없다 — 트리거로 열어 보게 한다.
@@ -114,5 +116,169 @@ export function DontShowAgainDemo() {
         Body 내용이 들어가는 영역입니다.
       </Popup>
     </>
+  );
+}
+
+/** 짧은 입력 팝업 — 본문에 입력칸 하나(2026-11-02) */
+export function ShortInputDemo() {
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState('하반기 사업 계획.pptx');
+  const close = () => setOpen(false);
+  return (
+    <>
+      <Trigger label="이름 바꾸기 열기" onClick={() => setOpen(true)} />
+      <Popup
+        open={open}
+        onClose={close}
+        title="이름 바꾸기"
+        footer={
+          <>
+            <Button variant="default" onClick={close}>
+              취소
+            </Button>
+            <Button onClick={close}>바꾸기</Button>
+          </>
+        }
+      >
+        <Stack gap="xs">
+          <span>문서 이름을 새로 적어 주세요.</span>
+          <InputField aria-label="문서 이름" value={name} onChange={(e) => setName(e.target.value)} fullWidth />
+        </Stack>
+      </Popup>
+    </>
+  );
+}
+
+const PEOPLE = ['김하늘', '박서연', '최민준', '이도윤'].map((p) => ({ value: p, label: p }));
+
+/** 넓은 팝업 — 입력칸 3개 이상(2026-11-02) */
+export function WideDemo() {
+  const [open, setOpen] = useState(false);
+  const [due, setDue] = useState<Date | null>(null);
+  const close = () => setOpen(false);
+  return (
+    <>
+      <Trigger label="업무 추가 열기" onClick={() => setOpen(true)} />
+      <Popup
+        size="wide"
+        open={open}
+        onClose={close}
+        title="업무 추가"
+        footer={
+          <>
+            <Button variant="default" onClick={close}>
+              취소
+            </Button>
+            <Button onClick={close}>추가</Button>
+          </>
+        }
+      >
+        <Stack gap="sm">
+          <FormField label="업무 이름" required>
+            <InputField placeholder="예: 11월 뉴스레터 기획" fullWidth />
+          </FormField>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--spacing-sm)' }}>
+            <FormField label="담당자">
+              <Select options={PEOPLE} placeholder="고르세요" width="100%" />
+            </FormField>
+            <FormField label="마감일">
+              <DatePicker value={due} onChange={setDue} width="100%" />
+            </FormField>
+          </div>
+          <FormField label="설명" helper="무엇을 해야 하는지 적어 주세요.">
+            <Textarea placeholder="자유롭게 적어 주세요." fullWidth />
+          </FormField>
+        </Stack>
+      </Popup>
+    </>
+  );
+}
+
+/*
+ * 펼쳐 둔 견본 — Design 탭 '입력이 있을 때'(2026-11-02). 열고 닫는 데모는 Code 탭에 있다.
+ * 딤(fixed)은 popup.module.css 의 casePopup 이 문서 흐름에 앉히고, 그림이라 inert 로 둔다.
+ */
+function Preview({ children }: { children: React.ReactNode }) {
+  return (
+    <div className={s.casePreview} data-anatomy-sample="" inert aria-hidden="true">
+      {children}
+    </div>
+  );
+}
+
+export function ConfirmPreview() {
+  return (
+    <Preview>
+      <Popup
+        className={s.casePopup}
+        title="정말 삭제할까요?"
+        footer={
+          <>
+            <Button variant="default">취소</Button>
+            <Button variant="delete">삭제</Button>
+          </>
+        }
+      >
+        삭제된 데이터는 복구할 수 없습니다.
+      </Popup>
+    </Preview>
+  );
+}
+
+export function ShortInputPreview() {
+  return (
+    <Preview>
+      <Popup
+        className={s.casePopup}
+        title="이름 바꾸기"
+        footer={
+          <>
+            <Button variant="default">취소</Button>
+            <Button>바꾸기</Button>
+          </>
+        }
+      >
+        <Stack gap="xs">
+          <span>문서 이름을 새로 적어 주세요.</span>
+          <InputField aria-label="문서 이름" defaultValue="하반기 사업 계획.pptx" fullWidth />
+        </Stack>
+      </Popup>
+    </Preview>
+  );
+}
+
+export function WidePreview() {
+  return (
+    <Preview>
+      <Popup
+        className={s.casePopup}
+        size="wide"
+        title="업무 추가"
+        onClose={() => {}}
+        footer={
+          <>
+            <Button variant="default">취소</Button>
+            <Button>추가</Button>
+          </>
+        }
+      >
+        <Stack gap="sm">
+          <FormField label="업무 이름" required>
+            <InputField placeholder="예: 11월 뉴스레터 기획" fullWidth />
+          </FormField>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--spacing-sm)' }}>
+            <FormField label="담당자">
+              <Select options={PEOPLE} placeholder="고르세요" width="100%" />
+            </FormField>
+            <FormField label="마감일">
+              <DatePicker value={null} onChange={() => {}} width="100%" />
+            </FormField>
+          </div>
+          <FormField label="설명" helper="무엇을 해야 하는지 적어 주세요.">
+            <Textarea placeholder="자유롭게 적어 주세요." fullWidth />
+          </FormField>
+        </Stack>
+      </Popup>
+    </Preview>
   );
 }

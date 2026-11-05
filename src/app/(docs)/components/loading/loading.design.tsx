@@ -15,8 +15,8 @@ import {
   CIRCLE_MOTION,
   CIRCLE_SIZES,
   CIRCLE_USAGE,
-  DURATION_RULES,
   LOADING_ANATOMY,
+  LOADING_RULES,
   SKELETON_MOTION,
   SKELETON_SHAPES,
   SKELETON_USAGE,
@@ -25,7 +25,7 @@ import {
 /**
  * Loading — Design 탭.
  *
- * 원형(ProgressCircle)·막대(ProgressBar)·Skeleton 을 한 페이지에서 다룬다. 셋은 **소요 시간**이라는
+ * 원형(ProgressCircle)·막대(ProgressBar)·Skeleton 을 한 페이지에서 다룬다. 셋은 **그 자리에서 기다리는가**라는
  * 같은 기준으로 갈라지므로 따로 두면 고르는 근거가 흩어진다(2026-09-18 병합, Skeleton 은 같은 날 합류).
  * 절 순서는 다른 컴포넌트 문서와 같다(Anatomy → Properties → Case → Guidelines → Specification —
  * 2026-09-18 정렬: 처음엔 컴포넌트별 H2 로 갈라 놓아 Anatomy 가 없고 순서도 달랐다).
@@ -62,14 +62,14 @@ export default function LoadingDesign() {
       <H2>Properties</H2>
 
       <H3>Type</H3>
-      <p>걸리는 시간으로 골라요. 세 가지 모두 같은 기준을 써요.</p>
+      <p>걸리는 시간이 아니라 사용자가 그 자리에서 기다리는지로 골라요. 세 가지 모두 같은 기준을 써요.</p>
       <SpecTable
-        caption="소요 시간별 로딩 표시 기준"
+        caption="상황별 로딩 표시 기준"
         columns={[
-          { key: 'duration', header: '소요 시간', width: '24%' },
-          { key: 'rule', header: '표시', width: '76%' },
+          { key: 'situation', header: '상황', width: '40%' },
+          { key: 'rule', header: '표시', width: '60%' },
         ]}
-        rows={DURATION_RULES.map((r) => ({ duration: r.duration, rule: r.rule }))}
+        rows={LOADING_RULES.map((r) => ({ situation: r.situation, rule: r.rule }))}
       />
 
       <H3>Size</H3>

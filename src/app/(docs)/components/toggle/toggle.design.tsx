@@ -29,8 +29,9 @@ import s from './toggle.module.css';
  */
 
 /** Base 표의 상태명 → 실물 props — 표의 값과 실물이 같은 행에서 대조되게 한다 */
-const STATE_PREVIEW: Record<(typeof TOGGLE_STATES)[number]['state'], { checked: boolean; disabled?: boolean }> = {
+const STATE_PREVIEW: Record<(typeof TOGGLE_STATES)[number]['state'], { checked: boolean; disabled?: boolean; tone?: 'ai' }> = {
   ON: { checked: true },
+  'ON · AI': { checked: true, tone: 'ai' },
   OFF: { checked: false },
   Disabled: { checked: false, disabled: true },
 };

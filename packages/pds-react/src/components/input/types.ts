@@ -37,7 +37,7 @@ export interface InputFieldProps extends Omit<InputHTMLAttributes<HTMLInputEleme
    */
   invalid?: boolean;
   /**
-   * 왼쪽 아이콘 — xl·lg·md 18×18, sm·xs 16×16. 패키지 아이콘은 `size` 를 주지 않으면
+   * 왼쪽 아이콘 — 모든 크기 16×16. 패키지 아이콘은 `size` 를 주지 않으면
    * 이 크기에 맞춰진다(`size` 를 직접 주면 그 값을 따른다).
    */
   leftIcon?: ReactNode;

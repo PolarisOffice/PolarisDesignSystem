@@ -7,12 +7,12 @@ export interface CardProps {
   description?: ReactNode;
   /**
    * 제목 옆 배지 하나 — StatusBadge(상태) 또는 Badge(라벨).
-   * 미디어가 없는 카드의 New 는 `isNew` 를 쓴다(제목 옆에 NewBadge 가 붙는다)
+   * 미디어가 없는 카드의 New 는 `isNew` 를 쓴다(제목 옆에 빨강 N 동그라미 — PillBadge size="xs" — 가 붙는다)
    */
   badge?: ReactNode;
   /**
    * 새로 생긴 항목. 미디어가 있으면 미리보기 오른쪽 위(위 12 · 오른쪽 12)에 띄우고,
-   * 없으면 제목 옆에 붙인다(NewBadge sm)
+   * 없으면 제목 옆에 붙인다(PillBadge xs)
    */
   isNew?: boolean;
   /** 카드 맨 위 미리보기(사진·문서 썸네일). 여백 없이 꽉 채운다 */

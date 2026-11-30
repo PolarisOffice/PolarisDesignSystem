@@ -16,8 +16,8 @@ import type { ProgressCircleSize } from '../progress-circle/types.js';
 
 /**
  * loading 일 때 아이콘 자리에 들어가는 스피너 크기 —
- * Loading 스펙 Case「버튼 안」이 40 버튼에 ProgressCircle 18 을 쓴다(= 아이콘 슬롯 크기).
- * 큰 버튼은 아이콘이 24 라 24 를 쓴다.
+ * 아이콘 슬롯은 64·54·48 = 24, 40 = 20, 32·24 = 16 이다(2026-11-20 새 아이콘 세트).
+ * ProgressCircle 은 18·24 뿐이라 40 이하는 18 을 쓴다(슬롯에 가장 가까운 크기).
  */
 const SPINNER_SIZE: Record<ButtonSize, ProgressCircleSize> = {
   64: 24, 54: 24, 48: 24, 40: 18, 32: 18, 24: 18,

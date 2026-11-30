@@ -32,7 +32,7 @@ export default function TextareaDesign() {
           {TEXTAREA_STATES.filter((st) => st.title !== '입력 중').map((st) => (
             <DemoCol key={st.title} label={st.title}>
               <div inert aria-hidden="true" style={{ width: 240 }}>
-                <Textarea placeholder="내용을 입력하세요" invalid={st.title === '오류'} disabled={st.title === '비활성'} />
+                <Textarea placeholder="내용을 입력하세요" invalid={st.title === '오류'} disabled={st.title === '비활성'} defaultValue={st.title === '비활성' ? '입력한 내용도 흐려져요' : undefined} />
               </div>
             </DemoCol>
           ))}

@@ -16,8 +16,8 @@ import type { LnbItem, LnbProps, LnbVariant } from './types.js';
  * PDS Figma `Component/Action → LNB` (2.0.0 신설, 2026-10-27 시안 A·B·C 셋 다).
  *
  * - text(A): 폭 240 · 구분선 없음. 흐린 묶음 이름(12) 아래 글자 항목(13), 묶음 안 항목은 24 들여쓴다
- * - icon(B): 폭 240 · 오른쪽 선. 항목 높이 40 · 아이콘 18 + 글자 13
- * 2026-11-03 검토: 두 모양 폭을 240 으로 맞추고, 아이콘 20 → 18(Icon 크기 체계), 들여쓰기 22 · 패딩 9 를 spacing 단계(24 · 10)로.
+ * - icon(B): 폭 240 · 오른쪽 선. 항목 높이 40 · 아이콘 16 + 글자 13
+ * 2026-11-03 검토: 두 모양 폭을 240 으로 맞추고, 아이콘 20 → 18(Icon 크기 체계, 2026-11-19 Icon B안에서 16), 들여쓰기 22 · 패딩 9 를 spacing 단계(24 · 10)로.
  * 항목 글자는 모양과 상관없이 Body3 13(2026-10-27 icon 14 → 13), 묶음 이름은 Caption1 12.
  * - icon + collapsed(C): 폭 64 레일 · 아이콘만, 올리면 이름이 말풍선(Tooltip right)
  * 지금 화면은 회색 면(fill-normal) + Medium(500) — 가이드 사이트의 600 을 PDS 굵기로 맞춘 값(2026-10-27).
@@ -56,7 +56,7 @@ function ItemLink({ item, variant, rail, nested, onPick }: { item: LnbItem; vari
         : { height: 40, padding: `0 ${spacing['10']} 0 ${nested ? spacing.lg : spacing['10']}` }),
   };
   const glyph = icon && item.icon && (
-    <span aria-hidden style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, width: 18, height: 18, fontSize: 16, color: on ? color.labelNormal : color.labelAlternative }}>
+    <span aria-hidden style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, width: 16, height: 16, fontSize: 16, color: on ? color.labelNormal : color.labelAlternative }}>
       {item.icon}
     </span>
   );
@@ -137,7 +137,7 @@ function LnbBase({ sections, variant = 'text', collapsed = false, onCollapsedCha
           onClick={() => onCollapsedChange(!collapsed)}
           style={{ marginTop: 'auto', alignSelf: rail ? 'center' : 'flex-end', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 32, height: 32, padding: 0, border: `1px solid ${color.lineNeutral}`, borderRadius: 999, background: 'transparent', color: color.labelNeutral, cursor: 'pointer' }}
         >
-          {collapsed ? <ChevronRightIcon size={18} /> : <ChevronLeftIcon size={18} />}
+          {collapsed ? <ChevronRightIcon size={16} /> : <ChevronLeftIcon size={16} />}
         </button>
       )}
     </nav>

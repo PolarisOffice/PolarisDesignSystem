@@ -57,8 +57,7 @@ export const TOAST_STATUS_ICON = [
 
 export const TOAST_TYPOGRAPHY = [
   { el: 'Message', size: '14px', weight: '400', color: '--color-static-white (#ffffff)' },
-  { el: 'Close Icon', size: '16×16px', weight: '—', color: 'rgba(255,255,255,0.55)' },
-  { el: 'Close Icon :hover', size: '—', weight: '—', color: 'rgba(255,255,255,0.9)' },
+  { el: 'Close Icon', size: '16×16px (close 16 · 선 1)', weight: '—', color: '--color-static-white (#ffffff)' },
 ] as const;
 
 /**

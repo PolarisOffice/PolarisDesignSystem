@@ -4,14 +4,22 @@ import { useState } from 'react';
 import {
   AppShell,
   Button,
+  Card,
+  Checkbox,
   DatePicker,
   FormField,
   Gnb,
   IconButton,
   InputField,
+  ListRow,
+  MoreIcon,
+  Popup,
+  Radio,
+  RadioGroup,
   SearchIcon,
   SegmentControl,
   Select,
+  Stack,
   Textarea,
   UserIcon,
   type DateRange,
@@ -21,6 +29,8 @@ import {
 /**
  * 템플릿 · 입력 폼
  * 여러 칸을 채워 한 번에 보내는 화면(신청서 · 등록). 옆에는 지금까지 고른 내용을 요약한다.
+ * 임시 저장해 둔 신청서를 이어 쓰는 견본 — 제목 옆 보조 동작(신청서 삭제 + 확인 팝업), 켜고 끄기는 Checkbox,
+ * 여러 개를 붙이는 첨부는 카드로 보인다(2.1.0).
  * 화면 틀 1(GNB 가운데 메뉴). 데이터는 지어낸 견본이다.
  */
 
@@ -38,8 +48,10 @@ export default function FormScreen({ state = 'ready' }: { state?: FormTemplateSt
   const [device, setDevice] = useState(showErrors ? '' : 'laptop');
   const [period, setPeriod] = useState<DateRange>({ start: null, end: null });
   const [pickup, setPickup] = useState('office');
+  const [ret, setRet] = useState('office');
   const [reason, setReason] = useState('');
   const [phone, setPhone] = useState(showErrors ? '010-12' : '');
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   return (
     <AppShell
@@ -54,8 +66,8 @@ export default function FormScreen({ state = 'ready' }: { state?: FormTemplateSt
           ]}
           actions={
             <>
-              <IconButton size={32} aria-label="검색" icon={<SearchIcon size={18} />} />
-              <IconButton size={32} aria-label="내 정보" icon={<UserIcon size={18} />} />
+              <IconButton size={32} aria-label="검색" icon={<SearchIcon />} />
+              <IconButton size={32} aria-label="내 정보" icon={<UserIcon />} />
             </>
           }
         />
@@ -63,7 +75,8 @@ export default function FormScreen({ state = 'ready' }: { state?: FormTemplateSt
     >
       <FormTemplate
         title="장비 대여 신청"
-        description="필요한 장비와 기간을 적어 주세요. 팀장 승인 뒤 받을 수 있어요."
+        description="임시 저장해 둔 신청서예요. 필요한 장비와 기간을 적어 주세요. 팀장 승인 뒤 받을 수 있어요."
+        moreActions={[{ label: '신청서 삭제', onClick: () => setConfirmDelete(true) }]}
         sections={[
           {
             title: '대여 정보',
@@ -78,7 +91,39 @@ export default function FormScreen({ state = 'ready' }: { state?: FormTemplateSt
                 <FormField label="받는 곳">
                   <SegmentControl variant="outlined" layout="hug" value={pickup} onChange={setPickup} items={[{ value: 'office', label: '사무실' }, { value: 'delivery', label: '택배' }]} />
                 </FormField>
+                {/* 선택지에 설명이 필요해 라디오 — 이름이 짧고 바로 통하는 '받는 곳' 은 세그먼트(Segment 와 Radio 고르기) */}
+                <FormField label="반납 방법" helper="대여 기간이 끝나는 날까지 반납해요.">
+                  <RadioGroup name="return" value={ret} onChange={setRet}>
+                    <Radio value="office" label="사무실 IT 지원 창구에 직접 가져다줘요" />
+                    <Radio value="parcel" label="택배로 보내요 (택배비는 회사가 내요)" />
+                  </RadioGroup>
+                </FormField>
+                {/* 저장 버튼으로 보내는 폼이라 켜고 끄기는 Toggle 이 아니라 Checkbox(Toggle 은 누르는 순간 적용) */}
+                <FormField label="추가 요청">
+                  <Stack gap="xs">
+                    <Checkbox label="충전기 · 케이스도 함께 빌려요" description="재고가 있을 때만 같이 드려요." defaultChecked />
+                    <Checkbox label="회사 밖에서 써요" description="보안 프로그램을 설치한 뒤 드려요." />
+                  </Stack>
+                </FormField>
               </>
+            ),
+          },
+          {
+            title: '첨부',
+            children: (
+              // 여러 개를 붙이는 항목은 카드 — 제목(개수) + 추가 버튼 하나 + 목록
+              <Card
+                title="파일 1개"
+                description="출장 계획서처럼 대여 이유를 보여 주는 문서. PDF · 이미지 10MB까지"
+                action={<Button variant="default" size={24}>파일 추가</Button>}
+                flush
+              >
+                <ListRow
+                  title="12월 고객사 출장 계획서.pdf"
+                  description="PDF · 1.2MB"
+                  trailing={<IconButton size={28} aria-label="12월 고객사 출장 계획서.pdf 더보기" icon={<MoreIcon />} />}
+                />
+              </Card>
             ),
           },
           {
@@ -97,7 +142,7 @@ export default function FormScreen({ state = 'ready' }: { state?: FormTemplateSt
         ]}
         actions={
           <>
-            <Button variant="default">취소</Button>
+            <Button variant="default">임시 저장</Button>
             <Button>신청하기</Button>
           </>
         }
@@ -109,10 +154,25 @@ export default function FormScreen({ state = 'ready' }: { state?: FormTemplateSt
               { title: '장비', trailing: DEVICE_LABEL[device] ?? '고르지 않음' },
               { title: '대여 기간', trailing: period.start && period.end ? `${period.start.toLocaleDateString('ko-KR')} ~ ${period.end.toLocaleDateString('ko-KR')}` : '고르지 않음' },
               { title: '받는 곳', trailing: pickup === 'office' ? '사무실' : '택배' },
+              { title: '반납 방법', trailing: ret === 'office' ? '직접 반납' : '택배 반납' },
+              { title: '첨부', trailing: '1개' },
             ],
           },
         ]}
       />
+      <Popup
+        open={confirmDelete}
+        title="신청서를 삭제할까요?"
+        onClose={() => setConfirmDelete(false)}
+        footer={
+          <>
+            <Button variant="default" size={32} onClick={() => setConfirmDelete(false)}>취소</Button>
+            <Button variant="delete" size={32} onClick={() => setConfirmDelete(false)}>삭제</Button>
+          </>
+        }
+      >
+        임시 저장한 신청서를 지워요. 되돌릴 수 없어요.
+      </Popup>
     </AppShell>
   );
 }

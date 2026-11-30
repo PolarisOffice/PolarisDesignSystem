@@ -26,14 +26,18 @@ export const TABS_STATE_SAMPLE_ITEMS: TabsSampleItem[] = [
 ];
 export const TABS_STATE_SAMPLE_DEFAULT = 'all';
 
+/** 탭 아래 견본 — 탭(1단계) 아래에서 한 번 더 나눌 때(체크 없는 칩 · 세그먼트 Outlined 공용). 값은 지어낸 견본 */
+export const TABS_SUB_CHIPS = ['전체', '법정의무', '직무', '리더십'] as const;
+
 export const TABS_VARIANT_USAGE = {
   do: [
     '최상단 메인 네비게이션은 Primary',
     '섹션 안 서브 카테고리는 Secondary',
-    '2 depth 면 Primary 아래 Secondary',
+    '탭 아래에서 한 번 더 나눌 때는 탭보다 한 단계 가벼운 컨트롤을 써요. 체크 없는 선택 칩(checkIcon={false})이나 Segment Control Outlined 처럼요',
     '목록·표 위에서 상태로 범위를 나눌 때는 Secondary Small 에 숫자를 붙여요',
   ],
   dont: [
+    '탭 안에 탭을 또 두지 않아요(Primary 아래 Secondary 도 포함)',
     '같은 계층에 Primary 와 Secondary 혼용',
     '여러 조건을 겹쳐 거는 필터를 탭으로 만들기(Chip·Select 몫)',
     '페이지 간 이동(네비게이션 몫)',
@@ -42,6 +46,7 @@ export const TABS_VARIANT_USAGE = {
 
 /** 탭 대신 다른 컴포넌트를 써야 하는 상황 — 플랫폼 무관 결정 표 */
 export const TABS_ALTERNATIVES = [
+  { situation: '탭 아래에서 한 번 더 나눌 때', alternative: 'Chip (체크 없음) · Segment Control Outlined' },
   { situation: '설정 값처럼 몇 개 중 하나를 바로 고를 때', alternative: 'Segment Control' },
   { situation: '여러 조건을 겹쳐 걸 때', alternative: 'Chip (select)' },
   { situation: '항목이 많거나 동적으로 변함', alternative: 'Select' },

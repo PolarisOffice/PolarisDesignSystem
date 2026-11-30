@@ -57,8 +57,13 @@ export const RADIO_SPEC = [
   { prop: 'disabled opacity', value: '60%', desc: 'Figma 미정의 (문서 정본 유지)' },
 ] as const;
 
+/** 폼에서 Segment 와 Radio 중 무엇을 쓰나 — Segment Control 페이지와 같은 배열(단일 소스) */
+export { SEG_VS_RADIO as RADIO_VS_SEGMENT } from '../segment-control/segment-control.data';
+
 export const RADIO_GUIDELINES = [
   '여러 항목 중 하나만 고를 때 써요. 여러 개를 고를 땐 Checkbox 를 써요.',
+  '선택지가 짧고(2~4개) 처음부터 골라져 있어도 되는 값이면 Segment Control 이 폼을 더 짧게 해요. 아래 "Radio 와 Segment 고르기" 를 봐요.',
+  '레이블은 문장으로 길게 써도 돼요. 선택지 이름만으로 뜻이 안 통하면 풀어 써요.',
   '하나만 고르는 항목끼리는 한 그룹으로 묶어요.',
   '선택지는 둘 이상이어야 해요. 하나뿐인 라디오는 고른 뒤 되돌릴 수 없어요.',
   '라디오에는 부분 선택이 없어요. 「전체 선택」이 필요하면 Checkbox 그룹을 써요.',

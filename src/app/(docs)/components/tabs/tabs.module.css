@@ -43,3 +43,16 @@
   width: 400px;
   max-width: 100%;
 }
+
+/* 탭 아래 칩 견본 — 탭 줄 아래 12 띄우고 칩 한 줄(칩 사이 8) */
+.subStage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2xs);
+}

@@ -41,7 +41,17 @@ const ALIAS = {};
  * 세 폴더가 같은 절을 참조하게 한다. 없으면 "문서 절 없음" 으로 떨어져 AI 가
  * 타입 파일만 보고 쓰게 된다.
  */
-const SHARED_DOC = { 'progress-circle': 'loading', 'progress-bar': 'loading', skeleton: 'loading' };
+const SHARED_DOC = {
+  'progress-circle': 'loading',
+  'progress-bar': 'loading',
+  skeleton: 'loading',
+  // 2026-11-20: 문서 사이트가 한 페이지에서 같이 설명하는데 "절 없음" 으로 떨어지던 것들
+  'pill-badge': 'badge',
+  'new-badge': 'badge',
+  pagination: 'table',
+  'table-toolbar': 'table',
+  'app-shell': 'gnb',
+};
 
 const pkg = JSON.parse(readFileSync(join(PKG_DIR, 'package.json'), 'utf8'));
 const md = readFileSync(MD, 'utf8');

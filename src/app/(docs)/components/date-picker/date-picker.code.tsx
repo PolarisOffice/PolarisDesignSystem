@@ -1,7 +1,7 @@
 import { CodeExample, CodeTabShell, type CodeExampleSpec } from '@/components/docs/CodeExample';
 import { DemoRow } from '@/components/docs/Demo';
 import { PDS_PACKAGE } from '@/lib/docs/package';
-import { CalendarDemo, DatePickerRangeDemo, DatePickerSingleDemo } from './date-picker.demo';
+import { CalendarDemo, DatePickerFormDemo, DatePickerFuturePresetsDemo, DatePickerRangeDemo, DatePickerSingleDemo } from './date-picker.demo';
 
 const IMPORT = `import { DatePicker } from '${PDS_PACKAGE}';`;
 
@@ -48,6 +48,49 @@ const presets = [
     preview: (
       <DemoRow>
         <DatePickerRangeDemo />
+      </DemoRow>
+    ),
+  },
+  {
+    id: 'form',
+    title: 'FormField 안',
+    desc: '폼에서는 FormField 로 감싸요. 제목은 FormField 가 그리므로 label 을 주지 않고, 크기는 데스크톱 md(40) · 767px 이하 lg(48)이에요. 폭은 칸을 채우니 두 칸 그리드의 한 칸처럼 폼 레이아웃으로 정해요. 날짜를 InputField type="date" 두 개로 받지 않아요.',
+    previewName: 'DatePicker',
+    code: `import { DatePicker, FormField, InputField } from '${PDS_PACKAGE}';
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
+  <FormField label="일정 이름" required>
+    <InputField placeholder="팀 회식" />
+  </FormField>
+  <FormField label="기간" required helper="일정을 잡을 날짜 범위예요">
+    <DatePicker mode="range" value={range} onChange={setRange} presets={presets} />
+  </FormField>
+</div>`,
+    preview: (
+      <DemoRow>
+        <DatePickerFormDemo />
+      </DemoRow>
+    ),
+  },
+  {
+    id: 'future-presets',
+    title: '앞으로의 기간 빠른 선택',
+    desc: '기본 빠른 선택(오늘 · 지난 7일 · 지난 30일 · 이번 달)은 지난 기간 조회용이에요. 일정 잡기처럼 앞으로의 기간을 고르는 화면은 presets 를 바꿔요.',
+    previewName: 'DatePicker',
+    code: `import { DatePicker } from '${PDS_PACKAGE}';
+import type { DatePreset } from '${PDS_PACKAGE}';
+
+const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+
+const presets: DatePreset[] = [
+  { label: '앞으로 1주', range: (today) => ({ start: today, end: addDays(today, 6) }) },
+  { label: '앞으로 2주', range: (today) => ({ start: today, end: addDays(today, 13) }) },
+];
+
+<DatePicker mode="range" presets={presets} value={range} onChange={setRange} />`,
+    preview: (
+      <DemoRow>
+        <DatePickerFuturePresetsDemo />
       </DemoRow>
     ),
   },

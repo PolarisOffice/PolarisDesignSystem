@@ -40,7 +40,7 @@ import { Button, DownloadIcon, PageHeader } from '@/components/pds';
 <PageHeader
   title="사용자 관리"
   description="회사 구성원의 권한과 사용량을 관리해요."
-  moreActions={[{ label: '내보내기', icon: <DownloadIcon size={18} />, onClick: exportCsv }]}
+  moreActions={[{ label: '내보내기', icon: <DownloadIcon size={16} />, onClick: exportCsv }]}
   actions={<Button>구성원 추가</Button>}
 />
 ```

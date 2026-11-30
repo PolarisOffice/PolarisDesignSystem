@@ -29,7 +29,7 @@ export const CARD_SPEC = [
   { prop: 'hover', value: '선 --color-line-normal · --shadow-sm', desc: '누르거나 고르는 카드만' },
   { prop: 'selected · focus', value: '선 --color-accent-normal 1px', desc: '키보드 포커스도 같은 선' },
   { prop: 'disabled', value: '바탕 --color-fill-neutral · 내용 opacity 0.45', desc: '' },
-  { prop: 'New', value: 'NewBadge sm(18) · --color-state-new', desc: '미디어 오른쪽 위 12 · 12, 미디어가 없으면 제목 옆 6' },
+  { prop: 'New', value: 'PillBadge xs(18 동그라미) · --color-state-new', desc: '미디어 오른쪽 위 12 · 12, 미디어가 없으면 제목 옆 6' },
   { prop: '체크', value: '미디어: 21 · 왼쪽 위 12 · 12 / 없음: 16 · 오른쪽 위(제목 줄 끝)', desc: 'Checkbox md · sm 과 같은 모양' },
 ] as const;
 
@@ -108,11 +108,11 @@ export const CARD_WRITING = [
 
 /** Code 탭 Implementation Notes — prop 이름이 드는 규칙(Design 탭 Guidelines 는 말로만) */
 export const CARD_CODE_RULES = [
-  '제목 옆 배지는 badge 에 StatusBadge 나 Badge 하나를 넘겨요. New 는 isNew 를 켜요(미디어가 있으면 오른쪽 위, 없으면 제목 옆에 NewBadge 가 붙어요).',
-  'action 에는 IconButton size={28} 에 MoreIcon size={18}, 또는 Button size={24} 하나를 넘겨요.',
+  '제목 옆 배지는 badge 에 StatusBadge 나 Badge 하나를 넘겨요. New 는 isNew 를 켜요(미디어가 있으면 오른쪽 위, 없으면 제목 옆에 빨강 N 동그라미(PillBadge xs)가 붙어요).',
+  'action 에는 IconButton size={28} 에 MoreIcon, 또는 Button size={24} 하나를 넘겨요.',
   '카드 전체가 눌리는 카드(onClick · href · selected)에는 action 과 footer 버튼을 두지 않아요. 버튼 안에 버튼이 생겨요.',
   '고르는 카드는 selected 와 onClick 을 함께 줘요. aria-pressed 가 붙고, 체크 자리는 media 유무로 정해져요.',
-  '목록 · 표는 flush 로 꽉 채우고, 안의 ListRow 에 style={{ paddingInline: 20 }} 을 줘서 제목과 줄을 맞춰요.',
+  '목록 · 표는 flush 로 꽉 채워요. 안의 ListRow 는 카드 제목과 같은 선(안쪽 20)에서 시작해요 — 여백을 따로 주지 않아요.',
   '숫자 타일처럼 title 을 주지 않으면 머리 영역 없이 내용만 그려요.',
   'footer 에는 왼쪽 정보 글자와 오른쪽 Button size={32} 하나를 넘겨요. 양끝으로 놓여요.',
   '여러 장은 CSS grid 로 나란히 놓고 gap 은 16(--spacing-sm)으로 맞춰요. 카드 묶음과 다른 블록 사이는 Stack gap="lg"(24)예요.',

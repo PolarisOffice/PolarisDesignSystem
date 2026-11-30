@@ -28,6 +28,8 @@ export interface CheckboxCaseItem {
   checked?: boolean;
   indeterminate?: boolean;
   disabled?: boolean;
+  /** 레이블 아래 한 줄 설명(2.1.0) */
+  description?: string;
 }
 
 /** Case — 원본 4가지 중 Checkbox 2가지(단독·그룹) + 체크형(check, 2026-10-12).
@@ -83,6 +85,16 @@ export const CHECKBOX_CASES: readonly {
       ],
     },
   },
+  {
+    n: '04',
+    title: '폼 안 켜고 끄기 · 설명 한 줄',
+    desc: '저장 버튼으로 보내는 폼에서 무언가를 켜고 끌 때 써요(누르는 순간 적용되는 설정은 Toggle). 무엇이 달라지는지는 레이블 아래 설명 한 줄로 적어요. 설명까지 눌려요.',
+    layout: 'column',
+    sample: [
+      { label: '충전기 · 케이스도 함께 빌려요', description: '재고가 있을 때만 같이 드려요.', checked: true },
+      { label: '회사 밖에서 써요', description: '보안 프로그램을 설치한 뒤 드려요.' },
+    ],
+  },
 ];
 
 /** Checkbox size — Figma 세트 Size=21 / Size=16(box 2026-10-08, check 2026-10-12).
@@ -102,6 +114,7 @@ export const CHECKBOX_SPEC = [
   { prop: 'accent tone', value: 'brand --color-accent-normal · ai --color-ai-normal', desc: 'Figma purple variant' },
   { prop: 'check icon', value: '11×8px', desc: 'stroke white 2px' },
   { prop: 'indeterminate bar', value: '12×2px', desc: 'white, border-radius 2px' },
+  { prop: 'description', value: 'Body3 · --color-label-assistive', desc: '레이블 아래 2px. 설명이 있으면 박스는 첫 줄(레이블)에 맞춰요' },
   { prop: 'label gap', value: '8px', desc: '박스 오른쪽 끝에서 레이블까지. md·sm 같아요. check 모양도 같은 자리에 레이블이 놓여요' },
   { prop: 'disabled opacity', value: '60%', desc: 'Figma 미정의 (문서 정본 유지)' },
 ] as const;
@@ -124,5 +137,7 @@ export const CHECKBOX_GUIDELINES = [
   '한 목록 안에서는 한 모양만 써요.',
   '「전체 선택」은 Checkbox 그룹으로 해요. 일부만 선택되면 전체 선택은 부분 선택 상태가 돼요.',
   '레이블은 박스 오른쪽에 둬요.',
+  '저장 버튼으로 보내는 폼의 켜고 끄기는 Checkbox 예요. 누르는 순간 적용되는 설정은 Toggle 이에요.',
+  '무엇이 달라지는지 알려야 하면 description 에 한 줄로 적어요. 길면 줄이고 나머지는 도움말로 빼요.',
   'Disabled 는 흐리게 보여요.',
 ] as const;

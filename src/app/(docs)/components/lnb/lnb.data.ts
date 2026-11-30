@@ -17,7 +17,7 @@ export const LNB_SPEC = [
   { prop: 'padding', value: '24px 16px · icon 24px 12px', desc: '' },
   { prop: 'section label', value: '12px · 500 · --color-label-assistive', desc: '묶음 사이 20' },
   { prop: 'item (text)', value: '13px · 높이 40 · 좌우 10 · 묶음 안 24 들여쓰기', desc: '--typography-body3' },
-  { prop: 'item (icon)', value: '13px · 높이 40 · 아이콘 18 · 사이 10', desc: '--typography-body3' },
+  { prop: 'item (icon)', value: '13px · 높이 40 · 아이콘 16 · 사이 10', desc: '--typography-body3' },
   { prop: 'item (지금 화면 · 올렸을 때)', value: '--color-fill-normal · --color-label-normal', desc: '지금 화면은 500' },
   { prop: 'border-radius', value: '8px', desc: '항목' },
   { prop: 'divider', value: 'icon · 접힘만 오른쪽 1px --color-line-neutral', desc: 'text 는 없음' },

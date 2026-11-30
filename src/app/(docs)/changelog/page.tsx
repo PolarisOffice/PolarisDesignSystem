@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import PageLead from '@/components/docs/PageLead';
-import { H2 } from '@/components/docs/Heading';
+import { H2, H3 } from '@/components/docs/Heading';
 import { CHANGELOG, type ChangelogEntry } from '@/lib/docs/changelog';
 import s from './changelog.module.css';
 import { pageMeta } from '@/lib/docs/pages';
@@ -25,17 +25,39 @@ const SECTIONS: { key: SectionKey; label: string; tag?: 'N' | 'U' }[] = [
 /** x.y.0(첫 발행·minor)만 내용을 펼친다 — patch 는 버전·날짜만 남기고 내용은 접는다(2026-09-18) */
 const isMajorOrMinor = (v: string) => v.split('.')[2] === '0';
 
-/** 연속된 patch 항목을 한 덩어리로 묶는다 — 내림차순 그대로 */
+/**
+ * minor(x.y)마다 x.y.0 을 펼치고 그 아래에 x.y.1~ 패치를 접어 붙인다(2026-11-10 — 패치가 자기 버전 아래에 오게).
+ * x.y.0 이 없는 minor(패치만 있는 경우)는 패치 묶음만 남는다.
+ */
 type Group = { kind: 'full'; entry: ChangelogEntry } | { kind: 'patches'; entries: ChangelogEntry[] };
-const groups: Group[] = [];
-for (const entry of CHANGELOG) {
-  if (isMajorOrMinor(entry.version)) groups.push({ kind: 'full', entry });
-  else {
-    const last = groups[groups.length - 1];
-    if (last?.kind === 'patches') last.entries.push(entry);
-    else groups.push({ kind: 'patches', entries: [entry] });
+function groupEntries(entries: ChangelogEntry[]): Group[] {
+  const byMinor = new Map<string, ChangelogEntry[]>();
+  for (const e of entries) {
+    const key = e.version.split('.').slice(0, 2).join('.');
+    byMinor.set(key, [...(byMinor.get(key) ?? []), e]);
   }
+  return [...byMinor.values()].flatMap((list) => {
+    const full = list.find((e) => isMajorOrMinor(e.version));
+    const patches = list.filter((e) => e !== full);
+    return [...(full ? [{ kind: 'full', entry: full } as Group] : []), ...(patches.length ? [{ kind: 'patches', entries: patches } as Group] : [])];
+  });
 }
+
+/**
+ * 큰 버전(1.x · 2.x)별 묶음 — 2026-11-10 B안: 왼쪽 기둥에 큰 버전, 오른쪽에 그 안의 버전들.
+ * 기간은 발행일에서 계산한다(달 단위). 가장 최근 큰 버전은 '~' 로 열어 두고, 발행 전뿐이면 '발행 준비 중'.
+ */
+const month = (d: string) => d.slice(0, 7); // 'YYYY.MM'
+const byMajor = new Map<string, ChangelogEntry[]>();
+for (const entry of CHANGELOG) {
+  const major = entry.version.split('.')[0];
+  byMajor.set(major, [...(byMajor.get(major) ?? []), entry]);
+}
+const majors = [...byMajor].map(([major, entries], i) => {
+  const dates = entries.flatMap((e) => (e.date ? [month(e.date)] : [])).sort();
+  const range = !dates.length ? '발행 준비 중' : i === 0 ? `${dates[0]} ~` : dates[0] === dates.at(-1) ? dates[0] : `${dates[0]} ~ ${dates.at(-1)}`;
+  return { major, range, groups: groupEntries(entries) };
+});
 
 /** 항목 문장 — changelog.ts 가 쓰는 `**굵게**` 와 `` `코드` `` 두 가지만 그린다 */
 function Item({ text }: { text: string }) {
@@ -68,7 +90,8 @@ function Details({ entry }: { entry: ChangelogEntry }) {
 }
 
 /**
- * 변경 이력 — changelog.ts 를 버전 내림차순으로 그린다(2026-09-18 신설, 2026-10-30 형식 개편).
+ * 변경 이력 — changelog.ts 를 버전 내림차순으로 그린다(2026-09-18 신설, 2026-10-30 형식 개편,
+ * 2026-11-10 큰 버전 묶음 — 왼쪽 기둥 2.x · 1.x, 오른쪽 버전 H3).
  * 날짜가 없는 항목은 아직 발행 전(release:pds 가 채운다)이라 그렇게 표시한다.
  * 첫 발행·minor(x.y.0)만 절로 펼치고, 사이의 patch 들은 한 덩어리로 접어 버전·날짜만 보인다 —
  * 값 하나 고친 릴리스까지 다 펼치면 새 컴포넌트가 묻힌다(사용자 결정). 접힌 안엔 내용이 그대로 있다.
@@ -81,32 +104,43 @@ export default function ChangelogPage() {
         <code>@polarisoffice/pds-react</code> 버전별 변경 사항이에요. 호환이 깨지는 변경은 버전마다 맨 위에 모아 뒀어요.
       </PageLead>
 
-      {groups.map((g) =>
-        g.kind === 'full' ? (
-          <section key={g.entry.version}>
-            <H2>{g.entry.version}</H2>
-            {/* 제목에 딸린 메타 — 문단이 아니라 12px 흐린 글자로 제목 바로 아래 */}
-            <p className={s.meta}>{g.entry.date ? `${g.entry.date} 발행` : '발행 준비 중'}</p>
-            {g.entry.summary && <p className={s.summary}>{g.entry.summary}</p>}
-            <Details entry={g.entry} />
-          </section>
-        ) : (
-          <details key={g.entries[0].version} className={s.patches}>
-            <summary className={s.patchesSummary}>
-              {g.entries.length > 1 ? `${g.entries[g.entries.length - 1].version} – ` : ''}
-              {g.entries[0].version} · 패치 {g.entries.length}건
-            </summary>
-            {g.entries.map((entry) => (
-              <div key={entry.version} className={s.patch}>
-                <p className={s.patchHead}>
-                  <strong>{entry.version}</strong> <span className={s.meta}>{entry.date ?? '발행 준비 중'}</span>
-                </p>
-                <Details entry={entry} />
-              </div>
-            ))}
-          </details>
-        ),
-      )}
+      {majors.map((m) => (
+        <section key={m.major} className={s.major}>
+          {/* 왼쪽 기둥 — 넓은 화면에선 스크롤해도 붙어 따라온다. 좁은 화면에선 위로 올라간다 */}
+          <div className={s.rail}>
+            <H2 id={`v${m.major}`}>{`${m.major}.x`}</H2>
+            <p className={s.range}>{m.range}</p>
+          </div>
+          <div className={s.versions}>
+            {m.groups.map((g) =>
+              g.kind === 'full' ? (
+                <section key={g.entry.version} className={s.version}>
+                  <H3>{g.entry.version}</H3>
+                  {/* 제목에 딸린 메타 — 문단이 아니라 12px 흐린 글자로 제목 바로 아래 */}
+                  <p className={s.meta}>{g.entry.date ? `${g.entry.date} 발행` : '발행 준비 중'}</p>
+                  {g.entry.summary && <p className={s.summary}>{g.entry.summary}</p>}
+                  <Details entry={g.entry} />
+                </section>
+              ) : (
+                <details key={g.entries[0].version} className={s.patches}>
+                  <summary className={s.patchesSummary}>
+                    {g.entries.length > 1 ? `${g.entries[g.entries.length - 1].version} – ` : ''}
+                    {g.entries[0].version} · 패치 {g.entries.length}건
+                  </summary>
+                  {g.entries.map((entry) => (
+                    <div key={entry.version} className={s.patch}>
+                      <p className={s.patchHead}>
+                        <strong>{entry.version}</strong> <span className={s.meta}>{entry.date ?? '발행 준비 중'}</span>
+                      </p>
+                      <Details entry={entry} />
+                    </div>
+                  ))}
+                </details>
+              ),
+            )}
+          </div>
+        </section>
+      ))}
     </>
   );
 }

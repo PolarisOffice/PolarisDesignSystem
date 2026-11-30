@@ -64,11 +64,12 @@ const remove = () => { /* 삭제 처리 */ close(); };
   {
     id: 'close-x',
     title: 'Close (X)',
-    desc: "버튼 레이블이 '닫기'가 아닌 다른 액션일 때만 X 를 켜요.",
+    desc: "버튼 레이블이 '닫기'가 아닌 다른 액션일 때만 X 를 켜요. 버튼이 둘 · 셋이어도 켤 수 있어요.",
     previewName: 'Popup',
     preview: (
       <DemoRow>
         <CloseXDemo />
+        <CloseXDemo two />
       </DemoRow>
     ),
     code: `${IMPORT}
@@ -110,14 +111,14 @@ const remove = () => { /* 삭제 처리 */ close(); };
   {
     id: 'short-input',
     title: '짧은 입력',
-    desc: '입력칸 1~2개는 팝업 본문에 넣어요. 입력칸은 fullWidth.',
+    desc: '입력칸 1~2개는 `content` 에 넣어요. 본문 글자 아래 · 버튼 위에 놓이고 입력칸은 fullWidth. 글자 없이 입력칸만 둘 때는 children 을 비워요.',
     previewName: 'Popup',
     preview: (
       <DemoRow>
         <ShortInputDemo />
       </DemoRow>
     ),
-    code: `import { Popup, Button, InputField, Stack } from '${PDS_PACKAGE}';
+    code: `import { Popup, Button, InputField } from '${PDS_PACKAGE}';
 import { useState } from 'react';
 
 const [open, setOpen] = useState(false);
@@ -128,6 +129,7 @@ const close = () => setOpen(false);
   open={open}
   onClose={close}
   title="이름 바꾸기"
+  content={<InputField aria-label="문서 이름" value={name} onChange={(e) => setName(e.target.value)} fullWidth />}
   footer={
     <>
       <Button variant="default" onClick={close}>취소</Button>
@@ -135,10 +137,7 @@ const close = () => setOpen(false);
     </>
   }
 >
-  <Stack gap="xs">
-    <span>문서 이름을 새로 적어 주세요.</span>
-    <InputField aria-label="문서 이름" value={name} onChange={(e) => setName(e.target.value)} fullWidth />
-  </Stack>
+  문서 이름을 새로 적어 주세요.
 </Popup>`,
   },
   {

@@ -85,8 +85,8 @@ export default function ResultScreen({ state = 'done' }: { state?: ResultTemplat
           items={[{ label: '홈', href: '#' }, { label: '신청', href: '#', active: true }, { label: '결재', href: '#' }, { label: '관리', href: '#' }]}
           actions={
             <>
-              <IconButton size={32} aria-label="검색" icon={<SearchIcon size={18} />} />
-              <IconButton size={32} aria-label="내 정보" icon={<UserIcon size={18} />} />
+              <IconButton size={32} aria-label="검색" icon={<SearchIcon />} />
+              <IconButton size={32} aria-label="내 정보" icon={<UserIcon />} />
             </>
           }
         />

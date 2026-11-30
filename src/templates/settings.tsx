@@ -45,8 +45,8 @@ export default function SettingsScreen() {
           ]}
           actions={
             <>
-              <IconButton size={32} aria-label="검색" icon={<SearchIcon size={18} />} />
-              <IconButton size={32} aria-label="내 정보" icon={<UserIcon size={18} />} />
+              <IconButton size={32} aria-label="검색" icon={<SearchIcon />} />
+              <IconButton size={32} aria-label="내 정보" icon={<UserIcon />} />
             </>
           }
         />

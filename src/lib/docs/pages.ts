@@ -48,6 +48,7 @@ export const PAGES: PageMeta[] = [
   // 2026-09-18 섹션 분리로 다시 노출 — GNB `Component` 탭의 착지점이다(구 308 리다이렉트 제거)
   { path: '/components', title: 'Component', description: 'PDS 컴포넌트 모아보기' },
   { path: '/components/button', title: 'Button', description: '행동을 유도하거나 기능을 실행하는 버튼' },
+  { path: '/components/icon-button', title: 'Icon Button', description: '레이블 없이 아이콘만 있는 버튼' },
   { path: '/components/tabs', title: 'Tabs', description: '같은 층위의 화면을 전환하는 탭' },
   { path: '/components/segment-control', title: 'Segment Control', description: '한 영역 안에서 보기를 전환' },
   { path: '/components/input', title: 'Input Field', description: '텍스트 입력 필드' },
@@ -67,6 +68,7 @@ export const PAGES: PageMeta[] = [
   { path: '/components/form-field', title: 'Form Field', description: '제목·필수 표시·입력칸·도움말을 묶는 폼 항목 한 줄' },
   { path: '/components/page-header', title: 'Page Header', description: '화면 맨 위 제목·설명·버튼 영역' },
   { path: '/components/stack', title: 'Stack · Inline · Container', description: '간격과 폭을 이름으로 정하는 레이아웃 부품' },
+  { path: '/components/badge', title: 'Badge', description: '역할 · 분류 · 새 기능을 보여 주는 읽기 전용 라벨 · 알약 배지' },
   { path: '/components/status-badge', title: 'Status Badge', description: '상태를 점 하나로 보여 주는 배지' },
   { path: '/components/list-row', title: 'List Row', description: '목록·설정 화면의 한 줄' },
   { path: '/components/card', title: 'Card', description: '정보 한 묶음을 담는 면' },
@@ -85,6 +87,7 @@ export const PAGES: PageMeta[] = [
   { path: '/templates/result', title: '완료 · 오류', description: '신청 완료 · 권한 없음 · 페이지 없음 · 점검 중 화면' },
   { path: '/templates/landing', title: '랜딩', description: '서비스를 소개하고 시작하게 하는 첫 페이지' },
   { path: '/templates/board', title: '게시판', description: '공지 · 글 목록과 글 읽기 화면' },
+  { path: '/templates/footer', title: '푸터', description: '회사 정보와 링크를 모은 화면 맨 아래' },
 
   { path: '/ai', title: 'Skill 파일', description: 'PDS 스킬 파일 다운로드와 AI 툴 설치 안내' },
   // 킷 전용(PAX 동봉본엔 없음) — 사이드바 항목은 nav.ts 가 IS_EMBED 로 뺀다. 공개 서버(IS_HOSTED)는 업로드 없는 MCP 연결 안내

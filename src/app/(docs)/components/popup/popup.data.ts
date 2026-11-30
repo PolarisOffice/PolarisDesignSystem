@@ -1,11 +1,12 @@
 /** Popup 스펙 — 원본 `docs/components/popup.md`.
  * 2026-08-21 Web 사양으로 개편 (Figma 1065:27230 의 property=web 변형이 정본, 모바일은 추후 반영):
- * Title 18→16px, X 24→18px, 버튼 48/45→32px·radius-sm·14px Medium·우측 정렬. */
+ * Title 18→16px, X 24→18px(2026-11-19 Icon B안에서 16, 2026-11-26 20), 버튼 48/45→32px·radius-sm·14px Medium·우측 정렬.
+ * 2026-11-26(12월 배포): X 위쪽 정렬 · 제목 줄 위아래 6 · 좌우 8 통일, 본문 아래 슬롯(content)을 기본 크기에도. */
 
 export const POPUP_ANATOMY = [
   { n: '01', title: 'Title', desc: '팝업의 목적을 나타내는 굵은 제목' },
   { n: '02', title: 'Close (X)', desc: '팝업을 닫는 아이콘 버튼. 선택적으로 사용' },
-  { n: '03', title: 'Body', desc: '상황 설명 · 선택 안내, 또는 짧은 입력칸(1~2개)' },
+  { n: '03', title: 'Body', desc: '상황 설명 · 선택 안내 글자. 짧은 입력칸(1~2개)은 그 아래 슬롯(content)에' },
   { n: '04', title: 'Secondary Button', desc: '취소 또는 보조 액션. 선택적으로 사용' },
   { n: '05', title: 'Primary CTA', desc: '주요 액션 버튼. 항상 포함' },
   { n: '06', title: '다시 보지 않기 (Optional)', desc: '반복 노출 방지 옵션. 필요 시에만 사용' },
@@ -87,7 +88,7 @@ export const POPUP_USAGE = {
  */
 export const POPUP_VS_INPUT = [
   { title: '확인 팝업 (Popup)', desc: '삭제 · 저장 여부처럼 확인만 받을 때. 폭 400(좁은 화면은 화면 폭 - 32), 버튼 2개까지. 삭제 같은 보조 동작이 따로 있으면 3개.' },
-  { title: '짧은 입력 팝업 (Popup)', desc: '이름 바꾸기 · 사유 적기처럼 입력칸 1~2개. 본문에 InputField · Textarea 를 fullWidth 로 넣어요.' },
+  { title: '짧은 입력 팝업 (Popup)', desc: '이름 바꾸기 · 사유 적기처럼 입력칸 1~2개. content 에 InputField · Textarea 를 fullWidth 로 넣어요. 본문 글자 아래 · 버튼 위에 놓여요.' },
   { title: '넓은 팝업 (Popup size="wide")', desc: '업무 추가 · 송장 등록처럼 입력칸이 3개 이상일 때. 폭 480, 오른쪽 위 닫기(X), 본문만 스크롤, 버튼 줄 위 구분선. 바깥을 눌러도 닫히지 않아요.' },
   { title: '입력 폼 화면 (FormTemplate)', desc: '입력칸이 많거나 설명 · 첨부까지 있는 긴 입력, 여러 단계 작업은 팝업 대신 화면으로.' },
 ] as const;
@@ -98,7 +99,7 @@ export const POPUP_WIDE_CONTAINER = [
   { prop: 'border-radius', value: 'radius-lg (16px)', desc: '기본 팝업과 같음' },
   { prop: 'box-shadow', value: 'shadow-lg', desc: '기본 팝업과 같음' },
   { prop: 'overlay', value: '--color-layer-overlay', desc: '바깥을 눌러도 닫지 않음(X · Esc 로만)' },
-  { prop: 'header padding', value: '16px 16px 8px 24px', desc: '제목 18 / 700 + 닫기 IconButton 32' },
+  { prop: 'header padding', value: '16px 16px 8px 24px', desc: '제목 18 / 700 · 줄 높이 1.4 + 닫기 IconButton 32(아이콘 20). X 를 켜도 높이 49 그대로' },
   { prop: 'body padding', value: '8px 24px 24px', desc: 'FormField 사이 16(Stack gap sm)' },
   { prop: 'footer', value: 'padding 16px 24px · 위 구분선 line-neutral', desc: '버튼 기본 크기 40, 오른쪽이 주 버튼' },
 ] as const;
@@ -114,7 +115,10 @@ export const POPUP_CONTAINER = [
   { prop: 'width', value: '400px', desc: '좁은 화면은 화면 폭 - 32(375 화면이면 343)' },
   { prop: 'border-radius', value: 'radius-lg (16px)', desc: '' },
   { prop: 'padding', value: '12px 16px 16px', desc: 'top / horizontal / bottom' },
-  { prop: 'gap (header ↔ footer)', value: '24px', desc: '' },
+  { prop: 'gap (header ↔ footer)', value: '24px', desc: '입력칸이 있으면 입력칸 ↔ 버튼도 24' },
+  { prop: 'header padding (제목 · 본문 좌우)', value: '0 8px (spacing-2xs)', desc: '버튼 개수와 상관없음' },
+  { prop: 'title row', value: 'padding 6px 0 (spacing-6) · X 와 gap 12 (spacing-xs)', desc: 'X 는 위쪽 정렬. 한 줄이면 36, 제목이 여러 줄이면 그만큼 늘어남' },
+  { prop: 'content (본문 아래 슬롯)', value: 'padding-top 8px (spacing-2xs) · 항목 사이 16px (spacing-sm)', desc: '본문 글자 아래 · 버튼 위. 입력칸 같은 컴포넌트' },
   { prop: 'background', value: '--color-background-base (white)', desc: '' },
   { prop: 'box-shadow', value: 'shadow-lg', desc: '' },
   { prop: 'overlay', value: '--color-layer-overlay', desc: '배경 딤 처리(검정 50%)' },
@@ -146,5 +150,5 @@ export const POPUP_TYPOGRAPHY = [
     weight: '—',
     color: 'border: 2px solid --color-line-normal (#c9cdd2), border-radius: 6px',
   },
-  { el: 'Close (X) icon', size: '18×18px', weight: '—', color: '--color-label-assistive (#9ea4aa)' },
+  { el: 'Close (X) icon', size: '20×20px (close 20, 칸 20×24)', weight: '—', color: '--color-label-assistive (#9ea4aa)' },
 ] as const;

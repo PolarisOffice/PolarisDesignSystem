@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { H2, H3 } from '@/components/docs/Heading';
+import ImplementationNotes from '@/components/docs/ImplementationNotes';
 import SpecTable, { SpecVal } from '@/components/docs/SpecTable';
 import Anatomy from '@/components/docs/Anatomy';
 import AnatomyFigure from '@/components/docs/AnatomyFigure';
@@ -15,6 +16,7 @@ import {
   DATE_PICKER_MODES,
   DATE_PICKER_SIZE_SPEC,
   DATE_PICKER_USAGE,
+  DATE_PICKER_CODE_RULES,
 } from './date-picker.data';
 import { CalendarFigure, DatePickerFigure, DatePickerInputCase } from './date-picker.demo';
 import s from './date-picker.module.css';
@@ -154,6 +156,7 @@ export function DatePickerSpecification() {
           etc: <SpecVal>{r.etc}</SpecVal>,
         }))}
       />
+      <ImplementationNotes items={[...DATE_PICKER_CODE_RULES]} />
     </>
   );
 }

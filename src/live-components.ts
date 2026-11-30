@@ -25,7 +25,7 @@ import CreditDemo from './live-demos/CreditDemo';
 import BadgeDemo from './live-demos/BadgeDemo';
 import ChipDemo from './live-demos/ChipDemo';
 import DatePickerDemo from './live-demos/DatePickerDemo';
-import { CheckboxDemo, RadioDemo, SegmentDemo, TabDemo, ToggleDemo } from './live-demos/ActionDemos';
+import { CheckboxDemo, IconButtonDemo, RadioDemo, SegmentDemo, TabDemo, ToggleDemo } from './live-demos/ActionDemos';
 import { LoadingDemo } from './live-demos/LoadingDemos';
 import { ActionBarDemo, CardDemo, FormFieldDemo, GnbDemo, ListRowDemo, LnbDemo, PageHeaderDemo, StackDemo, StatusBadgeDemo, TextareaDemo } from './live-demos/LayoutDemos';
 
@@ -51,6 +51,7 @@ export const LIVE_COMPONENTS: LiveMap = {
     dim: DimDemo as ComponentType<Record<string, unknown>>,
     table: TableDemo as ComponentType<Record<string, unknown>>,
     credit: CreditDemo as ComponentType<Record<string, unknown>>,
+    'icon-button': IconButtonDemo as ComponentType<Record<string, unknown>>,
     toggle: ToggleDemo as ComponentType<Record<string, unknown>>,
     checkbox: CheckboxDemo as ComponentType<Record<string, unknown>>,
     radio: RadioDemo as ComponentType<Record<string, unknown>>,

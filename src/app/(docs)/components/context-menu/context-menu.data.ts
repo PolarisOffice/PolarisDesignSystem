@@ -147,7 +147,7 @@ export const MENU_RICH_ITEM_SPEC = [
   { prop: 'height', value: '내용에 맞춤', desc: '설명 한 줄이면 59px' },
   { prop: 'padding', value: '8px 12px', desc: '' },
   { prop: 'border-radius', value: '8px', desc: '' },
-  { prop: 'icon', value: '18px', desc: '제목 첫 줄(21px) 가운데' },
+  { prop: 'icon', value: '16px', desc: '제목 첫 줄(21px) 가운데' },
   { prop: 'icon-text gap', value: '12px', desc: '' },
   { prop: 'title', value: 'Body2 14px · 500 · --color-label-normal', desc: '한 줄, 넘치면 말줄임' },
   { prop: 'description', value: 'Body3 13px · 400 · --color-label-alternative', desc: '제목과 사이 2px, 두 줄까지' },
@@ -159,7 +159,7 @@ export const MENU_ITEM_COMMON = [
   { prop: 'padding', value: '6px' },
   { prop: 'border-radius', value: '6px' },
   { prop: 'font-size', value: '13px (font-size/xs)' },
-  { prop: 'check icon size', value: '18×18px' },
-  { prop: 'submenu chevron size', value: '18×18px (우측, Case 2)' },
+  { prop: 'check icon size', value: '16×16px' },
+  { prop: 'submenu chevron size', value: '16×16px (우측, Case 2)' },
   { prop: 'icon-label gap', value: '8px' },
 ] as const;

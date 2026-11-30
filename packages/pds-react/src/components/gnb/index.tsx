@@ -80,7 +80,7 @@ function GnbBase({ brand, items, actions, sticky = true, className, style }: Gnb
         <div style={{ display: 'flex', alignItems: 'center', gap: spacing['2xs'], minWidth: 0, whiteSpace: 'nowrap', fontSize: font.body1Size, fontWeight: 700, lineHeight: font.body1LineHeight, color: color.labelNormal }}>
           {showToggle && (
             // 햄버거도 오른쪽 도구와 같은 테두리 없는 IconButton 32(2026-10-28 — 원형 테두리 제거)
-            <IconButton size={32} aria-label="메뉴 열기" aria-expanded={shell?.hasLnb ? undefined : sheet} onClick={toggle} icon={<MenuIcon size={18} />} />
+            <IconButton size={32} aria-label="메뉴 열기" aria-expanded={shell?.hasLnb ? undefined : sheet} onClick={toggle} icon={<MenuIcon />} />
           )}
           {brand}
         </div>

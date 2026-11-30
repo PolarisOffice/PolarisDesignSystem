@@ -1,9 +1,10 @@
 import { H2, H3 } from '@/components/docs/Heading';
+import { slugify } from '@/lib/docs/slug';
 import Anatomy from '@/components/docs/Anatomy';
 import AnatomyFigure from '@/components/docs/AnatomyFigure';
 import SpecTable, { SpecToken, SpecVal } from '@/components/docs/SpecTable';
 import UsageGrid from '@/components/docs/UsageGrid';
-import { Tabs } from '@polarisoffice/pds-react';
+import { Chip, SegmentControl, Tabs } from '@polarisoffice/pds-react';
 import { TabSwitchLink } from '@/components/docs/DocTabs';
 import {
   TABLIST_SPEC,
@@ -13,6 +14,7 @@ import {
   TABS_SAMPLE_ITEMS,
   TABS_STATE_SAMPLE_DEFAULT,
   TABS_STATE_SAMPLE_ITEMS,
+  TABS_SUB_CHIPS,
   TABS_VARIANT_USAGE,
   TAB_ITEM_SPEC,
   TAB_TOKEN_CORRECTIONS,
@@ -22,7 +24,7 @@ import s from './tabs.module.css';
 /**
  * Tabs — Design 탭.
  * 원본 앵커: properties · variant · layout · size · state · guidelines · variant-선택 ·
- *            fill과-hug-레이아웃 · 탭-수-제한 · 2-depth-탭-구조 · 탭-vs-다른-컴포넌트 ·
+ *            fill과-hug-레이아웃 · 탭-수-제한 · 2-depth-탭-구조(2.1.0 부터 제목은 '탭은 한 단계만') · 탭-vs-다른-컴포넌트 ·
  *            specification · tablist · tab-item
  *
  * 명명 통일(2026-08-13 목차 감사): Anatomy 신설(스펙 유도), Specification 하위
@@ -141,11 +143,37 @@ export default function TabsDesign() {
         2~7개로 유지해요. 8개를 넘으면 한눈에 안 들어오니 Hug + 가로 스크롤을 검토해요.
       </p>
 
-      <H3>2 Depth 탭 구조</H3>
+      {/* 2.1.0 '2 Depth 탭 구조' 를 이 절로 바꿨다 — 바깥(슬랙·노션)에 남은 옛 딥링크를 살리려고 id 는 그대로 둔다 */}
+      <H3 id={slugify('2 Depth 탭 구조')}>탭은 한 단계만</H3>
       <p>
-        1차 분류는 Primary, 2차 분류는 Secondary 예요. Primary 아래 Secondary 까지가 최대 깊이고, 3 depth 는
-        쓰지 않아요.
+        탭 안에 탭을 또 두지 않아요. 탭 줄이 두 번 겹치면 어느 줄이 위 단계인지 헷갈리고, 선택 표시가 두 번 보여요.
+        탭 아래에서 한 번 더 나눌 때는 탭보다 한 단계 가벼운 컨트롤을 써요. 예를 들면
+        체크 없는 선택 칩(checkIcon=&#123;false&#125;)이나 Segment Control Outlined 예요. 둘 다 지금 고른 것 하나만 켜져 있어요.
       </p>
+      <div className={s.typePreview} inert aria-hidden="true">
+        <figure className={s.previewCol}>
+          <figcaption className={s.previewLabel}>체크 없는 선택 칩</figcaption>
+          <div className={s.subStage}>
+            <Tabs layout="hug" items={TABS_SAMPLE_ITEMS} defaultValue={TABS_SAMPLE_DEFAULT} />
+            <div className={s.chipRow}>
+              {TABS_SUB_CHIPS.map((c, i) => (
+                <Chip key={c} type="select" size="sm" checkIcon={false} selected={i === 0}>
+                  {c}
+                </Chip>
+              ))}
+            </div>
+          </div>
+        </figure>
+        <figure className={s.previewCol}>
+          <figcaption className={s.previewLabel}>Segment Control Outlined</figcaption>
+          <div className={s.subStage}>
+            <Tabs layout="hug" items={TABS_SAMPLE_ITEMS} defaultValue={TABS_SAMPLE_DEFAULT} />
+            <div>
+              <SegmentControl variant="outlined" size="sm" defaultValue={TABS_SUB_CHIPS[0]} items={TABS_SUB_CHIPS.map((c) => ({ value: c, label: c }))} />
+            </div>
+          </div>
+        </figure>
+      </div>
 
       <H3>탭 vs 다른 컴포넌트</H3>
       <p>

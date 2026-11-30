@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Analytics } from '@vercel/analytics/next';
 import { IS_EMBED } from '@/lib/basePath';
+import { SITE_URL } from '@/lib/hosting';
 import KitHeader from './KitHeader';
 import AnalyticsEvents from '@/components/docs/AnalyticsEvents';
 import './globals.css';
@@ -11,6 +12,21 @@ export const metadata: Metadata = {
   title: 'Polaris Design System',
   description: '폴라리스 서비스 전반의 컴포넌트 스펙을 정의한 디자인 명세 문서',
   icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/brand-assets/logo.svg` }, // metadata 는 basePath 자동 접두 대상이 아님 — embed 빌드 대응
+  // 공유 카드(2026-11-16) — 메신저·SNS 에 링크를 붙이면 이미지 · 페이지 제목 · 설명 카드가 뜬다.
+  // 제목·설명은 페이지마다 다르게 둬야 해서 여기서 정하지 않는다(openGraph 에 title 을 넣으면 하위 페이지가 덮어쓰지 못한다).
+  // PAX 동봉본(로그인 뒤)은 공유 대상이 아니라 넣지 않는다.
+  ...(IS_EMBED
+    ? {}
+    : {
+        ...(SITE_URL ? { metadataBase: new URL(SITE_URL) } : {}),
+        openGraph: {
+          type: 'website',
+          siteName: 'Polaris Design System',
+          locale: 'ko_KR',
+          images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Polaris Design System' }],
+        },
+        twitter: { card: 'summary_large_image', images: ['/og-image.png'] },
+      }),
 };
 
 /**

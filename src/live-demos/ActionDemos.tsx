@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-import { Checkbox, Radio, SegmentControl, Tabs, Toggle } from '@polarisoffice/pds-react';
+import { Checkbox, DownloadIcon, FilterIcon, IconButton, MoreIcon, Radio, SegmentControl, Tabs, Toggle } from '@polarisoffice/pds-react';
 
 const row = { display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap' } as const;
 
@@ -99,6 +99,18 @@ export function SegmentDemo() {
         <span style={{ fontSize: 12, color: 'var(--color-label-assistive, #9ea4aa)', width: 64 }}>outlined</span>
         <SegmentControl items={boxed} value={c} onChange={setC} variant="outlined" />
       </div>
+    </div>
+  );
+}
+
+/** Figma: Action → IconButton — Ghost · Filled, 크기 40 · 32 · 28 */
+export function IconButtonDemo() {
+  return (
+    <div style={row}>
+      <IconButton size={40} icon={<MoreIcon />} aria-label="더보기" />
+      <IconButton size={32} icon={<DownloadIcon />} aria-label="내려받기" />
+      <IconButton size={32} variant="filled" icon={<FilterIcon />} aria-label="거르기" />
+      <IconButton size={28} icon={<MoreIcon />} aria-label="더보기" />
     </div>
   );
 }

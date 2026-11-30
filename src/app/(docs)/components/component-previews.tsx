@@ -11,8 +11,13 @@ import {
   ListRow,
   Card,
   Gnb,
+  IconButton,
+  MoreIcon,
+  SearchIcon,
   Lnb,
   PageHeader,
+  Badge,
+  PillBadge,
   StatusBadge,
   Menu,
   MenuItem,
@@ -65,7 +70,7 @@ export const COMPONENT_PREVIEWS: Record<string, ReactNode> = {
   tooltip: (
     <div className={s.tooltipTile}>
       <Tooltip content="다운로드" open>
-        <Button variant="gray" size={32} leftIcon={<DownloadIcon size={18} />} aria-label="다운로드" />
+        <Button variant="gray" size={32} leftIcon={<DownloadIcon size={16} />} aria-label="다운로드" />
       </Tooltip>
     </div>
   ),
@@ -77,6 +82,12 @@ export const COMPONENT_PREVIEWS: Record<string, ReactNode> = {
       <Button variant="sub" size={32}>
         취소
       </Button>
+    </div>
+  ),
+  'icon-button': (
+    <div className={s.row}>
+      <IconButton size={32} icon={<SearchIcon />} aria-label="검색" />
+      <IconButton variant="filled" size={32} icon={<MoreIcon />} aria-label="더보기" />
     </div>
   ),
   checkbox: (
@@ -163,6 +174,13 @@ export const COMPONENT_PREVIEWS: Record<string, ReactNode> = {
     <div style={{ width: 240 }}>
       <PageHeader as="h3" level="section" title="사용자 관리" actions={<Button size={24}>추가</Button>} />
     </div>
+  ),
+  badge: (
+    <Inline gap="2xs">
+      <Badge>편집자</Badge>
+      <Badge tone="red">New</Badge>
+      <PillBadge size="sm">New</PillBadge>
+    </Inline>
   ),
   'status-badge': (
     <Inline gap="2xs">

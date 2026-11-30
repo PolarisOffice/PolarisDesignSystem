@@ -66,7 +66,7 @@ export const SELECT_SIZES = [
   { prop: 'padding', xl: '0 8px 0 16px', lg: '0 8px 0 16px', md: '0 8px 0 12px', sm: '0 8px 0 10px', xs: '0 8px 0 8px' },
   { prop: 'font-size', xl: '14px', lg: '14px', md: '14px', sm: '14px', xs: '13px' },
   { prop: 'border-radius', xl: '12px', lg: '12px', md: '8px', sm: '8px', xs: '6px' },
-  { prop: 'chevron', xl: '24×24px', lg: '20×20px', md: '18×18px', sm: '16×16px', xs: '14×14px' },
+  { prop: 'chevron', xl: '24×24px', lg: '20×20px', md: '16×16px', sm: '16×16px', xs: '14×14px' },
 ] as const;
 
 export const SELECT_USAGE = {
@@ -103,8 +103,8 @@ export const SELECT_TRIGGER_SPEC = [
   { prop: 'value color', value: '--color-label-normal (#26282b)', desc: '' },
   { prop: 'font-size (lg/md/sm)', value: '14px (font-size/sm)', desc: '' },
   { prop: 'font-size (xs)', value: '13px (font-size/xs)', desc: '' },
-  { prop: 'chevron (lg)', value: '24×24px', desc: 'Open 시 위 방향' },
-  { prop: 'chevron (md)', value: '18×18px', desc: '' },
+  { prop: 'chevron (lg)', value: '20×20px', desc: 'Open 시 위 방향 (xl 은 24)' },
+  { prop: 'chevron (md)', value: '16×16px', desc: '' },
   { prop: 'chevron (sm)', value: '16×16px', desc: '' },
   { prop: 'chevron (xs)', value: '14×14px', desc: '' },
   { prop: 'disabled opacity (text/icon)', value: '40%', desc: '배경·border-radius는 Default와 동일' },

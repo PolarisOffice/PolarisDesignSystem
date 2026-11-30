@@ -17,7 +17,8 @@ import type { PaginationProps } from './types.js';
  *
  * 번호 줄은 처음 · 끝 번호와 지금 주변만 보이고 나머지는 '…' 로 접는다(2026-11-03 — 이전/다음만
  * 있어 100쪽으로 가려면 99번 눌러야 했다). 칸 수가 페이지에 따라 바뀌지 않게 고정해서
- * 넘길 때 화살표가 옮겨 다니지 않는다. 479px 이하에서는 지금 주변을 0칸으로 줄인다.
+ * 넘길 때 화살표가 옮겨 다니지 않는다. 지금 주변은 화면 폭에 따라 768 이상 2칸 · 480~767 1칸 · 479 이하 0칸
+ * (2026-11-16 피드백 — 1칸이면 100쪽 중 47쪽에서 번호로 갈 수 있는 곳이 46 · 48 뿐이었다).
  *
  * 디자인 견본이 아직 없다 — Select sm·IconButton 32 를 그대로 조합한다(한 줄 높이 32 로 맞춘다).
  * page 가 범위를 벗어나도(필터로 total 이 줄어든 직후 등) 화면은 범위 안으로 맞춰 그린다.
@@ -25,7 +26,6 @@ import type { PaginationProps } from './types.js';
  */
 const GAP = 12;
 const NAV_GAP = 4;
-const GLYPH = 18;
 /**
  * 선택 상자 폭 — 메뉴가 트리거 폭으로 열리므로 내용 맞춤이면 '10개씩' 을 고른 상태에서
  * '100개씩' 항목이 좁아진다. 네 자리('1000개씩')까지 메뉴에 들어가는 고정 폭.
@@ -62,7 +62,7 @@ function PageButton({ n, active, onClick }: { n: number; active: boolean; onClic
         height: 32,
         padding: '0 6px',
         border: 'none',
-        borderRadius: radius.md,
+        borderRadius: radius.sm,
         background: active ? color.fillNormal : hover ? color.interactionHover : 'transparent',
         fontFamily: font.family,
         fontSize: font.body3Size,
@@ -94,7 +94,8 @@ function PaginationBase({
   const to = Math.min(current * size, total);
 
   const narrow = useMedia('(max-width: 479px)');
-  const items = pageItems(current, pageCount, narrow ? 0 : 1);
+  const wide = useMedia('(min-width: 768px)');
+  const items = pageItems(current, pageCount, narrow ? 0 : wide ? 2 : 1);
 
   const prevDisabled = current <= 1;
   const nextDisabled = current >= pageCount;
@@ -131,7 +132,7 @@ function PaginationBase({
         <Tooltip content="이전 페이지">
           <IconButton
             size={32}
-            icon={<ChevronLeftIcon size={GLYPH} />}
+            icon={<ChevronLeftIcon />}
             aria-label="이전 페이지"
             disabled={prevDisabled}
             onClick={() => onPageChange(current - 1)}
@@ -153,7 +154,7 @@ function PaginationBase({
         <Tooltip content="다음 페이지">
           <IconButton
             size={32}
-            icon={<ChevronRightIcon size={GLYPH} />}
+            icon={<ChevronRightIcon />}
             aria-label="다음 페이지"
             disabled={nextDisabled}
             onClick={() => onPageChange(current + 1)}

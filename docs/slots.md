@@ -527,7 +527,7 @@ Status Badge 는 누를 수 없다(켜고 끄는 태그는 Chip select). List Ro
 ```
 구멍   card/{default|hover|selected|disabled}   new-badge/{sm|md|lg}
 연결   <Card media={<Thumb />} isNew title="하반기 사업 계획.pptx" description="김하늘 · 10분 전"
-             action={<IconButton size={28} icon={<MoreIcon size={18} />} aria-label="더보기" />} />
+             action={<IconButton size={28} icon={<MoreIcon />} aria-label="더보기" />} />
        <Card title="결재 대기" isNew flush>{rows}</Card>
        <Card selected={on} onClick={toggle} title="회의록" description="…" />
        <NewBadge />

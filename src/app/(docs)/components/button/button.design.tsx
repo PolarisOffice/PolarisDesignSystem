@@ -73,10 +73,10 @@ export default function ButtonDesign() {
 
       <H3>Size</H3>
       {/* 사이즈별 실물 — 아이콘 간격(전 사이즈 4px, Figma 2026-09-18)을 작은 사이즈에서도 눈으로
-          확인할 수 있게 leftIcon 을 단다. Variant 절과 같은 순서로 실물이 먼저, 표가 뒤. 아이콘 크기는 Figma 슬롯(64·54·48 = 24, 40·32·24 = 18) */}
+          확인할 수 있게 leftIcon 을 단다. Variant 절과 같은 순서로 실물이 먼저, 표가 뒤. 아이콘 크기는 Figma 슬롯(64·54·48 = 24, 40 = 20, 32·24 = 16 — 2026-11-20) */}
       <div className={s.sizeBand} inert aria-hidden="true">
         {BUTTON_SIZES.map((b) => (
-          <Button key={b.size} variant="primary" size={b.size} leftIcon={<DownloadIcon size={b.size >= 48 ? 24 : 18} />}>
+          <Button key={b.size} variant="primary" size={b.size} leftIcon={<DownloadIcon size={b.icon} />}>
             버튼
           </Button>
         ))}
@@ -255,13 +255,14 @@ export function ButtonSpecification() {
       <SpecTable
         caption="Button 사이즈별 치수"
         columns={[
-          { key: 'size', header: 'Size', width: '12%' },
-          { key: 'height', header: 'Height', width: '13%' },
-          { key: 'pad', header: 'Padding(좌우)', width: '17%' },
-          { key: 'font', header: 'Font', width: '12%' },
-          { key: 'weight', header: 'Weight', width: '12%' },
-          { key: 'radius', header: 'Radius', width: '12%' },
-          { key: 'gap', header: 'Icon gap', width: '12%' },
+          { key: 'size', header: 'Size', width: '11%' },
+          { key: 'height', header: 'Height', width: '12%' },
+          { key: 'pad', header: 'Padding(좌우)', width: '16%' },
+          { key: 'font', header: 'Font', width: '11%' },
+          { key: 'weight', header: 'Weight', width: '11%' },
+          { key: 'radius', header: 'Radius', width: '11%' },
+          { key: 'icon', header: 'Icon', width: '14%' },
+          { key: 'gap', header: 'Icon gap', width: '14%' },
         ]}
         rows={BUTTON_SIZES.map((b) => ({
           size: <strong>{b.size}</strong>,
@@ -270,6 +271,7 @@ export function ButtonSpecification() {
           font: <SpecVal>{`${b.fontSize}px`}</SpecVal>,
           weight: <SpecVal>{String(b.weight)}</SpecVal>,
           radius: <SpecVal>{`${b.radius}px`}</SpecVal>,
+          icon: <SpecVal>{`${b.icon}×${b.icon}px`}</SpecVal>,
           gap: <SpecVal>{`${b.gap}px`}</SpecVal>,
         }))}
       />

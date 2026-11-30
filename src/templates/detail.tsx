@@ -37,8 +37,8 @@ export default function DetailScreen() {
           brand={<span>업무 지원</span>}
           actions={
             <>
-              <IconButton size={32} aria-label="검색" icon={<SearchIcon size={18} />} />
-              <IconButton size={32} aria-label="내 정보" icon={<UserIcon size={18} />} />
+              <IconButton size={32} aria-label="검색" icon={<SearchIcon />} />
+              <IconButton size={32} aria-label="내 정보" icon={<UserIcon />} />
             </>
           }
         />

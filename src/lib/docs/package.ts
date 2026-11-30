@@ -67,9 +67,11 @@ export const PDS_LIVE_COMPONENTS: ReadonlySet<string> = new Set([
   'page-header',
   'stack',
   'status-badge',
+  'badge',
   'list-row',
   'card',
   'action-bar',
+  'icon-button',
   'gnb',
   'lnb',
 ]);

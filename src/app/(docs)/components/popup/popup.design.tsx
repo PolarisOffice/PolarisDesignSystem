@@ -97,7 +97,7 @@ export default function PopupDesign() {
       <H3>Close (X) Button</H3>
       <p>
         버튼 레이블이 &apos;닫기&apos;가 아닐 때만 X 를 넣어요. &apos;닫기&apos; 버튼이 있거나 정보성 모달이면 넣지
-        않아요.
+        않아요. 버튼이 하나든 둘 · 셋이든 같은 자리(제목 오른쪽)에 넣을 수 있어요.
       </p>
 
       <H2>Case</H2>

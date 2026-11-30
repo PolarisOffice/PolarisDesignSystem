@@ -3,7 +3,7 @@ import { H2, H3 } from '@/components/docs/Heading';
 import SpecTable, { SpecVal } from '@/components/docs/SpecTable';
 import Anatomy from '@/components/docs/Anatomy';
 import AnatomyFigure from '@/components/docs/AnatomyFigure';
-import { FormField, InputField, Select, Textarea } from '@polarisoffice/pds-react';
+import { DatePicker, FormField, InputField, SegmentControl, Select, Textarea } from '@polarisoffice/pds-react';
 import { DemoCol, DemoRow, DemoSurface } from '@/components/docs/Demo';
 import { FORM_FIELD_ANATOMY, FORM_FIELD_CONTROLS, FORM_FIELD_GUIDELINES, FORM_FIELD_SPEC, FORM_FIELD_CODE_RULES } from './form-field.data';
 
@@ -57,6 +57,20 @@ export default function FormFieldDesign() {
             <div inert aria-hidden="true" style={{ width: 220 }}>
               <FormField label="요청 내용">
                 <Textarea placeholder="내용을 입력하세요" />
+              </FormField>
+            </div>
+          </DemoCol>
+          <DemoCol label="SegmentControl">
+            <div inert aria-hidden="true" style={{ width: 220 }}>
+              <FormField label="응답 방식" helper="참여자가 고를 수 있는 방식이에요.">
+                <SegmentControl items={[{ value: 'one', label: '하나만' }, { value: 'multi', label: '여러 개' }]} defaultValue="one" />
+              </FormField>
+            </div>
+          </DemoCol>
+          <DemoCol label="DatePicker">
+            <div inert aria-hidden="true" style={{ width: 280 }}>
+              <FormField label="기간" required>
+                <DatePicker mode="range" />
               </FormField>
             </div>
           </DemoCol>

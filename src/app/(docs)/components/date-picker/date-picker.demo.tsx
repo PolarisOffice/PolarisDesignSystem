@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-import { Calendar, DatePicker, type DateRange } from '@polarisoffice/pds-react';
+import { Calendar, DatePicker, FormField, InputField, type DatePreset, type DateRange } from '@polarisoffice/pds-react';
 
 /**
  * Date Picker 페이지에서 함수 prop·Date 값이 필요한 것들 — 서버 컴포넌트(date-picker.design.tsx ·
@@ -67,4 +67,31 @@ export function DatePickerRangeDemo() {
 export function CalendarDemo() {
   const [date, setDate] = useState<Date | null>(null);
   return <Calendar value={date} onChange={setDate} />;
+}
+
+/** 폼 안 — 기간 칸을 두 칸 그리드의 한 칸에(전체 폭으로 늘리지 않는다) */
+export function DatePickerFormDemo() {
+  const [range, setRange] = useState<DateRange>({ start: null, end: null });
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16, width: '100%', maxWidth: 640 }}>
+      <FormField label="일정 이름" required>
+        <InputField placeholder="팀 회식" />
+      </FormField>
+      <FormField label="기간" required helper="일정을 잡을 날짜 범위예요">
+        <DatePicker mode="range" value={range} onChange={setRange} presets={FUTURE_PRESETS} />
+      </FormField>
+    </div>
+  );
+}
+
+const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+/** 앞으로의 기간 빠른 선택 — 기본 목록(지난 기간 조회용) 대신 */
+const FUTURE_PRESETS: DatePreset[] = [
+  { label: '앞으로 1주', range: (today) => ({ start: today, end: addDays(today, 6) }) },
+  { label: '앞으로 2주', range: (today) => ({ start: today, end: addDays(today, 13) }) },
+];
+
+export function DatePickerFuturePresetsDemo() {
+  const [range, setRange] = useState<DateRange>({ start: null, end: null });
+  return <DatePicker mode="range" presets={FUTURE_PRESETS} value={range} onChange={setRange} />;
 }

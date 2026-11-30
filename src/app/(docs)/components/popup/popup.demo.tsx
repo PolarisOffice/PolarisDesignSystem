@@ -70,21 +70,29 @@ export function OneBtnDemo() {
   );
 }
 
-export function CloseXDemo() {
+/** two — 버튼이 둘이어도 X 를 켤 수 있다(2.1.0) */
+export function CloseXDemo({ two = false }: { two?: boolean }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   return (
     <>
-      <Trigger label="팝업 열기" onClick={() => setOpen(true)} />
+      <Trigger label={two ? '버튼 둘 팝업 열기' : '팝업 열기'} onClick={() => setOpen(true)} />
       <Popup
         open={open}
         onClose={close}
         closable
         title="Title"
         footer={
-          <Button variant="primary" onClick={close}>
-            하러가기
-          </Button>
+          <>
+            {two && (
+              <Button variant="default" onClick={close}>
+                나중에
+              </Button>
+            )}
+            <Button variant="primary" onClick={close}>
+              하러가기
+            </Button>
+          </>
         }
       >
         Body 내용이 들어가는 영역입니다.
@@ -119,7 +127,7 @@ export function DontShowAgainDemo() {
   );
 }
 
-/** 짧은 입력 팝업 — 본문에 입력칸 하나(2026-11-02) */
+/** 짧은 입력 팝업 — 본문 아래 슬롯(content)에 입력칸 하나(2026-11-02, content 는 2026-11-26) */
 export function ShortInputDemo() {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState('하반기 사업 계획.pptx');
@@ -131,6 +139,7 @@ export function ShortInputDemo() {
         open={open}
         onClose={close}
         title="이름 바꾸기"
+        content={<InputField aria-label="문서 이름" value={name} onChange={(e) => setName(e.target.value)} fullWidth />}
         footer={
           <>
             <Button variant="default" onClick={close}>
@@ -140,10 +149,7 @@ export function ShortInputDemo() {
           </>
         }
       >
-        <Stack gap="xs">
-          <span>문서 이름을 새로 적어 주세요.</span>
-          <InputField aria-label="문서 이름" value={name} onChange={(e) => setName(e.target.value)} fullWidth />
-        </Stack>
+        문서 이름을 새로 적어 주세요.
       </Popup>
     </>
   );
@@ -231,6 +237,7 @@ export function ShortInputPreview() {
       <Popup
         className={s.casePopup}
         title="이름 바꾸기"
+        content={<InputField aria-label="문서 이름" defaultValue="하반기 사업 계획.pptx" fullWidth />}
         footer={
           <>
             <Button variant="default">취소</Button>
@@ -238,10 +245,7 @@ export function ShortInputPreview() {
           </>
         }
       >
-        <Stack gap="xs">
-          <span>문서 이름을 새로 적어 주세요.</span>
-          <InputField aria-label="문서 이름" defaultValue="하반기 사업 계획.pptx" fullWidth />
-        </Stack>
+        문서 이름을 새로 적어 주세요.
       </Popup>
     </Preview>
   );

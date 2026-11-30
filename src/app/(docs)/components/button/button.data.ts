@@ -11,12 +11,12 @@
  */
 
 export const BUTTON_SIZES = [
-  { size: 64, height: 64, padX: 32, gap: 4, fontSize: 18, weight: 700, radius: 12, usage: '마케팅·프로모션 전용' },
-  { size: 54, height: 54, padX: 20, gap: 4, fontSize: 16, weight: 700, radius: 12, usage: '히어로 영역 주요 CTA, 대형 액션' },
-  { size: 48, height: 48, padX: 16, gap: 4, fontSize: 16, weight: 700, radius: 12, usage: '큰 폼 · 모바일 화면의 주요 액션. 모바일 Action Bar' },
-  { size: 40, height: 40, padX: 12, gap: 4, fontSize: 14, weight: 500, radius: 8, usage: '기본 UI 액션(기본 크기 — 767 이하는 48). 데스크톱 화면의 폼 · 제목 영역 · 검색' },
-  { size: 32, height: 32, padX: 10, gap: 4, fontSize: 14, weight: 500, radius: 8, usage: '표 툴바, 설정 행, 카드 안 인라인 액션' },
-  { size: 24, height: 24, padX: 8, gap: 4, fontSize: 13, weight: 500, radius: 6, usage: '테이블, 뱃지 내부 등 초소형' },
+  { size: 64, height: 64, icon: 24, padX: 32, gap: 4, fontSize: 18, weight: 700, radius: 12, usage: '마케팅·프로모션 전용' },
+  { size: 54, height: 54, icon: 24, padX: 20, gap: 4, fontSize: 16, weight: 700, radius: 12, usage: '히어로 영역 주요 CTA, 대형 액션' },
+  { size: 48, height: 48, icon: 24, padX: 16, gap: 4, fontSize: 16, weight: 700, radius: 12, usage: '큰 폼 · 모바일 화면의 주요 액션. 모바일 Action Bar' },
+  { size: 40, height: 40, icon: 20, padX: 12, gap: 4, fontSize: 14, weight: 500, radius: 8, usage: '기본 UI 액션(기본 크기 — 767 이하는 48). 데스크톱 화면의 폼 · 제목 영역 · 검색' },
+  { size: 32, height: 32, icon: 16, padX: 10, gap: 4, fontSize: 14, weight: 500, radius: 8, usage: '표 툴바, 설정 행, 카드 안 인라인 액션' },
+  { size: 24, height: 24, icon: 16, padX: 8, gap: 4, fontSize: 13, weight: 500, radius: 6, usage: '테이블, 뱃지 내부 등 초소형' },
 ] as const;
 
 /** 배경이 채워진 형태 — 색은 semantic 토큰 1급 표기(2026-08-13). Sub 배경만 semantic 미정의라 primitive 직접 참조(정본 표기 그대로) */

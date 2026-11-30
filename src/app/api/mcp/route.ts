@@ -7,9 +7,14 @@
  *
  * 인증: 무인증 기본, env `DESIGN_KIT_TOKEN` 설정 시에만 Bearer 요구.
  * 도구 출력: structuredContent + notice(데이터 선언 배너 — DESIGN_PAYLOAD_NOTICE).
+ *
+ * 사용 기록(2026-11-30): 연결 · 도구 호출 · 못 찾은 이름을 Vercel Web Analytics 커스텀 이벤트로 남긴다
+ * (mcp_connect · mcp_tool · mcp_miss — 사이트 이벤트와 같은 Events 칸). 남기는 값은 AI 이름 · 도구 이름 ·
+ * 컴포넌트 이름뿐이고(Pro 는 이벤트당 속성 2개까지 — 늘리면 넘는 칸이 버려진다), 요청 본문 · 응답은 남기지 않는다. 응답을 보낸 뒤(after) 보내므로 실패해도 MCP 응답과 무관하다.
  */
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, after } from 'next/server';
+import { track } from '@vercel/analytics/server';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import { z } from 'zod';
@@ -32,11 +37,31 @@ const KIT_VERSION = '0.1.0';
 
 // DNS rebinding 방어 허용 호스트는 lib/auth.ts ALLOWED_HOSTS 단일 소스 — /api/upload 와 같은 목록.
 
+type McpEvent = { name: 'mcp_connect' | 'mcp_tool' | 'mcp_miss'; props: Record<string, string | undefined> };
+type LogEvent = (e: McpEvent) => void;
+
+/** 이벤트 값은 짧은 문자열만 — 이름 칸에 긴 글이 와도 그대로 싣지 않는다 */
+const clip = (v: unknown) => (typeof v === 'string' && v ? v.slice(0, 80) : undefined);
+
+/** 연결(initialize)만 요청 본문에서 읽는다 — AI 가 스스로 보내는 이름 · 버전. 도구 호출은 도구 안에서 센다 */
+async function connectEvents(request: NextRequest): Promise<McpEvent[]> {
+  if (request.method !== 'POST') return [];
+  try {
+    const body: unknown = await request.clone().json();
+    const msgs = (Array.isArray(body) ? body : [body]) as { method?: unknown; params?: { clientInfo?: { name?: unknown; version?: unknown } } }[];
+    return msgs
+      .filter((m) => m?.method === 'initialize')
+      .map((m) => ({ name: 'mcp_connect', props: { client: clip(m.params?.clientInfo?.name), clientVersion: clip(m.params?.clientInfo?.version) } }));
+  } catch {
+    return [];
+  }
+}
+
 function okJson(obj: Record<string, unknown>, summary: string) {
   return { content: [{ type: 'text' as const, text: summary }], structuredContent: obj };
 }
 
-function buildKitServer(): McpServer {
+function buildKitServer(log: LogEvent): McpServer {
   const server = new McpServer({ name: 'PDS', version: KIT_VERSION });
 
   server.registerTool(
@@ -47,6 +72,7 @@ function buildKitServer(): McpServer {
       annotations: { readOnlyHint: true },
     },
     async () => {
+      log({ name: 'mcp_tool', props: { tool: 'list_design_components' } });
       const designs = listStoredDesigns();
       if (designs.length === 0) {
         return okJson(
@@ -82,16 +108,22 @@ function buildKitServer(): McpServer {
       annotations: { readOnlyHint: true },
     },
     async ({ name, system }) => {
+      const component = clip(String(name).trim().toLowerCase());
+      log({ name: 'mcp_tool', props: { tool: 'get_design_component', component } });
+      const miss = (reason: string) => log({ name: 'mcp_miss', props: { name: component, reason } });
       const resolved = resolveStoredSystem(system);
       if (!resolved.ok) {
+        miss(resolved.reason);
         return okJson({ available: false, reason: resolved.reason, guidance: resolved.message }, resolved.message);
       }
       const design = getStoredDesign(resolved.system.name);
       if (!design) {
+        miss('not_found');
         return okJson({ available: false, reason: 'not_found', guidance: resolved.system.name + ' 을 찾을 수 없습니다.' }, '조회 실패');
       }
       const item = getItem(design, String(name).trim().toLowerCase());
       if (!item) {
+        miss('name_mismatch');
         return okJson(
           { available: false, reason: 'name_mismatch', guidance: nameMismatchGuidance(String(name), design.items) },
           '이름 불일치',
@@ -137,12 +169,16 @@ function buildKitServer(): McpServer {
       annotations: { readOnlyHint: true },
     },
     async ({ system }) => {
+      log({ name: 'mcp_tool', props: { tool: 'get_design_foundation' } });
+      const miss = (reason: string) => log({ name: 'mcp_miss', props: { name: `foundation:${clip(system) ?? ''}`, reason } });
       const resolved = resolveStoredSystem(system);
       if (!resolved.ok) {
+        miss(resolved.reason);
         return okJson({ available: false, reason: resolved.reason, guidance: resolved.message }, resolved.message);
       }
       const design = getStoredDesign(resolved.system.name);
       if (!design) {
+        miss('not_found');
         return okJson({ available: false, reason: 'not_found', guidance: '파운데이션 데이터를 찾을 수 없습니다.' }, '파운데이션 없음');
       }
       const foundation = getFoundation(design);
@@ -175,7 +211,8 @@ async function handle(request: NextRequest): Promise<Response> {
     enableDnsRebindingProtection: true,
     allowedHosts: ALLOWED_HOSTS,
   });
-  const server = buildKitServer();
+  const events = await connectEvents(request);
+  const server = buildKitServer((e) => events.push(e));
   try {
     await server.connect(transport);
     return await transport.handleRequest(request);
@@ -185,6 +222,11 @@ async function handle(request: NextRequest): Promise<Response> {
   } finally {
     await transport.close();
     await server.close();
+    // 응답을 보낸 뒤 보낸다. Vercel 이 방문 집계에 쓰는 user-agent · 접속 주소 헤더만 넘긴다(쿠키 · 인증 헤더 제외)
+    if (events.length) {
+      const headers = { 'user-agent': request.headers.get('user-agent') ?? '', 'x-forwarded-for': request.headers.get('x-forwarded-for') ?? '' };
+      after(() => Promise.allSettled(events.map((e) => track(e.name, e.props, { headers }))));
+    }
   }
 }
 

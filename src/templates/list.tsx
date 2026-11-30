@@ -88,8 +88,8 @@ export default function ListScreen({ state = 'ready' }: { state?: ListTemplateSt
           brand={<span>업무 지원</span>}
           actions={
             <>
-              <IconButton size={32} aria-label="검색" icon={<SearchIcon size={18} />} />
-              <IconButton size={32} aria-label="내 정보" icon={<UserIcon size={18} />} />
+              <IconButton size={32} aria-label="검색" icon={<SearchIcon />} />
+              <IconButton size={32} aria-label="내 정보" icon={<UserIcon />} />
             </>
           }
         />
@@ -108,7 +108,7 @@ export default function ListScreen({ state = 'ready' }: { state?: ListTemplateSt
         title="구성원"
         description="이 워크스페이스에 들어온 사람들이에요."
         actions={<Button>구성원 초대</Button>}
-        moreActions={[{ label: '내보내기', icon: <DownloadIcon size={18} /> }]}
+        moreActions={[{ label: '내보내기', icon: <DownloadIcon size={16} /> }]}
         tabs={[
           { value: 'all', label: '전체', count: count() },
           { value: 'active', label: '활성', count: count('active') },

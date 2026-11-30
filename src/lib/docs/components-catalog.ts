@@ -46,6 +46,7 @@ export const COMPONENT_GROUPS: ComponentGroup[] = [
       { slug: 'date-picker', name: 'Date Picker', desc: '날짜 하나나 기간을 고르는 입력칸과 달력이에요. 직접 칠 수도 있어요.', since: '1.2.0' },
       { slug: 'form-field', name: 'Form Field', desc: '제목·필수 표시·입력칸·도움말을 한 묶음으로 놓는 폼 항목이에요.', since: '2.0.0' },
       { slug: 'gnb', name: 'GNB', desc: '화면 맨 위 한 줄이에요. 앱 이름·메뉴·도구 자리를 맞춰요.', since: '2.0.0' },
+      { slug: 'icon-button', name: 'Icon Button', desc: '레이블 없이 아이콘만 있는 버튼이에요. 툴팁과 함께 좁은 자리에 써요.', since: '2.0.0' },
       { slug: 'input', name: 'Input Field', desc: '사용자로부터 텍스트를 입력받는 컴포넌트예요.' },
       { slug: 'lnb', name: 'LNB', desc: '화면 왼쪽 세로 메뉴예요. 메뉴가 많은 앱에서 GNB 와 짝으로 써요.', since: '2.0.0' },
       { slug: 'radio', name: 'Radio', desc: '여러 항목 중 하나만 고르는 단일 선택 컴포넌트예요.' },
@@ -65,6 +66,7 @@ export const COMPONENT_GROUPS: ComponentGroup[] = [
   {
     label: 'Contents',
     items: [
+      { slug: 'badge', name: 'Badge', desc: '역할·분류·새 기능을 보여 주는 라벨이에요. 옅은 네모와 진한 알약 두 가지예요.', since: '2.1.0' },
       { slug: 'card', name: 'Card', desc: '정보 한 묶음을 담는 면이에요. 겉모양만 정하고 안은 다른 컴포넌트로 채워요.', since: '2.0.0' },
       { slug: 'list-row', name: 'List Row', desc: '목록·설정 화면의 한 줄이에요. 아이콘·제목·설명·오른쪽 자리를 맞춰요.', since: '2.0.0' },
       { slug: 'page-header', name: 'Page Header', desc: '화면 맨 위 제목·설명·버튼 자리를 화면마다 같게 맞춰요.', since: '2.0.0' },

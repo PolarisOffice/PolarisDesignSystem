@@ -13,8 +13,9 @@ export interface FormFieldProps {
    */
   error?: ReactNode;
   /**
-   * 입력칸 **하나** — InputField(폼에서는 size="md" 40 기본)·Textarea·Select.
-   * id·aria-describedby·aria-required·invalid 는 FormField 가 컨텍스트로 넣어 준다(입력칸에 따로 주지 않는다).
+   * 입력칸 **하나** — InputField(폼에서는 size="md" 40 기본)·Textarea·Select·SegmentControl(폼 안 기본 outlined)·
+   * RadioGroup·DatePicker(날짜·기간 — InputField type="date" 대신, 기간은 mode="range" 하나).
+   * id·제목 연결·aria-describedby·aria-required·invalid 는 FormField 가 컨텍스트로 넣어 준다(입력칸에 따로 주지 않는다).
    */
   children: ReactNode;
   /** 입력칸 id. 없으면 자동으로 만든다. 입력칸에 직접 id 를 주면 제목(label)과 연결이 끊기니 여기에 준다 */

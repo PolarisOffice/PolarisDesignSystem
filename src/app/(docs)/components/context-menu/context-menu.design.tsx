@@ -27,7 +27,7 @@ function caseIcon(icon: MenuCaseIcon | undefined) {
   if (icon == null) return undefined;
   if (typeof icon === 'object') return icon.emoji;
   const Icon = CASE_ICONS[icon];
-  return <Icon size={18} />;
+  return <Icon size={16} />;
 }
 
 /**

@@ -10,7 +10,7 @@ export type PageHeaderLevel = 'page' | 'section';
 /** 보조 동작 하나 — 넓은 화면은 버튼, 좁은 화면은 더보기 메뉴 항목 */
 export interface PageHeaderMoreAction {
   label: string;
-  /** 18 선 아이콘. 버튼 왼쪽 · 메뉴 항목 왼쪽에 함께 쓴다 */
+  /** 16 선 아이콘. 버튼 왼쪽 · 메뉴 항목 왼쪽에 함께 쓴다 */
   icon?: ReactNode;
   onClick?: () => void;
 }

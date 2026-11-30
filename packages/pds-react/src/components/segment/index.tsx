@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 
 import { color, font, motion, shadow } from '../../tokens.js';
 import { withSupported } from '../../supported.js';
+import { joinIds, useFormFieldControl } from '../form-field/context.js';
+import { useMedia } from '../table/cell.js';
 
 import type { CSSProperties, ReactNode } from 'react';
 import type { SegmentControlProps, SegmentSize } from './types.js';
@@ -13,10 +15,13 @@ import type { SegmentControlProps, SegmentSize } from './types.js';
  *
  * 같은 화면의 즉시 필터·뷰 전환 전용이고 항상 단일 선택이다. 페이지가
  * 이동하면 Tabs 를 쓴다.
+ *
+ * FormField 안이면 폼 값 고르기로 본다(2.1.0) — 변형을 안 적으면 outlined(피그마 Secondary), 역할은 radiogroup,
+ * 제목·도움말·필수·오류를 컨텍스트로 받는다. 폼 밖 기본은 그대로 pill(카테고리 고르기).
  */
 /**
  * 크기 사다리 — Button · InputField · Select 와 같은 전체 높이 48 · 40 · 32(2.0.0). 옆 컨트롤과 같은 size 를
- * 주면 높이가 맞는다. 기본은 md(40) — 데스크톱 화면 규칙(폼 md · Page Header 버튼 40)과 같은 높이.
+ * 주면 높이가 맞는다. 기본은 md(40) — 데스크톱 화면 규칙(폼 md · Page Header 버튼 40)과 같은 높이. 767 이하는 lg(48, 2.1.0).
  *
  * 캡슐형(pill)은 틀이 없어 칸 높이가 곧 전체 높이다. 높이를 고정해 sm 이 37 같은 어중간한 값이 되지 않게 한다
  * (1.2 까지는 여백 8 + 줄높이로 md 40 · sm 37).
@@ -32,8 +37,8 @@ const PILL: Record<SegmentSize, { height: number; pad: string; font: string; cou
  */
 const BOX: Record<SegmentSize, { height: number; pad: string; gap: number; icon: number; radius: number; trackRadius: number; font: string }> = {
   lg: { height: 40, pad: '0 16px', gap: 6, icon: 24, radius: 12, trackRadius: 16, font: font.body1Size },
-  md: { height: 32, pad: '0 12px', gap: 4, icon: 18, radius: 8, trackRadius: 12, font: font.body2Size },
-  sm: { height: 24, pad: '0 10px', gap: 4, icon: 18, radius: 4, trackRadius: 8, font: font.body3Size },
+  md: { height: 32, pad: '0 12px', gap: 4, icon: 16, radius: 8, trackRadius: 12, font: font.body2Size },
+  sm: { height: 24, pad: '0 10px', gap: 4, icon: 16, radius: 4, trackRadius: 8, font: font.body3Size },
 };
 const RADIUS_IDLE = 20;
 /**
@@ -81,11 +86,20 @@ function SegmentControlBase({
   value,
   defaultValue,
   onChange,
-  variant = 'pill',
+  variant: variantProp,
   layout = 'hug',
-  size = 'md',
+  size: sizeProp,
   className,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
+  'aria-describedby': ariaDescribedBy,
 }: SegmentControlProps) {
+  // FormField 안이면 폼 값 고르기 — 기본 outlined, 이름·설명·필수·오류를 받는다(자기 prop 이 있으면 그게 이긴다)
+  const formField = useFormFieldControl();
+  const variant = variantProp ?? (formField ? 'outlined' : 'pill');
+  // 기본 md(40), 767 이하는 lg 48 — Button·InputField·Select 와 같은 규칙(2.1.0)
+  const mobile = useMedia('(max-width: 767px)');
+  const size = sizeProp ?? (mobile ? 'lg' : 'md');
   const [hover, setHover] = useState<string | null>(null);
   /*
    * 선택 면(알약·박스)을 **하나만** 두고 옮긴다. 항목마다 background 를 켜고 끄면
@@ -127,7 +141,14 @@ function SegmentControlBase({
   return (
     <div
       className={className}
-      role="tablist"
+      // 폼 안에서는 값 하나 고르기(radiogroup) — 필수·오류 상태는 radiogroup 에서만 유효하다. 폼 밖은 그대로 tablist
+      role={formField ? 'radiogroup' : 'tablist'}
+      id={formField?.id}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy ?? (ariaLabel ? undefined : formField?.labelId)}
+      aria-describedby={joinIds(ariaDescribedBy, formField?.describedBy)}
+      aria-required={formField?.required || undefined}
+      aria-invalid={formField?.invalid || undefined}
       ref={listRef}
       style={{
         position: 'relative',
@@ -204,8 +225,9 @@ function SegmentControlBase({
           <button
             key={it.value}
             type="button"
-            role="tab"
-            aria-selected={active}
+            role={formField ? 'radio' : 'tab'}
+            aria-selected={formField ? undefined : active}
+            aria-checked={formField ? active : undefined}
             data-active={active}
             disabled={it.disabled}
             onClick={() => {

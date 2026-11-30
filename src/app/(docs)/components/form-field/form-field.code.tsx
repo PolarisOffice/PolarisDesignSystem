@@ -1,4 +1,4 @@
-import { FormField, InputField, Select, Stack, Textarea } from '@polarisoffice/pds-react';
+import { DatePicker, FormField, InputField, RadioGroup, Radio, SegmentControl, Select, Stack, Textarea } from '@polarisoffice/pds-react';
 import { CodeExample, CodeTabShell, type CodeExampleSpec } from '@/components/docs/CodeExample';
 import { DemoRow } from '@/components/docs/Demo';
 import { PDS_PACKAGE } from '@/lib/docs/package';
@@ -71,6 +71,53 @@ export const EXAMPLES: CodeExampleSpec[] = [
           </FormField>
           <FormField label="요청 내용" helper="어디에 쓰려는지 함께 알려 주세요.">
             <Textarea placeholder="내용을 입력하세요" maxLength={2000} showCount />
+          </FormField>
+        </Stack>
+      </DemoRow>
+    ),
+  },
+  {
+    id: 'choice-date',
+    title: '고르기 · 날짜',
+    desc: 'SegmentControl · RadioGroup · DatePicker 도 FormField 로 감싸요. 제목이 이름이 되고 helper · required 가 연결돼요. 기간은 DatePicker mode="range" 하나로, 폭은 두 칸 그리드의 한 칸으로 정해요.',
+    previewName: 'FormField',
+    code: `import { DatePicker, FormField, Radio, RadioGroup, SegmentControl, Stack } from '${PDS_PACKAGE}';
+
+<Stack gap="sm">
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
+    <FormField label="기간" required helper="일정을 잡을 날짜 범위예요">
+      <DatePicker mode="range" />
+    </FormField>
+    <FormField label="조율 단위">
+      <SegmentControl
+        items={[{ value: 'day', label: '날짜' }, { value: 'time', label: '시간' }]}
+        defaultValue="day"
+      />
+    </FormField>
+  </div>
+  <FormField label="참석 여부" required>
+    <RadioGroup name="attend" inline>
+      <Radio value="yes" label="참석" />
+      <Radio value="no" label="불참" />
+    </RadioGroup>
+  </FormField>
+</Stack>`,
+    preview: (
+      <DemoRow>
+        <Stack gap="sm" style={{ width: '100%', maxWidth: 640 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
+            <FormField label="기간" required helper="일정을 잡을 날짜 범위예요">
+              <DatePicker mode="range" />
+            </FormField>
+            <FormField label="조율 단위">
+              <SegmentControl items={[{ value: 'day', label: '날짜' }, { value: 'time', label: '시간' }]} defaultValue="day" />
+            </FormField>
+          </div>
+          <FormField label="참석 여부" required>
+            <RadioGroup name="attend" inline>
+              <Radio value="yes" label="참석" />
+              <Radio value="no" label="불참" />
+            </RadioGroup>
           </FormField>
         </Stack>
       </DemoRow>

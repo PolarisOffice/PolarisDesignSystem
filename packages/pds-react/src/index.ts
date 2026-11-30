@@ -34,7 +34,7 @@ export { Pagination } from './components/pagination/index.js';
 export type { PaginationProps } from './components/pagination/types.js';
 
 export { Badge } from './components/badge/index.js';
-export type { BadgeProps, BadgeSize } from './components/badge/types.js';
+export type { BadgeProps, BadgeSize, BadgeTone } from './components/badge/types.js';
 
 export { Chip } from './components/chip/index.js';
 export type { ChipProps, ChipSize, ChipType } from './components/chip/types.js';
@@ -119,6 +119,8 @@ export { Card } from './components/card/index.js';
 export type { CardProps } from './components/card/types.js';
 export { NewBadge } from './components/new-badge/index.js';
 export type { NewBadgeProps, NewBadgeSize } from './components/new-badge/types.js';
+export { PillBadge } from './components/pill-badge/index.js';
+export type { PillBadgeProps, PillBadgeSize } from './components/pill-badge/types.js';
 
 export { Gnb } from './components/gnb/index.js';
 export type { GnbProps, GnbItem } from './components/gnb/types.js';
@@ -155,5 +157,7 @@ export { LandingTemplate } from './templates/landing/index.js';
 export type { LandingTemplateProps } from './templates/landing/index.js';
 export { BoardTemplate, BoardPostTemplate } from './templates/board/index.js';
 export type { BoardTemplateProps, BoardPost, BoardPostTemplateProps, BoardComment } from './templates/board/index.js';
+export { FooterTemplate } from './templates/footer/index.js';
+export type { FooterTemplateProps, FooterTemplateGroup, FooterTemplateLink } from './templates/footer/index.js';
 export type { TemplateTab, TemplateSearch } from './templates/types.js';
 export type { TemplateEmpty } from './templates/empty.js';

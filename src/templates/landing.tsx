@@ -81,7 +81,7 @@ export default function LandingScreen() {
         <Gnb
           brand={<span>회의록 정리</span>}
           items={[{ label: '기능', href: '#features' }, { label: '쓰는 법', href: '#steps' }, { label: '자주 묻는 질문', href: '#faq' }]}
-          actions={<IconButton size={32} aria-label="내 정보" icon={<UserIcon size={18} />} />}
+          actions={<IconButton size={32} aria-label="내 정보" icon={<UserIcon />} />}
         />
       }
     >

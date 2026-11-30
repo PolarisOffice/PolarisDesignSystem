@@ -11,8 +11,8 @@ import { DemoBrand } from './gnb.code';
 
 const actions = (
   <>
-    <IconButton size={32} aria-label="검색" icon={<SearchIcon size={18} />} />
-    <IconButton size={32} aria-label="내 정보" icon={<UserIcon size={18} />} />
+    <IconButton size={32} aria-label="검색" icon={<SearchIcon />} />
+    <IconButton size={32} aria-label="내 정보" icon={<UserIcon />} />
   </>
 );
 const MENU = [{ label: '홈' }, { label: '신청', active: true }, { label: '결재' }, { label: '관리' }];

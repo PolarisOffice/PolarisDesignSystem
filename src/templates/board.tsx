@@ -74,8 +74,8 @@ export default function BoardScreen({ state = 'list' }: { state?: BoardTemplateS
           brand={<span>사내 게시판</span>}
           actions={
             <>
-              <IconButton size={32} aria-label="검색" icon={<SearchIcon size={18} />} />
-              <IconButton size={32} aria-label="내 정보" icon={<UserIcon size={18} />} />
+              <IconButton size={32} aria-label="검색" icon={<SearchIcon />} />
+              <IconButton size={32} aria-label="내 정보" icon={<UserIcon />} />
             </>
           }
         />
@@ -101,7 +101,7 @@ export default function BoardScreen({ state = 'list' }: { state?: BoardTemplateS
             { title: '문의', trailing: '운영팀 (내선 1234)' },
           ]}
           attachments={[
-            { title: '점검 일정표.pdf', description: '120KB', trailing: <IconButton size={32} aria-label="점검 일정표.pdf 내려받기" icon={<DownloadIcon size={18} />} /> },
+            { title: '점검 일정표.pdf', description: '120KB', trailing: <IconButton size={32} aria-label="점검 일정표.pdf 내려받기" icon={<DownloadIcon />} /> },
           ]}
           comments={{
             items: COMMENTS,

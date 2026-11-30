@@ -191,7 +191,7 @@ export default function ErmPage() {
           <p className={s.lead}>전사 리스크를 등급과 조치 기한으로 살펴보고 대응 상황을 챙겨요.</p>
         </div>
         <div className={s.actions}>
-          <Button variant="default" size={40} leftIcon={<DownloadIcon size={18} />}>
+          <Button variant="default" size={40} leftIcon={<DownloadIcon size={20} />}>
             내보내기
           </Button>
           <Button variant="primary" size={40}>

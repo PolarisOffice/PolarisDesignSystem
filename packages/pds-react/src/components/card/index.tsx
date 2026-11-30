@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { color, font, motion, radius, shadow } from '../../tokens.js';
 import { withSupported } from '../../supported.js';
 import { useLinkComponent } from '../../link.js';
-import { NewBadge } from '../new-badge/index.js';
+import { PillBadge } from '../pill-badge/index.js';
 
 import type { CSSProperties, FocusEvent } from 'react';
 import type { CardProps } from './types.js';
@@ -22,6 +22,15 @@ import type { CardProps } from './types.js';
 const PAD = 20;
 
 /** 체크 네모 — Checkbox 와 같은 값(md 21 · radius-xs, sm 16 · radius-xxs, 테두리 2 line-normal, 획 체크) */
+/** 새 항목 표시 — 2.1.0 부터 PillBadge xs(빨강 N 동그라미, 구 NewBadge sm 네모). 'N' 만으로 뜻이 안 읽혀 이름을 붙인다 */
+function NewMark() {
+  return (
+    <span role="img" aria-label="새 항목" style={{ display: 'inline-flex' }}>
+      <PillBadge size="xs">N</PillBadge>
+    </span>
+  );
+}
+
 function CheckBox({ size, checked }: { size: 'md' | 'sm'; checked: boolean }) {
   const box = size === 'md' ? 21 : 16;
   const k = box / 21;
@@ -73,7 +82,7 @@ function CardBase({
   const selectable = selected !== undefined;
   const interactive = !disabled && Boolean(onClick || href || selectable);
   const hasMedia = media != null;
-  const titleBadge = !hasMedia && isNew ? <NewBadge /> : badge;
+  const titleBadge = !hasMedia && isNew ? <NewMark /> : badge;
   const hasHeader = title != null || description != null || titleBadge != null || action != null || (selectable && !hasMedia);
   const hasBody = children != null;
 
@@ -124,7 +133,7 @@ function CardBase({
           )}
           {isNew && (
             <span style={{ position: 'absolute', top: 12, right: 12, display: 'flex' }}>
-              <NewBadge />
+              <NewMark />
             </span>
           )}
         </span>
@@ -164,6 +173,8 @@ function CardBase({
             display: 'flex',
             flexDirection: 'column',
             padding: flush ? (hasHeader ? '0 0 8px' : '8px 0') : hasHeader ? `0 ${PAD}px ${PAD}px` : PAD,
+            // flush 안 ListRow 가 카드 제목(안쪽 20)과 같은 선에서 시작하게 좌우 여백을 넘긴다
+            ...(flush ? ({ '--pds-list-row-pad-x': `${PAD}px` } as CSSProperties) : null),
             ...dim,
           }}
         >

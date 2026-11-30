@@ -92,8 +92,8 @@ export function CardDemo() {
   const [picked, setPicked] = useState<'minutes' | 'weekly'>('minutes');
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 240px)', gap: 16 }}>
-      <Card media={<DocThumb kind="slide" />} isNew title="하반기 사업 계획.pptx" description="김하늘 · 10분 전" action={<IconButton size={28} icon={<MoreIcon size={18} />} aria-label="더보기" />} />
-      <Card isNew title="11월 장비 구매 요청" description="박서준 · 어제" action={<IconButton size={28} icon={<MoreIcon size={18} />} aria-label="더보기" />} />
+      <Card media={<DocThumb kind="slide" />} isNew title="하반기 사업 계획.pptx" description="김하늘 · 10분 전" action={<IconButton size={28} icon={<MoreIcon />} aria-label="더보기" />} />
+      <Card isNew title="11월 장비 구매 요청" description="박서준 · 어제" action={<IconButton size={28} icon={<MoreIcon />} aria-label="더보기" />} />
       <Card selected={picked === 'minutes'} onClick={() => setPicked('minutes')} title="회의록" description="참석자와 결정한 것" />
       <Card selected={picked === 'weekly'} onClick={() => setPicked('weekly')} title="주간 보고" description="한 일과 할 일" />
     </div>
@@ -127,7 +127,7 @@ export function GnbDemo() {
         sticky={false}
         brand={brand}
         items={['홈', '신청', '결재', '관리'].map((label, i) => ({ label, active: i === cur, onClick: () => setCur(i) }))}
-        actions={<><IconButton size={32} aria-label="검색" icon={<SearchIcon size={18} />} /><IconButton size={32} aria-label="내 정보" icon={<UserIcon size={18} />} /></>}
+        actions={<><IconButton size={32} aria-label="검색" icon={<SearchIcon />} /><IconButton size={32} aria-label="내 정보" icon={<UserIcon />} /></>}
       />
     </div>
   );

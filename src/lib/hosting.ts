@@ -63,3 +63,9 @@ export const REQUEST_IMAGE_FILE_MAX = 10 * 1024 * 1024;
  * 요청 버튼이 이 사이트의 같은 페이지를 `?request=<type>` 으로 새 탭에 연다. 그 페이지가 팝업을 바로 띄운다.
  */
 export const PUBLIC_SITE_URL = 'https://pds.polarisoffice.com';
+
+/**
+ * 이 빌드의 공개 주소 — 공유 카드(og:image 절대 주소)와 llms.txt 링크에 쓴다(2026-11-16).
+ * 공개 서버 모드에서만 값이 있다. 로컬·자가호스팅은 빈 값 — 공유 카드 이미지는 접속한 주소 기준, llms.txt 는 상대 경로.
+ */
+export const SITE_URL = IS_HOSTED ? PUBLIC_SITE_URL : '';

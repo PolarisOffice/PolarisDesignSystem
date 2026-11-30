@@ -1,0 +1,26 @@
+/* IconButton 페이지 전용 — Design 탭 실물 프리뷰(Toggle 페이지와 같은 결정).
+   표 안 프리뷰는 셀 면 위에 조용한 면(fill-neutral)을 깔아 Ghost(면 없음)와 Filled 의 차이가 읽히게 한다. */
+.preview {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-2xs) var(--spacing-xs);
+  background: var(--color-layer-surface);
+  border: 1px solid var(--color-line-neutral);
+  border-radius: var(--radius-sm);
+}
+
+/* Case 프리뷰 — CaseList 섹션이 이미 조용한 면이라 상자를 또 두르지 않는다 */
+.casePreview {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+/* Anatomy — 도해 면 위에 흰 바탕을 한 겹 깔아 Filled 면의 모양이 보이게 한다 */
+.anatomyBase {
+  display: inline-flex;
+  padding: var(--spacing-xs);
+  background: var(--color-layer-surface);
+  border-radius: var(--radius-md);
+}

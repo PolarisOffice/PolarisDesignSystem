@@ -18,7 +18,7 @@ const ITEM_H = 28;
 const ITEM_PAD = spacing['6'];
 const ITEM_GAP = 8;
 const ITEM_RADIUS = 6;
-const ICON = 18;
+const ICON = 16;
 
 const MENU_PAD = 4;
 const MENU_GAP = 4;
@@ -105,7 +105,7 @@ function SubmenuArrow({ rich = false }: { rich?: boolean }) {
   );
 }
 
-/** 왼쪽 아이콘 자리 — 18 폭. 이모지는 글자라 16 크기 · 줄높이 1 로 맞춘다 */
+/** 왼쪽 아이콘 자리 — 16 폭. 이모지는 글자라 16 크기 · 줄높이 1 로 맞춘다 */
 function IconSlot({ icon, rich }: { icon: ReactNode; rich: boolean }) {
   return (
     <span

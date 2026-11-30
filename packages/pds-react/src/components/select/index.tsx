@@ -24,7 +24,7 @@ import type { SelectProps, SelectSize } from './types.js';
 const SIZES: Record<SelectSize, { height: number; padY: number; padLeft: number; font: string; chevron: number }> = {
   xl: { height: 52, padY: 14, padLeft: 16, font: font.body2Size, chevron: 24 },
   lg: { height: 48, padY: 12.5, padLeft: 16, font: font.body2Size, chevron: 20 },
-  md: { height: 40, padY: 8.5, padLeft: 12, font: font.body2Size, chevron: 18 },
+  md: { height: 40, padY: 8.5, padLeft: 12, font: font.body2Size, chevron: 16 },
   sm: { height: 32, padY: 4.5, padLeft: 10, font: font.body2Size, chevron: 16 },
   // 13px·lh1.5 ≈ 19.5 — 근사값이라도 height 가 28 을 지킨다
   xs: { height: 28, padY: 3.25, padLeft: 8, font: font.body3Size, chevron: 14 },
@@ -50,8 +50,9 @@ function Chevron({ size, open }: { size: number; open: boolean }) {
         transition: 'transform 120ms ease-out',
       }}
     >
-      <svg width="12" height="6" viewBox="0 0 12 6" focusable="false">
-        <path d="M1 1L6 5L11 1" stroke={color.labelNeutral} strokeWidth="1.5" strokeLinecap="round" fill="none" />
+      {/* Figma Icon chevron-down 24 그림을 상자 크기로 줄인다 — 선도 같이 줄어 24 1.5 · 20 1.25 · 16 1 · 14 0.875 */}
+      <svg width={size} height={size} viewBox="0 0 24 24" focusable="false">
+        <path d="M6 9L12 15L18 9" stroke={color.labelNeutral} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
       </svg>
     </span>
   );

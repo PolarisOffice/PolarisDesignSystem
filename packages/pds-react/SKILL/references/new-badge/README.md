@@ -6,4 +6,38 @@
 - import: `import { NewBadge } from '@/components/pds';`
 - 타입: `NewBadgeProps`, `NewBadgeSize` — prop 이름·허용값은 `src/components/new-badge/types.ts` 가 정본이다. 여기 없는 prop 은 쓰지 않는다.
 
-문서 사이트에 별도 절이 없는 컴포넌트다. 용도·prop 은 `src/components/new-badge/` 의 타입·주석을 따른다(예제는 아직 없다).
+역할 · 분류 · 새 기능을 보여 주는 읽기 전용 라벨 · 알약 배지
+
+## 사용 규칙
+
+- **Tone** — 색만 정해요. 기본은 neutral(회색), 색이 있으면 같은 색 글자에 옅은 바탕이에요.
+- **Size** — md 24(기본) · sm 20(표 셀) · xs 18(한 글자 네모)이에요. 모두 같은 옅은 색이에요.
+- **Pill Badge** — 진하게 눈에 띄어야 하는 표시는 PillBadge 예요. 면이 tone 색(기본 red), 글자는 흰색이고 크기는 lg · md · sm · xs(동그라미)예요.
+
+**가이드라인**
+
+- 색은 tone 으로 줘요(neutral · red · blue · green · orange · purple). 기본은 neutral 이에요.
+- 크기는 size 로 줘요(md · sm · xs). xs 는 글자 하나만 넣어요.
+- 구 NewBadge 의 N 표시는 <PillBadge size="xs">N</PillBadge>(빨강 동그라미)로 바꿔요.
+- 눌러서 켜고 끄는 태그는 Chip type="select" 를 써요.
+
+**가이드라인**
+
+- 읽기만 하는 라벨이에요. 누를 수 없어요. 눌러서 켜고 끄는 태그는 Chip 의 선택 칩을 써요.
+- 색은 뜻이 아니라 색만 정해요. 새로 생긴 것은 빨강, 바뀐 것은 파랑처럼 아래 표를 따르고, 같은 화면에서 같은 뜻에는 같은 색을 써요.
+- 글자는 짧게 써요(편집자 · New · 베타). 한 줄에 배지를 셋 넘게 늘어놓지 않아요.
+- 진행 상태(대기 · 완료 · 오류)는 점이 있는 Status Badge 를, 진하게 눈에 띄어야 하는 표시는 Pill Badge 를 써요.
+- 한 글자 네모(xs)는 제목이나 메뉴 옆의 아주 작은 표시에만 써요. 진하게 눈에 띄어야 하는 한 글자 · 숫자는 Pill Badge xs(동그라미)예요.
+
+## 예제
+
+```tsx
+import { Badge } from '@/components/pds';
+
+<Badge>편집자</Badge>
+<Badge tone="red">New</Badge>
+<Badge tone="blue">Update</Badge>
+<Badge tone="green">완료</Badge>
+<Badge tone="orange">점검 중</Badge>
+<Badge tone="purple">베타</Badge>
+```

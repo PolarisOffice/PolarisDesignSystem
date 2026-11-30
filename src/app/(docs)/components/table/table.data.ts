@@ -120,8 +120,8 @@ export const TABLE_SPEC_AROUND = [
   { prop: 'toolbar height', value: '40px', desc: '최소 높이. 검색창 sm·Select sm·버튼 32 는 줄 가운데에 놓여요. 일괄 작업 줄도 같은 높이고(버튼 24), 칩 줄은 일괄 작업 중에도 자리를 남겨요' },
   { prop: 'toolbar gap', value: '8px / 12px', desc: '왼쪽 항목 사이 8px, 오른쪽(건수·액션) 사이 12px. 필터 칩 줄은 첫 줄 아래 8px' },
   { prop: 'toolbar to table', value: '12px', desc: '툴바에는 포함되지 않아요. 표와 12px 띄워요' },
-  { prop: 'pagination to table', value: '12px', desc: '표 아래. 이전·다음·번호 버튼 32px(번호는 최소 폭 32, 좌우 6), 간격 4px' },
-  { prop: 'page numbers', value: '7 / 5칸', desc: '처음·끝 + 지금 주변 1칸, 나머지는 … 로 접어요. 479px 이하는 지금 페이지만(5칸). 지금 페이지는 fill-normal 바탕 · accent 글자 700' },
+  { prop: 'pagination to table', value: '12px', desc: '표 아래. 이전·다음·번호 버튼 32px(번호는 최소 폭 32, 좌우 6) · 모서리 8, 간격 4px' },
+  { prop: 'page numbers', value: '9 / 7 / 5칸', desc: '처음·끝 + 지금 주변 768px 이상 2칸 · 480~767px 1칸, 나머지는 … 로 접어요. 479px 이하는 지금 페이지만(5칸). 지금 페이지는 fill-normal 바탕 · accent 글자 700' },
 ] as const;
 
 export const TABLE_SPEC_STATE = [

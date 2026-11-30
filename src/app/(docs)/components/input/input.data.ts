@@ -104,6 +104,7 @@ export const INPUT_USAGE = {
     '에러 상태에서 에러 메시지 없이 빨간 테두리만 표시 금지',
     '불필요한 아이콘 중복 사용 금지',
     'Disabled 상태에서 에러 상태 혼용 금지',
+    '날짜를 type="date" 입력칸으로 받지 않아요 — Date Picker 를 쓰고, 기간은 Date Picker 기간 모드 하나로 받아요',
   ],
 } as const;
 
@@ -114,7 +115,7 @@ export const INPUT_SIZES = [
   { prop: 'padding-x', xl: '16px', lg: '16px', md: '12px', sm: '10px', xs: '8px' },
   { prop: 'font-size', xl: '14px', lg: '14px', md: '14px', sm: '14px', xs: '13px' },
   { prop: 'border-radius', xl: '12px', lg: '12px', md: '8px', sm: '8px', xs: '6px' },
-  { prop: 'left icon', xl: '18×18px', lg: '18×18px', md: '18×18px', sm: '16×16px', xs: '16×16px' },
+  { prop: 'left icon', xl: '16×16px', lg: '16×16px', md: '16×16px', sm: '16×16px', xs: '16×16px' },
   { prop: 'icon gap', xl: '4px', lg: '8px', md: '8px', sm: '6px', xs: '6px' },
   { prop: 'clear button', xl: '24×24px', lg: '24×24px', md: '24×24px', sm: '20×20px', xs: '20×20px' },
   { prop: 'title', xl: '있음', lg: '없음', md: '없음', sm: '없음', xs: '없음' },
@@ -126,7 +127,7 @@ export const INPUT_CONTAINER = [
   { prop: 'border-radius', value: '12px', desc: 'xl 기준, 다른 크기는 위 Size 표. 높이로 정해서 같은 높이대 Button 과 같아요' },
   { prop: 'border-width', value: '1px', desc: '모든 상태 공통' },
   { prop: 'padding-x', value: '16px', desc: '아이콘 없을 때 (xl)' },
-  { prop: 'padding-x (with left icon)', value: '42px', desc: '좌측 아이콘 존재 시 (xl)' },
+  { prop: 'padding-x (with left icon)', value: '36px', desc: '좌측 아이콘 존재 시 (xl, 16 + 아이콘 16 + 사이 4)' },
 ] as const;
 
 export const INPUT_BORDER_STATES = [
@@ -141,15 +142,15 @@ export const INPUT_TYPOGRAPHY = [
   { el: 'Value', size: '14px (xs 13px)', weight: '400', color: '--color-label-normal (#26282b)' },
   { el: 'Placeholder', size: '14px (xs 13px)', weight: '400', color: '--color-label-assistive (#9ea4aa)' },
   { el: 'Title Label', size: '12px (lg 만)', weight: '400', color: '--color-label-assistive (#9ea4aa)' },
-  { el: 'Error Message', size: '13px', weight: '400', color: '--color-state-error (#cb4b4b)' },
+  { el: 'Error Message', size: '12px', weight: '400', color: '--color-state-error (#cb4b4b)' },
 ] as const;
 
 export const INPUT_ICON = [
-  { prop: 'size', value: '18×18px', desc: 'Left / Right 공통 (lg)' },
+  { prop: 'size', value: '16×16px', desc: 'Left / Right 공통 (모든 크기)' },
   { prop: 'color', value: '--color-label-assistive (#9ea4aa)', desc: '기본 아이콘 색' },
   { prop: 'left icon position', value: '20px from edge', desc: 'lg 기준, 다른 크기는 위 Size 표' },
   { prop: 'right icon position', value: '20px from edge', desc: 'lg 기준, 다른 크기는 위 Size 표' },
-  { prop: 'error icon size', value: '16×16px', desc: '에러 메시지 앞 아이콘' },
+  { prop: 'error icon size', value: '14×14px', desc: '에러 메시지 앞 아이콘 (글자 12px 와 한 줄)' },
   { prop: 'error message margin-top', value: '4px', desc: 'container 하단 간격' },
   { prop: 'count', value: '12px · --color-label-assistive', desc: 'showCount + maxLength — 칸 오른쪽, 지우기 버튼 앞' },
 ] as const;

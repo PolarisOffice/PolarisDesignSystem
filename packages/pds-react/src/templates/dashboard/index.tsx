@@ -117,7 +117,7 @@ export function DashboardTemplate({ title, description, actions, moreActions, st
             <Link href={notice.href ?? '#'} style={banner}>
               {notice.badge}
               <span style={{ flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{notice.title}</span>
-              <ChevronRightIcon size={18} />
+              <ChevronRightIcon size={16} />
             </Link>
           )}
           {primary}

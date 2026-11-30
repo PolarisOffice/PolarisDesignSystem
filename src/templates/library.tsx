@@ -74,7 +74,7 @@ const ICON = {
 const NEW_DOC = [
   { icon: ICON.filePlus, label: '빈 문서', description: '아무것도 없는 문서에서 시작해요.' },
   { icon: ICON.book, label: '회의록', description: '참석자, 안건, 결정한 것을 나눠 적어요.' },
-  { icon: <CalendarIcon size={18} />, label: '주간 보고', description: '지난주 한 일과 이번 주 할 일을 정리해요.' },
+  { icon: <CalendarIcon size={16} />, label: '주간 보고', description: '지난주 한 일과 이번 주 할 일을 정리해요.' },
   { icon: ICON.fileText, label: '제안서', description: '배경, 제안, 일정, 비용 순서로 써요.' },
 ];
 
@@ -213,8 +213,8 @@ export default function LibraryScreen({ state = 'ready' }: { state?: LibraryTemp
           brand={<span>문서함</span>}
           actions={
             <>
-              <IconButton size={32} aria-label="검색" icon={<SearchIcon size={18} />} />
-              <IconButton size={32} aria-label="내 정보" icon={<UserIcon size={18} />} />
+              <IconButton size={32} aria-label="검색" icon={<SearchIcon />} />
+              <IconButton size={32} aria-label="내 정보" icon={<UserIcon />} />
             </>
           }
         />
@@ -254,13 +254,13 @@ export default function LibraryScreen({ state = 'ready' }: { state?: LibraryTemp
           title: d.name,
           description: `${d.by} · ${d.when}`,
           action: (
-            <MenuButton width={176} trigger={(p) => <IconButton {...p} size={28} icon={<MoreIcon size={18} />} aria-label={`${d.name} 더보기`} />}>
+            <MenuButton width={176} trigger={(p) => <IconButton {...p} size={28} icon={<MoreIcon />} aria-label={`${d.name} 더보기`} />}>
               {(close) => (
                 <>
                   <MenuItem icon={ICON.open} label="열기" onClick={close} />
                   <MenuItem icon={ICON.rename} label="이름 바꾸기" onClick={close} />
                   <MenuItem icon={ICON.share} label="공유" onClick={close} />
-                  <MenuItem icon={<DownloadIcon size={18} />} label="내려받기" onClick={close} />
+                  <MenuItem icon={<DownloadIcon size={16} />} label="내려받기" onClick={close} />
                   <MenuDivider />
                   <MenuItem icon={ICON.trash} label="삭제" onClick={close} />
                 </>

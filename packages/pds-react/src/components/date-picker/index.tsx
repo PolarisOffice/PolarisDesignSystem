@@ -8,6 +8,7 @@ import { withSupported } from '../../supported.js';
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '../../icons/index.js';
 import { InputField } from '../input/index.js';
 import { useMedia } from '../table/cell.js';
+import { useFormFieldControl } from '../form-field/context.js';
 import { addDays, formatDate, monthWeeks, parseDate, parseRange, sameDay, startOfDay } from './date.js';
 
 import type { CSSProperties } from 'react';
@@ -144,7 +145,7 @@ function NavButton({ dir, onClick }: { dir: 'prev' | 'next'; onClick: () => void
         outline: ring ? `2px solid ${color.accentNormal}` : 'none',
       }}
     >
-      {dir === 'prev' ? <ChevronLeftIcon size={18} /> : <ChevronRightIcon size={18} />}
+      {dir === 'prev' ? <ChevronLeftIcon size={16} /> : <ChevronRightIcon size={16} />}
     </button>
   );
 }
@@ -301,7 +302,11 @@ export const Calendar = withSupported(CalendarBase, { mode: ['single', 'range'],
  * 입력칸에 YYYY.MM.DD(기간은 `시작 ~ 종료`)로 직접 칠 수도 있다. 칸을 벗어나거나 Enter 를 누르면 읽는다.
  */
 function DatePickerBase(props: DatePickerProps) {
-  const { label, error, placeholder, disabled, width, today, id, className } = props;
+  const { error, placeholder, disabled, width, today, id, className } = props;
+  // FormField 안이면 제목은 FormField 가 그린다 — 자기 제목(xl)을 그리지 않고 폼 크기·칸 채우기로(2.1.0).
+  // id·도움말·필수·오류는 안의 InputField 가 컨텍스트에서 받는다
+  const formField = useFormFieldControl();
+  const label = formField ? undefined : props.label;
   // InputField 와 같은 기본 — 제목이 있으면 xl(칸 안 제목), 없으면 md(40 — 2.0. 1.x 는 lg), 767 이하는 lg 48
   const mobile = useMedia('(max-width: 767px)');
   const size = props.size ?? (label ? 'xl' : mobile ? 'lg' : 'md');
@@ -414,7 +419,8 @@ function DatePickerBase(props: DatePickerProps) {
       onBlur={(e) => {
         if (e.relatedTarget && !inside(e.relatedTarget)) setOpen(false);
       }}
-      style={{ position: 'relative', width: width ?? (range ? 280 : 200) }}
+      // 폭 기본: 날짜 하나 200 · 기간 280. FormField 안에서는 칸을 채워 폭을 폼 레이아웃(두 칸 그리드 등)이 정한다
+      style={{ position: 'relative', width: width ?? (formField ? '100%' : range ? 280 : 200) }}
     >
       <InputField
         id={id}

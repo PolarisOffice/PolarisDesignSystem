@@ -11,7 +11,7 @@ import { CaseBlock, CaseList } from '@/components/docs/CaseList';
 import { DemoCol, DemoRow, DemoSurface } from '@/components/docs/Demo';
 import { CARD_ANATOMY, CARD_ANTI_CASES, CARD_CASES, CARD_CODE_RULES, CARD_LAYOUT, CARD_SPEC, CARD_STATES, CARD_USAGE, CARD_WRITING } from './card.data';
 
-const more = <IconButton size={28} icon={<MoreIcon size={18} />} aria-label="더보기" />;
+const more = <IconButton size={28} icon={<MoreIcon />} aria-label="더보기" />;
 
 /** Card — Design 탭(2.0.0 신설). 그림은 inert(살아 있는 데모는 Code 탭) */
 export default function CardDesign() {
@@ -161,7 +161,6 @@ export default function CardDesign() {
 
 const caseGrid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 16, marginTop: 16, textAlign: 'left' } as const;
 const muted = { fontSize: 13, color: 'var(--color-label-alternative)' } as const;
-const rowPad = { paddingInline: 20 } as const;
 
 /** Case 견본 — 실물 Card. 문구는 피그마 시안 보드(작업중 'Card 시안 · 2026-10-29')와 같다 */
 const CASE_PREVIEW: Record<(typeof CARD_CASES)[number]['key'], ReactNode> = {
@@ -194,9 +193,9 @@ const CASE_PREVIEW: Record<(typeof CARD_CASES)[number]['key'], ReactNode> = {
   list: (
     <div style={{ gridColumn: '1 / -1', maxWidth: 480 }}>
       <Card title="결재 대기" isNew description="내가 승인할 문서가 4건 있어요" action={<Button variant="default" size={24}>전체 보기</Button>} flush>
-        <ListRow title="출장비 정산서" description="김하늘 · 오늘 09:12" chevron style={rowPad} />
-        <ListRow title="11월 장비 구매 요청" description="박서준 · 어제" chevron style={rowPad} />
-        <ListRow title="신규 입사자 계정 발급" description="이도윤 · 10월 27일" chevron style={rowPad} />
+        <ListRow title="출장비 정산서" description="김하늘 · 오늘 09:12" chevron />
+        <ListRow title="11월 장비 구매 요청" description="박서준 · 어제" chevron />
+        <ListRow title="신규 입사자 계정 발급" description="이도윤 · 10월 27일" chevron />
       </Card>
     </div>
   ),

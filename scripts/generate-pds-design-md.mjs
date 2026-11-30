@@ -439,6 +439,9 @@ const PRINCIPLES = `### Principles
 - **이미 그 주석이 붙어 있는 스타일은 사용자의 결정이다.** 다른 수정을 하면서 "규칙 위반"이라고 지우거나 되돌리지 않는다 — 사용자가 그 부분을 바꾸라고 말할 때만 손댄다.
 - 상태가 있는 컴포넌트(Tabs·SegmentControl·Select·Toggle·InputField·Textarea)를 바깥 상태와 묶을 때는 **\`value\` + \`onChange\` 제어 모드**를 쓴다. \`key\` 를 바꿔 리마운트하지 않는다 — 전환 모션이 통째로 사라진다.
 - FormField 안의 입력칸에는 \`error\` 를 주지 않는다 — 오류 문구는 FormField 의 \`error\` 로만 준다(입력칸 테두리는 FormField 가 바꾼다). 둘 다 주면 문구가 두 번 뜬다.
+- 날짜는 \`InputField type="date"\` 대신 \`DatePicker\` 를 쓴다. 기간(시작일 ~ 종료일)은 칸 두 개가 아니라 \`DatePicker mode="range"\` **하나**로 받는다. FormField 안의 DatePicker 에는 \`label\` 을 주지 않는다 — 제목은 FormField 가 그리고, 크기(40 · 모바일 48)와 폭(칸 채우기)이 폼에 맞춰진다.
+- 폼 안에서 값 하나 고르기는 FormField 로 감싼 \`SegmentControl\`(variant 를 안 적으면 outlined) 이나 \`RadioGroup\` 을 쓴다. 폼 안에 \`pill\` 세그먼트를 쓰지 않는다 — 파란 면이 여럿 생겨 강조색이 한 곳이 아니게 된다.
+- 둘 중 고르기: 선택지가 2~4개이고 이름이 짧아 보자마자 통하며 처음부터 골라져 있어도 되면 \`SegmentControl\`. 선택지 이름만으로 뜻이 안 통해 설명이 필요하거나, 아직 안 고른 상태가 필요하거나(설문 · 꼭 직접 골라야 하는 필수 항목), 선택지가 5개 이상이거나, 되돌리기 어려운 선택이면 \`RadioGroup\`(레이블은 문장으로 써도 된다).
 - 토큰을 \`--app-bg\` 같은 이름으로 **다시 감싸지 않는다** — \`var(--color-…)\` 를 직접 쓴다. 감싸면 다크 전환·재동기화가 그 층에서 끊긴다.
 - 다크 모드는 \`<html data-theme="dark">\` 로만 켠다. **앱 코드에 다크 분기 CSS 를 쓰지 않는다** — \`[data-theme="dark"]\`·\`.dark\`·\`prefers-color-scheme\` 셀렉터 전부. 토큰이 테마에 따라 값을 바꾸므로 같은 \`var()\` 가 양쪽에서 맞는 색이 된다. 토큰 파일에 \`[data-theme="dark"]\` 블록이 없으면 다크를 손으로 만들지 말고 파운데이션을 다시 받아 파일을 덮어쓴다(첫 줄 hash 가 다르면 덮어쓰기).
 - 토큰 CSS(\`styles/design-tokens.css\`)는 \`app/layout.tsx\` 최상단에서 **한 번** import 한다. 페이지마다 넣지 않는다 — 새 페이지가 빠지면 그 페이지는 토큰이 없어 여백·색·선이 전부 사라진다.
@@ -585,7 +588,7 @@ async function foundationResources() {
     out.push(
       '### Iconography',
       '',
-      '아이콘 크기 4단과 각 단의 선 굵기·안쪽 여백·라이브 영역. 컴포넌트 안에서는 이 규격 중 하나를 고른다(Button 18/24, Menu 18 등).',
+      '아이콘 크기 4단(16 · 20 · 24 · 32)과 각 단의 선 굵기·안쪽 여백·라이브 영역. 16 · 20 · 32 는 24 를 그대로 줄이거나 키운 것이고, 값은 도형 경계(선의 중심) 기준이다. 아이콘 이름은 소문자·숫자·하이픈만 쓰고 채움형은 끝에 -fill 을 붙인다.',
       '',
       mdTable(['크기(px)', '선 굵기', '안쪽 여백', '라이브 영역', '외부 패딩(터치 영역)'], icon.SIZE_VARIATIONS.map((v) => [v.size, v.stroke, v.padding, v.liveArea, v.outerPadding])),
       '',
@@ -763,6 +766,8 @@ function proseFromData(mod) {
   for (const [key, a] of arrays) {
     if (a.every((x) => x && isStr(x.case) && isStr(x.x))) {
       out.push('**닫기(X) 버튼 규칙**', '', mdTable(['경우', 'X 버튼'], a.map((x) => [x.case, x.x])), '');
+    } else if (a.every((x) => x && isStr(x.place) && isStr(x.use))) {
+      out.push('**자리별로 쓸 것**', '', mdTable(['자리', '쓸 것'], a.map((x) => [x.place, x.use])), '');
     } else if (a.every((x) => x && isStr(x.title) && isStr(x.primary) && isStr(x.secondary))) {
       out.push('**버튼 조합**', '', mdTable(['조합', '주 버튼', '보조 버튼'], a.map((x) => [x.title, x.primary, x.secondary])), '');
     }
@@ -837,20 +842,6 @@ for (const slug of slugs) {
  * 사이트에 페이지가 생기면 이 표에서 빼고 일반 경로로 넘긴다(Radio 는 2026-10-12 페이지가 생겨 빠졌다).
  */
 const ORPHAN_COMPONENTS = [
-  {
-    slug: 'badge',
-    title: 'Badge',
-    description: '읽기만 하는 라벨. 역할 · 속성 · 분류를 모서리 6 의 작은 네모로 보여 준다(누를 수 없다).',
-    usage: [
-      '- 표 셀의 역할(편집자) · 플랜(무료) · 표시(Beta)처럼 읽기만 하는 값에 쓴다. 눌러서 고르는 건 Chip type="select", 상태(완료 · 오류)는 StatusBadge.',
-      '- 2.0.0 부터 `selected` · `onClick` 이 없다. 1.x 에서 켜고 끄던 Badge 는 Chip type="select" 로 옮긴다.',
-      '- `size="sm"` 은 높이 20 · 글자 12 — 표 셀처럼 좁은 자리. 기본 md 는 높이 24 · 글자 13.',
-    ],
-    code: `import { Badge } from '${PACKAGE}';
-
-<Badge>편집자</Badge>
-<Badge size="sm">Beta</Badge>`,
-  },
   {
     slug: 'credit',
     title: 'Credit',

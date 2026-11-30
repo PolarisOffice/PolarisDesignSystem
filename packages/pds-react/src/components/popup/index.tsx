@@ -32,9 +32,17 @@ const PAD_TOP = 12;
 const PAD_X = 16;
 const PAD_BOTTOM = 16;
 const HEADER_GAP = 24;
-const TITLE_ROW_H = 36;
+/** 제목 줄 위아래 — spacing-6(6). 한 줄이면 6 + 24 + 6 = 36, 여러 줄이면 그만큼 늘어난다(2026-11-26 C, 12월 배포) */
+const TITLE_PAD_Y = 6;
+/** 제목 ↔ X — spacing-xs(12) */
+const TITLE_X_GAP = 12;
+/** 제목 · 본문 좌우 — spacing-2xs(8). 버튼 개수와 상관없다(전엔 하나 4 · 0, 둘 8 · 4) */
+const HEAD_PAD_X = 8;
 /** 제목↔본문 */
 const HEAD_GAP = 4;
+/** 본문 아래 슬롯(content) 위 여백 — web spacing-2xs(8), 슬롯 안 항목 사이 spacing-sm(16) */
+const CONTENT_PAD_TOP = 8;
+const CONTENT_GAP = 16;
 /** 버튼 — 웹은 ONE·TWO 동일(모바일은 48/45로 갈렸다). Button size=32 와 같은 값 */
 const BTN_H = 32;
 const BTN_RADIUS = 8;
@@ -95,7 +103,8 @@ function CloseButton({ onClick }: { onClick: () => void }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        width: 24,
+        // Figma close 칸 20 × 24 — 제목 첫 줄(24)과 높이가 같아 위쪽 정렬이면 첫 줄 가운데에 선다
+        width: 20,
         height: 24,
         padding: 0,
         border: 'none',
@@ -105,9 +114,8 @@ function CloseButton({ onClick }: { onClick: () => void }) {
         flexShrink: 0,
       }}
     >
-      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-        <path d="M1 1L11 11M11 1L1 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
+      {/* Figma Icon 세트 close · Size=20 (2026-11-26 — 16 에서 키움) */}
+      <CloseIcon size={20} aria-hidden="true" focusable="false" />
     </button>
   );
 }
@@ -135,7 +143,7 @@ function countActions(footer: ReactNode): number {
  */
 const WIDE_WIDTH = 480;
 
-function WidePanel({ titleId, title, description, children, footer, onClose }: Pick<PopupProps, 'title' | 'description' | 'children' | 'footer' | 'onClose'> & { titleId: string }) {
+function WidePanel({ titleId, title, description, children, content, footer, onClose }: Pick<PopupProps, 'title' | 'description' | 'children' | 'content' | 'footer' | 'onClose'> & { titleId: string }) {
   return (
     <div
       role="dialog"
@@ -155,16 +163,27 @@ function WidePanel({ titleId, title, description, children, footer, onClose }: P
         fontFamily: font.family,
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8, padding: '16px 16px 8px 24px' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0, paddingTop: 2 }}>
-          <h2 id={titleId} style={{ margin: 0, fontSize: 18, fontWeight: 700, lineHeight: 1.5, color: color.labelNormal, wordBreak: 'keep-all' }}>
+      {/* 머리 16 · 16 · 8 · 24, 제목 18 / 1.4(25) — X 를 켜도 높이 49 그대로(전엔 32 버튼이 머리를 56 으로 밀었다, 2026-11-26) */}
+      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, padding: '16px 16px 8px 24px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
+          <h2 id={titleId} style={{ margin: 0, fontSize: 18, fontWeight: 700, lineHeight: 1.4, color: color.labelNormal, wordBreak: 'keep-all' }}>
             {title}
           </h2>
           {description && <p style={{ margin: 0, fontSize: font.body2Size, lineHeight: 1.5, color: color.labelAlternative }}>{description}</p>}
         </div>
-        {onClose && <IconButton size={32} aria-label="닫기" onClick={onClose} icon={<CloseIcon size={18} />} />}
+        {onClose && (
+          // Figma close 칸은 제목 첫 줄 높이(25)이고 누르는 자리 32 가 위아래로 넘친다
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 32, height: 25, flexShrink: 0 }}>
+            <IconButton size={32} aria-label="닫기" onClick={onClose} icon={<CloseIcon />} />
+          </div>
+        )}
       </div>
-      {children && <div style={{ flex: '1 1 auto', minHeight: 0, overflowY: 'auto', padding: '8px 24px 24px' }}>{children}</div>}
+      {(children || content) && (
+        <div style={{ flex: '1 1 auto', minHeight: 0, overflowY: 'auto', padding: '8px 24px 24px', display: 'flex', flexDirection: 'column', gap: CONTENT_GAP }}>
+          {children}
+          {content}
+        </div>
+      )}
       {footer && (
         <div
           style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, padding: '16px 24px', borderTop: `1px solid ${color.lineNeutral}` }}
@@ -184,6 +203,7 @@ function PopupBase({
   title,
   description,
   children,
+  content,
   footer,
   closable,
   onClose,
@@ -195,15 +215,13 @@ function PopupBase({
   const autoId = useId();
   const titleId = id ?? `${autoId}-title`;
 
-  // 버튼 개수가 높이를 정한다 — 하나면 48, 둘이면 45 (디자인 스펙)
   const actionCount = countActions(footer);
-  const two = actionCount > 1;
   // 버튼 셋 = 첫 버튼이 삭제 같은 보조 동작 — 왼쪽 끝으로 뗀다(C26 ThreeButton)
   const three = actionCount >= 3;
   // X 는 **옵트인**이다 — md 스펙: "X 버튼은 버튼 레이블이 '닫기'가 아닌 경우에만
   // 추가(정보성 모달엔 X 없음)". 컴포넌트는 버튼 레이블의 의미를 알 수 없으므로
-  // 호출자가 closable 로 밝힌다. 버튼이 둘이면 취소 수단이 이미 있어 겹쳐 두지 않는다.
-  const showClose = Boolean(onClose) && !two && closable === true;
+  // 호출자가 closable 로 밝힌다. 버튼 개수와 상관없이 켤 수 있다(2.1.0 — 피그마 C50, TwoButton 에도 X).
+  const showClose = Boolean(onClose) && closable === true;
 
   // Esc 로 닫기 — 위험 액션에 취소 수단을 강제하는 규칙의 최소 보장
   useEffect(() => {
@@ -237,7 +255,7 @@ function PopupBase({
       }}
     >
       {wide ? (
-        <WidePanel titleId={titleId} title={title} description={description} footer={footer} onClose={onClose}>
+        <WidePanel titleId={titleId} title={title} description={description} content={content} footer={footer} onClose={onClose}>
           {children}
         </WidePanel>
       ) : (
@@ -247,25 +265,28 @@ function PopupBase({
             display: 'flex',
             flexDirection: 'column',
             gap: HEAD_GAP,
-            // Figma: 버튼 하나면 pl 4, 둘이면 pl 8 / pr 4
-            paddingLeft: two ? 8 : 4,
-            paddingRight: two ? 4 : 0,
+            // Figma: 버튼 개수와 상관없이 좌우 8(spacing-2xs)
+            paddingInline: HEAD_PAD_X,
           }}
         >
           <div
             style={{
               display: 'flex',
-              alignItems: 'center',
-              justifyContent: showClose ? 'space-between' : 'flex-start',
-              // 제목이 길면 줄바꿈되며 늘어난다(한 줄이면 36) — Figma 제목 줄 Hug + 최소 36 과 같다(2026-11-04 C53)
-              minHeight: TITLE_ROW_H,
+              // X 는 위쪽 정렬 — 제목이 여러 줄이어도 첫 줄 옆에 있고, 제목이 X 에 붙지 않는다(2026-11-26)
+              alignItems: 'flex-start',
+              gap: TITLE_X_GAP,
+              paddingBlock: TITLE_PAD_Y,
             }}
           >
-            <h2 id={titleId} style={titleStyle}>{title}</h2>
+            <h2 id={titleId} style={{ ...titleStyle, flex: '1 1 auto', minWidth: 0 }}>{title}</h2>
             {showClose && onClose && <CloseButton onClick={onClose} />}
           </div>
-          {/* 본문은 div — 짧은 입력(입력칸 1~2개)을 넣을 수 있게. <p> 안에는 입력칸 · 목록을 둘 수 없다(2026-11-02) */}
+          {/* 본문 글자. div 라 짧은 입력도 넣을 수는 있지만 입력칸 · 목록은 content 로 넣는다 */}
           {children && <div style={bodyStyle}>{children}</div>}
+          {/* 본문 아래 슬롯 — Figma Show content. 입력칸 같은 컴포넌트를 넣는다(2026-11-26, 전엔 Wide 에만) */}
+          {content && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: CONTENT_GAP, paddingTop: CONTENT_PAD_TOP }}>{content}</div>
+          )}
         </div>
 
         {/*

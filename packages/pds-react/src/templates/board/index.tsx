@@ -77,7 +77,7 @@ export function BoardTemplate({ title, description, actions, moreActions, tabs, 
                 onClick={p.onClick}
                 href={p.href}
                 // 마지막 줄은 borderBottom 키 자체를 넣지 않는다 — undefined 를 넣으면 React 가 그 속성을 비워 ListRow(button)의 border: none 이 풀린다
-                style={{ paddingInline: 20, ...(i < posts.length - 1 ? { borderBottom: '1px solid var(--color-line-neutral)' } : null) }}
+                style={{ ...(i < posts.length - 1 ? { borderBottom: '1px solid var(--color-line-neutral)' } : null) }}
               />
             ))}
           </Card>
@@ -129,7 +129,7 @@ export function BoardPostTemplate({ title, pinned, meta, onBack, backLabel = '�
     <TemplatePage size="sm" gap="xl">
       {onBack && (
         <div>
-          <Button variant="blackGhost" size={32} leftIcon={<ChevronLeftIcon size={18} />} onClick={onBack}>
+          <Button variant="blackGhost" size={32} leftIcon={<ChevronLeftIcon size={16} />} onClick={onBack}>
             {backLabel}
           </Button>
         </div>

@@ -45,7 +45,7 @@ export const EXAMPLES: CodeExampleSpec[] = [
         <FitDemo width={1064} style={{ height: 420, overflow: 'hidden', outline: '1px dashed var(--color-line-normal)' }}>
           <AppShell
             style={{ minHeight: 420 }}
-            gnb={<Gnb sticky={false} brand={<DemoBrand />} actions={<IconButton size={32} aria-label="내 정보" icon={<UserIcon size={18} />} />} />}
+            gnb={<Gnb sticky={false} brand={<DemoBrand />} actions={<IconButton size={32} aria-label="내 정보" icon={<UserIcon />} />} />}
             lnb={<Lnb variant="icon" sections={DEMO_SECTIONS} />}
           >
             <Container size="sm" style={{ paddingBlock: 48 }}>

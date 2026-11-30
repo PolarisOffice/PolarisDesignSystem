@@ -1,7 +1,7 @@
 ---
 name: pds
 title: "Polaris Design System"
-version: 2.0.0
+version: 2.1.0
 description: "폴라리스오피스 제품군의 단일 디자인 기준. 컴포넌트 구현은 npm 패키지로 제공됩니다."
 tokens:
   primitive:
@@ -281,6 +281,44 @@ import { ActionBar, Button } from '@polarisoffice/pds-react';
 </ActionBar>
 ```
 
+### badge
+
+역할 · 분류 · 새 기능을 보여 주는 읽기 전용 라벨 · 알약 배지
+
+#### Usage
+
+- **Tone** — 색만 정해요. 기본은 neutral(회색), 색이 있으면 같은 색 글자에 옅은 바탕이에요.
+- **Size** — md 24(기본) · sm 20(표 셀) · xs 18(한 글자 네모)이에요. 모두 같은 옅은 색이에요.
+- **Pill Badge** — 진하게 눈에 띄어야 하는 표시는 PillBadge 예요. 면이 tone 색(기본 red), 글자는 흰색이고 크기는 lg · md · sm · xs(동그라미)예요.
+
+**가이드라인**
+
+- 색은 tone 으로 줘요(neutral · red · blue · green · orange · purple). 기본은 neutral 이에요.
+- 크기는 size 로 줘요(md · sm · xs). xs 는 글자 하나만 넣어요.
+- 구 NewBadge 의 N 표시는 <PillBadge size="xs">N</PillBadge>(빨강 동그라미)로 바꿔요.
+- 눌러서 켜고 끄는 태그는 Chip type="select" 를 써요.
+
+**가이드라인**
+
+- 읽기만 하는 라벨이에요. 누를 수 없어요. 눌러서 켜고 끄는 태그는 Chip 의 선택 칩을 써요.
+- 색은 뜻이 아니라 색만 정해요. 새로 생긴 것은 빨강, 바뀐 것은 파랑처럼 아래 표를 따르고, 같은 화면에서 같은 뜻에는 같은 색을 써요.
+- 글자는 짧게 써요(편집자 · New · 베타). 한 줄에 배지를 셋 넘게 늘어놓지 않아요.
+- 진행 상태(대기 · 완료 · 오류)는 점이 있는 Status Badge 를, 진하게 눈에 띄어야 하는 표시는 Pill Badge 를 써요.
+- 한 글자 네모(xs)는 제목이나 메뉴 옆의 아주 작은 표시에만 써요. 진하게 눈에 띄어야 하는 한 글자 · 숫자는 Pill Badge xs(동그라미)예요.
+
+#### Code
+
+```tsx
+import { Badge } from '@polarisoffice/pds-react';
+
+<Badge>편집자</Badge>
+<Badge tone="red">New</Badge>
+<Badge tone="blue">Update</Badge>
+<Badge tone="green">완료</Badge>
+<Badge tone="orange">점검 중</Badge>
+<Badge tone="purple">베타</Badge>
+```
+
 ### button
 
 행동을 유도하거나 기능을 실행하는 버튼
@@ -370,11 +408,11 @@ import { Button } from '@polarisoffice/pds-react';
 
 **가이드라인**
 
-- 제목 옆 배지는 badge 에 StatusBadge 나 Badge 하나를 넘겨요. New 는 isNew 를 켜요(미디어가 있으면 오른쪽 위, 없으면 제목 옆에 NewBadge 가 붙어요).
-- action 에는 IconButton size={28} 에 MoreIcon size={18}, 또는 Button size={24} 하나를 넘겨요.
+- 제목 옆 배지는 badge 에 StatusBadge 나 Badge 하나를 넘겨요. New 는 isNew 를 켜요(미디어가 있으면 오른쪽 위, 없으면 제목 옆에 빨강 N 동그라미(PillBadge xs)가 붙어요).
+- action 에는 IconButton size={28} 에 MoreIcon, 또는 Button size={24} 하나를 넘겨요.
 - 카드 전체가 눌리는 카드(onClick · href · selected)에는 action 과 footer 버튼을 두지 않아요. 버튼 안에 버튼이 생겨요.
 - 고르는 카드는 selected 와 onClick 을 함께 줘요. aria-pressed 가 붙고, 체크 자리는 media 유무로 정해져요.
-- 목록 · 표는 flush 로 꽉 채우고, 안의 ListRow 에 style={{ paddingInline: 20 }} 을 줘서 제목과 줄을 맞춰요.
+- 목록 · 표는 flush 로 꽉 채워요. 안의 ListRow 는 카드 제목과 같은 선(안쪽 20)에서 시작해요 — 여백을 따로 주지 않아요.
 - 숫자 타일처럼 title 을 주지 않으면 머리 영역 없이 내용만 그려요.
 - footer 에는 왼쪽 정보 글자와 오른쪽 Button size={32} 하나를 넘겨요. 양끝으로 놓여요.
 - 여러 장은 CSS grid 로 나란히 놓고 gap 은 16(--spacing-sm)으로 맞춰요. 카드 묶음과 다른 블록 사이는 Stack gap="lg"(24)예요.
@@ -390,7 +428,7 @@ import { Button, Card, IconButton, ListRow, MoreIcon, ProgressBar, StatusBadge }
   isNew
   title="하반기 사업 계획.pptx"
   description="김하늘 · 10분 전"
-  action={<IconButton size={28} icon={<MoreIcon size={18} />} aria-label="더보기" onClick={openMenu} />}
+  action={<IconButton size={28} icon={<MoreIcon />} aria-label="더보기" onClick={openMenu} />}
 />
 ```
 
@@ -403,6 +441,7 @@ import { Button, Card, IconButton, ListRow, MoreIcon, ProgressBar, StatusBadge }
 - **Checkbox** — 미선택 · 선택됨 · 부분 선택(indeterminate) · 비활성화.
 - **Variant** — Checkbox 모양 두 가지. box(기본) · check(면 없이 체크 표시만). 상태와 동작은 같아요.
 - **Size** — md · sm 두 단계. md(21×21px) · sm(16×16px). sm 은 표처럼 14px 글자 옆에 써요. 두 모양 모두 같은 크기 체계예요.
+- **설명 한 줄** — label 아래에 description 으로 한 줄 설명을 붙여요. 설명까지 눌리고, 박스는 레이블 줄에 맞춰요. 폼 안 켜고 끄기에 무엇이 달라지는지 적을 때 써요.
 - **Checkbox 그룹** — 「전체 선택」이 하위 항목을 제어하고, 일부만 선택되면 부분 선택 상태가 돼요.
 
 **구성**
@@ -410,6 +449,7 @@ import { Button, Card, IconButton, ListRow, MoreIcon, ProgressBar, StatusBadge }
 - **Checkbox 단독** — 미선택 · 선택됨 · 부분 선택 · 비활성화 네 상태를 가져요.
 - **Checkbox 그룹** — 「전체 선택」이 하위 항목을 모두 제어해요. 일부만 선택되면 전체 선택은 부분 선택 상태가 돼요.
 - **체크형 · 메뉴에서 켜진 항목 표시** — 메뉴·드롭다운 안에서 켜진 옵션을 표시할 때 써요. 면이 없어 글자가 주인공인 자리에 가볍게 붙어요. 꺼진 항목은 회색 체크로 남아요.
+- **폼 안 켜고 끄기 · 설명 한 줄** — 저장 버튼으로 보내는 폼에서 무언가를 켜고 끌 때 써요(누르는 순간 적용되는 설정은 Toggle). 무엇이 달라지는지는 레이블 아래 설명 한 줄로 적어요. 설명까지 눌려요.
 
 **가이드라인**
 
@@ -420,6 +460,8 @@ import { Button, Card, IconButton, ListRow, MoreIcon, ProgressBar, StatusBadge }
 - 한 목록 안에서는 한 모양만 써요.
 - 「전체 선택」은 Checkbox 그룹으로 해요. 일부만 선택되면 전체 선택은 부분 선택 상태가 돼요.
 - 레이블은 박스 오른쪽에 둬요.
+- 저장 버튼으로 보내는 폼의 켜고 끄기는 Checkbox 예요. 누르는 순간 적용되는 설정은 Toggle 이에요.
+- 무엇이 달라지는지 알려야 하면 description 에 한 줄로 적어요. 길면 줄이고 나머지는 도움말로 빼요.
 - Disabled 는 흐리게 보여요.
 
 #### Code
@@ -457,12 +499,13 @@ import { Checkbox } from '@polarisoffice/pds-react';
 - 같은 종류의 조건은 칩 하나로 묶어요
 - 한 줄에는 한 종류의 칩만 둬요
 - 한 줄 안에서는 크기를 하나로 맞춰요
+- 탭 아래에서 한 번 더 나눌 때 선택 칩을 한 줄로 둘 수 있어요. 하나만 고르는 자리라 체크를 끄면(checkIcon={false}) 더 가볍게 보여요
 
 **피하기**
 
 - 조건 칩을 눌러서 선택되게 쓰지 않아요(선택 칩 몫)
 - 긴 문장을 넣지 않아요
-- 하나만 고르는 전환에 쓰지 않아요(Segment Control 몫)
+- 하나만 고르는 설정 전환에 쓰지 않아요(Segment Control 몫). 탭 아래 분류 나누기에는 써도 돼요
 - 주요 액션을 칩으로 만들지 않아요(Button 몫)
 
 #### Code
@@ -499,7 +542,7 @@ const [on, setOn] = useState<string[]>(['디자인']);
 - **Base · Single List** — 너비는 부모 기준 fill 로 채워요.
 - **Text Only** — 고르는 목록이 아니라 실행 메뉴일 때. 체크 슬롯을 빼면 레이블만 남아요.
 - **Submenu** — 하위 메뉴가 있는 항목에 화살표를 붙여요. 실제로 더 들어갈 때만 써요.
-- **Icon + Description** — 기능을 고르는 메뉴. icon 은 18 크기, description 은 한 줄로 써요. 두 줄 항목이라 한 줄 항목과 섞지 않아요.
+- **Icon + Description** — 기능을 고르는 메뉴. icon 은 16 크기, description 은 한 줄로 써요. 두 줄 항목이라 한 줄 항목과 섞지 않아요.
 - **Selected Color** — 선택 바탕은 회색이 기본이에요. 제품에 맞춰 바꿀 때는 바깥 요소(또는 앱 전역)에 CSS 변수 두 개를 걸어요.
 - **Divider** — 항목 그룹 구분이 필요할 때만 넣어요.
 - **Scroll** — 항목이 많으면 7개까지 보이고 나머지는 스크롤해요(한 줄 항목 228px · 설명 항목 445px). 10개를 넘으면 그룹 분리를 먼저 검토해요.
@@ -551,6 +594,8 @@ import { Menu, MenuItem, MenuDivider } from '@polarisoffice/pds-react';
 
 - **Single (날짜 하나)** — mode 를 안 주면 날짜 하나를 받아요. value 는 Date 이고, 비우면 null 이에요. 날짜를 누르거나 입력칸에 YYYY.MM.DD 로 치고 칸을 벗어나면(또는 Enter) onChange 가 불려요. 형식이 틀리면 칸 아래에 오류 문구가 떠요. 입력칸 제목·크기·오류 문구는 InputField 와 같아요.
 - **Range (기간)** — mode="range" 는 기간을 받아요. value 는 { start, end } 이고, 시작일과 종료일을 차례로 누르면 onChange 가 불려요(종료일이 앞이면 뒤집어요). 입력칸에는 「2026.10.08 ~ 2026.10.14」처럼 ~ 로 이어 쳐요. 달력 왼쪽 빠른 선택(오늘·지난 7일·지난 30일·이번 달)은 기본으로 붙고, 누르는 즉시 정해져요. 목록을 바꾸려면 presets 에 이름(label)과 기간을 돌려주는 함수(range)를 주고(기본 목록에 더할 땐 DEFAULT_DATE_PRESETS 를 펼쳐 써요), 빼려면 presets={false} 예요.
+- **FormField 안** — 폼에서는 FormField 로 감싸요. 제목은 FormField 가 그리므로 label 을 주지 않고, 크기는 데스크톱 md(40) · 767px 이하 lg(48)이에요. 폭은 칸을 채우니 두 칸 그리드의 한 칸처럼 폼 레이아웃으로 정해요. 날짜를 InputField type="date" 두 개로 받지 않아요.
+- **앞으로의 기간 빠른 선택** — 기본 빠른 선택(오늘 · 지난 7일 · 지난 30일 · 이번 달)은 지난 기간 조회용이에요. 일정 잡기처럼 앞으로의 기간을 고르는 화면은 presets 를 바꿔요.
 - **Calendar** — 입력칸 없이 달력만 페이지에 펼쳐 둘 때는 Calendar 를 써요. DatePicker 가 띄우는 패널과 같고, mode·value·onChange·presets 도 같아요.
 
 **구성**
@@ -564,12 +609,22 @@ import { Menu, MenuItem, MenuDivider } from '@polarisoffice/pds-react';
 - 기간을 고르는 화면에는 자주 쓰는 기간을 빠른 선택으로 둬요
 - 입력칸에 날짜 형식을 미리 보여 줘요(YYYY.MM.DD)
 - 같은 화면에서는 입력칸 크기를 다른 입력과 맞춰요
+- 폼에서는 Form Field 로 감싸요. 제목은 Form Field 가 그리고, 칸은 폼 크기(40 · 모바일 48)로 칸 폭을 채워요
+- 일정 잡기처럼 앞으로의 기간을 고르는 화면은 빠른 선택을 앞으로 1주 · 2주처럼 바꿔요
 
 **피하기**
 
 - 생년월일처럼 먼 날짜를 고르는 데 달력만 두지 않아요(직접 입력을 안내해요)
-- 시작일과 종료일을 날짜 선택기 두 개로 나누지 않아요(기간 모드 하나로)
+- 시작일과 종료일을 날짜 선택기 두 개나 날짜 입력칸 두 개로 나누지 않아요(기간 모드 하나로)
+- 날짜를 일반 입력칸(브라우저 날짜 입력)으로 받지 않아요
 - 시간까지 고르는 데 쓰지 않아요
+
+**가이드라인**
+
+- 날짜는 InputField type="date" 대신 DatePicker 를 써요. 기간은 시작일·종료일 칸 두 개가 아니라 mode="range" 하나로 받아요.
+- FormField 로 감싸면 제목 · helper · error · required 가 연결돼요. 그때 DatePicker 에 label 을 주지 않아요 — label 은 FormField 밖 로그인형(xl 52) 화면용이에요.
+- FormField 안에서는 size 를 안 적으면 데스크톱 md(40) · 767px 이하 lg(48)이고, 폭은 칸을 채워요(100%). 기간 칸은 두 칸 그리드의 한 칸처럼 폼 레이아웃으로 폭을 정해요.
+- 기본 빠른 선택(오늘 · 지난 7일 · 지난 30일 · 이번 달)은 지난 기간 조회용이에요. 앞으로의 기간을 고르는 화면은 presets 를 앞으로 1주 · 2주처럼 바꿔요.
 
 #### Code
 
@@ -593,15 +648,24 @@ const [date, setDate] = useState<Date | null>(null);
 - **Form Field** — 입력칸 하나를 감싸 제목·필수 표시·도움말을 붙여요. id 와 aria 연결은 FormField 가 넣어 줘요.
 - **Error** — error 를 주면 입력칸 테두리가 오류색이 되고 도움말 자리에 문구가 떠요. 입력칸에는 error 를 따로 주지 않아요.
 - **폼 한 벌** — 항목은 Stack gap="sm"(16) 으로 쌓아요. 입력칸 종류가 달라도 제목·문구 자리가 같아요.
+- **고르기 · 날짜** — SegmentControl · RadioGroup · DatePicker 도 FormField 로 감싸요. 제목이 이름이 되고 helper · required 가 연결돼요. 기간은 DatePicker mode="range" 하나로, 폭은 두 칸 그리드의 한 칸으로 정해요.
 
 - **Input Field** — 한 줄 값. 폼에서는 MD(40) 크기를 기본으로 써요
 - **Textarea** — 두 줄 넘는 글
 - **Select** — 정해진 목록에서 하나 고르기
+- **Segment Control** — 짧은 선택지 2~4개 중 값 하나 고르기(처음부터 골라져 있어도 되는 값). Form Field 안에서는 Outlined(Figma Secondary)가 기본이에요
+- **Radio Group** — 읽고 골라야 하는 선택 — 선택지에 설명이 필요하거나, 아직 안 고른 상태가 필요하거나(설문·필수 선택), 선택지가 5개 이상일 때
+- **Date Picker** — 날짜 하나, 또는 기간(시작일 ~ 종료일)을 칸 하나로 받아요
 
 **가이드라인**
 
 - InputField · Select 의 기본 크기가 md(40)라 폼에서는 size 를 따로 안 줘도 돼요. xl 은 FormField 밖 로그인형 화면에만 써요.
 - 오류 문구는 FormField 의 error 로만 줘요. FormField 가 입력칸에 invalid 를 넣어 테두리만 바꿔요. 입력칸에 error 를 같이 주면 문구가 두 번 보여요.
+- 넣을 수 있는 칸은 InputField · Textarea · Select · SegmentControl · RadioGroup · DatePicker 예요. 모두 제목 · helper · error · required 연결을 FormField 에서 받아요.
+- 날짜는 InputField type="date" 대신 DatePicker 를 써요. 기간은 시작일·종료일 칸 두 개가 아니라 DatePicker mode="range" 하나로 받아요.
+- FormField 안의 DatePicker 는 label 을 주지 않아요(제목은 FormField 몫). 크기는 데스크톱 md(40) · 767px 이하 lg(48), 폭은 칸을 채워요 — 폭은 폼 레이아웃(두 칸 그리드 등)으로 정해요.
+- FormField 안의 SegmentControl 은 variant 를 안 적으면 outlined 예요. 폼 안 값 고르기에 pill 을 쓰지 않아요.
+- 선택지 이름만으로 뜻이 안 통하거나, 고르지 않은 상태가 필요하거나, 선택지가 5개 이상이면 SegmentControl 대신 RadioGroup 을 써요. 라디오 레이블은 문장으로 써도 돼요.
 - 항목 사이는 Stack gap="sm" 으로 쌓아요.
 
 **가이드라인**
@@ -609,6 +673,8 @@ const [date, setDate] = useState<Date | null>(null);
 - 폼 항목은 Form Field 로 감싸요. 입력칸 종류가 달라도 제목·문구 자리와 간격이 같아져요.
 - 저장 버튼으로 한꺼번에 보내는 정보에 써요. 바꾸면 바로 적용되는 설정(테마·언어·알림)은 List Row 로 그려요.
 - 폼의 입력칸은 MD(40) 크기를 기본으로 써요. 제목이 칸 안에 들어가는 XL(52)는 로그인처럼 칸이 한두 개뿐인 화면에만 써요.
+- 날짜는 Date Picker 로 받아요. 시작일과 종료일은 칸 두 개로 나누지 않고 기간(range) 하나로 받아요.
+- 값 하나 고르기는 선택지가 짧고 바로 통하면 Segment Control(Outlined), 설명이 필요하거나 아직 안 고른 상태가 필요하면 Radio Group 을 넣어요. 폼 안에 Pill 세그먼트를 쓰면 파란 면이 여럿 생겨요.
 - 오류 문구는 Form Field 가 보여 줘요. 입력칸에 오류 문구를 따로 달면 두 번 보여요.
 - 도움말은 한 줄로 짧게 써요. 오류가 생기면 오류 문구가 도움말 자리를 대신해요.
 - 필수 항목에만 * 를 붙여요. 대부분이 필수면 선택 항목에 "(선택)" 을 붙이는 편이 나아요.
@@ -677,6 +743,48 @@ import { AppShell, Container, Gnb, IconButton, PageHeader, SearchIcon, UserIcon 
 </AppShell>
 ```
 
+### icon-button
+
+**Icon Button**
+
+레이블 없이 아이콘만 있는 버튼
+
+#### Usage
+
+- **Base** — 레이블이 없으니 aria-label 을 꼭 주고, 같은 문구의 Tooltip 으로 감싸요.
+- **Variant** — ghost(기본)는 평소 면이 없고, filled 는 회색 면이 늘 있어요. 툴바처럼 버튼임을 보여야 할 때 filled 예요.
+- **Size** — 40 · 32 · 28 세 단계. 아이콘 크기는 버튼이 정해요 — 40 에 24 · 32 에 20 · 28 에 16.
+- **툴바** — 여러 개를 나란히 둘 때는 같은 크기 · 같은 변형으로 맞추고 사이를 4 로 둬요.
+- **Disabled** — 지금 누를 수 없을 때. 40% 로 흐려지고 마우스를 올려도 면이 깔리지 않아요.
+
+**변형별 용도**
+
+- **Ghost** — 평소 면이 없고 마우스를 올리면 회색 면이 깔려요. 기본이에요. GNB · 카드 · 목록처럼 버튼이 여럿 놓이는 자리에 써요.
+- **Filled** — 회색 면이 늘 있어요. 툴바처럼 버튼임을 바로 보여야 할 때 써요.
+
+**구성**
+
+- **화면 맨 위 도구** — GNB 오른쪽 검색 · 내 정보처럼 자주 쓰는 도구를 32 Ghost 로 나란히 둬요.
+- **툴바** — 표 위 내려받기 · 거르기처럼 버튼임을 늘 보여야 하는 자리는 Filled 로 둬요.
+- **카드 · 목록 더보기** — 한 줄 안의 더보기는 28 Ghost 에 아이콘 16 이에요. 누르면 메뉴를 열어요.
+
+**가이드라인**
+
+- 레이블이 없으니 aria-label 을 꼭 주고, 마우스를 올리면 같은 문구의 Tooltip 이 뜨게 해요.
+- 삭제처럼 되돌릴 수 없는 동작에는 쓰지 않아요. 레이블이 있는 Button 을 써요.
+- 아이콘 크기는 버튼이 정해요(40 에 24, 32 에 20, 28 에 16). 아이콘에 size 를 적지 않아요.
+- 옆에 놓는 컨트롤과 같은 높이를 골라요. 32 Button 옆에는 32 IconButton 이에요.
+
+#### Code
+
+```tsx
+import { IconButton, Tooltip, MoreIcon } from '@polarisoffice/pds-react';
+
+<Tooltip content="더보기">
+  <IconButton size={32} icon={<MoreIcon />} aria-label="더보기" />
+</Tooltip>
+```
+
 ### input
 
 **Input Field**
@@ -716,6 +824,7 @@ import { AppShell, Container, Gnb, IconButton, PageHeader, SearchIcon, UserIcon 
 - 에러 상태에서 에러 메시지 없이 빨간 테두리만 표시 금지
 - 불필요한 아이콘 중복 사용 금지
 - Disabled 상태에서 에러 상태 혼용 금지
+- 날짜를 type="date" 입력칸으로 받지 않아요 — Date Picker 를 쓰고, 기간은 Date Picker 기간 모드 하나로 받아요
 
 #### Code
 
@@ -935,7 +1044,7 @@ import { Button, DownloadIcon, PageHeader } from '@polarisoffice/pds-react';
 <PageHeader
   title="사용자 관리"
   description="회사 구성원의 권한과 사용량을 관리해요."
-  moreActions={[{ label: '내보내기', icon: <DownloadIcon size={18} />, onClick: exportCsv }]}
+  moreActions={[{ label: '내보내기', icon: <DownloadIcon size={16} />, onClick: exportCsv }]}
   actions={<Button>구성원 추가</Button>}
 />
 ```
@@ -948,9 +1057,9 @@ import { Button, DownloadIcon, PageHeader } from '@polarisoffice/pds-react';
 
 - **TWO BTN** — 되돌릴 수 없는 액션 전 확인. 취소 수단을 두고 오른쪽에 주요 CTA 를 놓아요.
 - **ONE BTN** — 반드시 인지해야 하는 정보 전달. '닫기'/'확인' 레이블이면 X 버튼은 넣지 않아요.
-- **Close (X)** — 버튼 레이블이 '닫기'가 아닌 다른 액션일 때만 X 를 켜요.
+- **Close (X)** — 버튼 레이블이 '닫기'가 아닌 다른 액션일 때만 X 를 켜요. 버튼이 둘 · 셋이어도 켤 수 있어요.
 - **다시 보지 않기** — 정보성 팝업에만 제공해요. 이 옵션이 있으면 X 버튼도 함께 필요해요.
-- **짧은 입력** — 입력칸 1~2개는 팝업 본문에 넣어요. 입력칸은 fullWidth.
+- **짧은 입력** — 입력칸 1~2개는 `content` 에 넣어요. 본문 글자 아래 · 버튼 위에 놓이고 입력칸은 fullWidth. 글자 없이 입력칸만 둘 때는 children 을 비워요.
 - **넓은 팝업 (입력칸 3개 이상)** — 입력칸이 3개 이상이면 `size="wide"` 를 줘요. 폭 480, 닫기(X) · Esc 로 닫고 바깥을 눌러도 닫히지 않아요.
 
 **쓰는 맥락**
@@ -962,7 +1071,7 @@ import { Button, DownloadIcon, PageHeader } from '@polarisoffice/pds-react';
 **다른 컴포넌트와 구분**
 
 - **확인 팝업 (Popup)** — 삭제 · 저장 여부처럼 확인만 받을 때. 폭 400(좁은 화면은 화면 폭 - 32), 버튼 2개까지. 삭제 같은 보조 동작이 따로 있으면 3개.
-- **짧은 입력 팝업 (Popup)** — 이름 바꾸기 · 사유 적기처럼 입력칸 1~2개. 본문에 InputField · Textarea 를 fullWidth 로 넣어요.
+- **짧은 입력 팝업 (Popup)** — 이름 바꾸기 · 사유 적기처럼 입력칸 1~2개. content 에 InputField · Textarea 를 fullWidth 로 넣어요. 본문 글자 아래 · 버튼 위에 놓여요.
 - **넓은 팝업 (Popup size="wide")** — 업무 추가 · 송장 등록처럼 입력칸이 3개 이상일 때. 폭 480, 오른쪽 위 닫기(X), 본문만 스크롤, 버튼 줄 위 구분선. 바깥을 눌러도 닫히지 않아요.
 - **입력 폼 화면 (FormTemplate)** — 입력칸이 많거나 설명 · 첨부까지 있는 긴 입력, 여러 단계 작업은 팝업 대신 화면으로.
 
@@ -1031,9 +1140,17 @@ const remove = () => { /* 삭제 처리 */ close(); };
 - **Radio 단독** — 미선택 · 선택됨 · 비활성화 세 상태예요. 라디오에는 부분 선택이 없어요.
 - **Radio 그룹** — 그룹 안에서 하나만 선택돼요.
 
+**다른 컴포넌트와 구분**
+
+- **Segment Control (Outlined)** — 선택지가 2~4개이고 이름이 짧아 보자마자 뜻이 통할 때(날짜 / 시간, 30분 / 1시간 / 2시간). 처음부터 하나가 골라져 있어도 되는 값이에요. 한 줄에 놓여 폼이 짧아져요.
+- **Radio Group** — 선택지 이름만으로 뜻이 안 통해 문장으로 풀어 써야 할 때, 아직 고르지 않은 상태가 필요할 때(설문 · 꼭 직접 골라야 하는 필수 항목), 선택지가 5개 이상이거나 이름이 길 때, 되돌리기 어렵거나 결과가 큰 선택이라 읽고 골라야 할 때.
+- **헷갈리면** — 이름만 보고 바로 통하면 세그먼트, 설명을 붙여야 통하면 라디오예요. 예: "하나만 / 여러 개" 가 무엇을 하나만 고르는지 모호하면 라디오로 바꾸고 "참여자가 시간 하나만 골라요 / 참여자가 여러 개 골라요" 처럼 레이블을 문장으로 써요. 라디오 레이블은 길어도 돼요.
+
 **가이드라인**
 
 - 여러 항목 중 하나만 고를 때 써요. 여러 개를 고를 땐 Checkbox 를 써요.
+- 선택지가 짧고(2~4개) 처음부터 골라져 있어도 되는 값이면 Segment Control 이 폼을 더 짧게 해요. 아래 "Radio 와 Segment 고르기" 를 봐요.
+- 레이블은 문장으로 길게 써도 돼요. 선택지 이름만으로 뜻이 안 통하면 풀어 써요.
 - 하나만 고르는 항목끼리는 한 그룹으로 묶어요.
 - 선택지는 둘 이상이어야 해요. 하나뿐인 라디오는 고른 뒤 되돌릴 수 없어요.
 - 라디오에는 부분 선택이 없어요. 「전체 선택」이 필요하면 Checkbox 그룹을 써요.
@@ -1061,14 +1178,16 @@ import { Radio, RadioGroup } from '@polarisoffice/pds-react';
 
 #### Usage
 
-- **Variant** — Pill(카테고리 고르기) · Filled(뷰 전환) · Outlined(설정 값 · 2차 컨트롤).
+- **Variant** — Pill(카테고리 고르기) · Filled(뷰 전환) · Outlined(Figma Secondary — 폼·설정 값 고르기). 폼 밖에서 variant 를 안 적으면 Pill 이에요.
+- **FormField 안** — FormField 로 감싸면 variant 를 안 적어도 Outlined 예요. 제목이 세그먼트 이름이 되고 helper · required 가 연결돼요.
 - **Count Badge** — Count badge 는 Pill 전용이에요. Filled/Outlined 에는 표시하지 않아요.
+- **Icon** — 항목 왼쪽에 아이콘을 붙일 수 있어요(items[].icon, 기본은 없음). Filled · Outlined 에서만 보이고 크기는 lg 24 · md · sm 16 이에요. 체크를 넣을 때는 모든 항목에 같이 넣어요.
 - **Layout · Size** — Fill 은 옵션 5개 이하일 때만. 같은 화면 내 사이즈는 통일해요.
 - **Controlled** — 항상 하나만 선택돼요. 복수 선택은 Checkbox 나 Filter Chip 이에요.
 
 **변형별 용도**
 
-- **Large** — 옆에 48 버튼·입력칸이 있는 자리. 모바일에서 화면 폭을 채울 때
+- **Large** — 옆에 48 버튼·입력칸이 있는 자리. 767px 이하에서는 크기를 안 적으면 저절로 Large 예요
 - **Medium** — 기본. 데스크톱 화면 위 보기 전환, 폼 · 검색 줄처럼 40 버튼·입력칸 옆
 - **Small** — 설정 행 오른쪽(List Row), 표 툴바, 카드 · 팝업 안처럼 32 컨트롤 옆
 
@@ -1076,12 +1195,19 @@ import { Radio, RadioGroup } from '@polarisoffice/pds-react';
 
 - **Pill (카테고리 고르기)** — 카드·갤러리를 둘러보며 카테고리 하나를 고를 때. 표·행 목록 위에서 상태로 범위를 나눌 때는 Tabs(숫자)를 써요.
 - **Filled (뷰 전환)** — 리스트/그리드/캘린더처럼 표시 방식을 전환하는 주요 컨트롤.
-- **Outlined (서브 컨트롤)** — 설정 값처럼 몇 개 중 하나를 고르는 2차 컨트롤. 회색 트랙이 있어 흰 바탕에서도 한 묶음으로 보여요.
+- **Outlined · Figma Secondary (폼 값 고르기)** — 폼·설정에서 몇 개 중 값 하나를 고를 때. 회색 트랙이 있어 흰 바탕에서도 한 묶음으로 보여요. FormField 안에서는 변형을 안 적어도 이 모양이에요.
+
+**다른 컴포넌트와 구분**
+
+- **Segment Control (Outlined)** — 선택지가 2~4개이고 이름이 짧아 보자마자 뜻이 통할 때(날짜 / 시간, 30분 / 1시간 / 2시간). 처음부터 하나가 골라져 있어도 되는 값이에요. 한 줄에 놓여 폼이 짧아져요.
+- **Radio Group** — 선택지 이름만으로 뜻이 안 통해 문장으로 풀어 써야 할 때, 아직 고르지 않은 상태가 필요할 때(설문 · 꼭 직접 골라야 하는 필수 항목), 선택지가 5개 이상이거나 이름이 길 때, 되돌리기 어렵거나 결과가 큰 선택이라 읽고 골라야 할 때.
+- **헷갈리면** — 이름만 보고 바로 통하면 세그먼트, 설명을 붙여야 통하면 라디오예요. 예: "하나만 / 여러 개" 가 무엇을 하나만 고르는지 모호하면 라디오로 바꾸고 "참여자가 시간 하나만 골라요 / 참여자가 여러 개 골라요" 처럼 레이블을 문장으로 써요. 라디오 레이블은 길어도 돼요.
 
 **권장**
 
 - 카드·갤러리 위에서 카테고리 하나 고르기(Pill)
-- 설정 값 하나 고르기(Outlined)
+- 폼·설정에서 값 하나 고르기(Outlined · Figma Secondary)
+- 탭 아래에서 한 번 더 나누기(Outlined) — 탭 안에 탭을 두지 않아요
 - 리스트/그리드/캘린더 뷰 전환
 - 옵션 2~5개
 - 선택 결과가 같은 화면에 바로 반영될 때
@@ -1094,12 +1220,17 @@ import { Radio, RadioGroup } from '@polarisoffice/pds-react';
 - 옵션 6개 이상
 - 탭마다 전혀 다른 콘텐츠로 이동
 - 아직 고르지 않은 상태가 있어야 하는 질문(설문 · 필수 항목) — Radio 몫
+- 선택지 이름만으로 뜻이 안 통해 설명이 필요한 선택 — Radio 몫(레이블을 문장으로)
 
 **가이드라인**
 
-- size 는 lg(48) · md(40, 기본) · sm(32). 같은 줄의 Button size={48 · 40 · 32}, InputField · Select size="lg · md · sm" 과 같은 값을 줘요.
+- FormField 안에서는 variant 를 안 적으면 outlined(Figma Secondary)예요. 폼 밖 기본은 pill 이에요. 폼 안 값 고르기에 pill 을 쓰지 않아요(강조색은 한 화면에 한 곳).
+- 폼 값 고르기에서 선택지 이름만으로 뜻이 안 통하거나, 고르지 않은 상태가 필요하거나, 선택지가 5개 이상이면 SegmentControl 대신 RadioGroup 을 써요(레이블은 문장으로 길게 써도 돼요).
+- FormField 로 감싸면 제목이 이름(aria-labelledby)이 되고 helper · error · required 가 연결돼요. 폼 밖에서 혼자 쓸 때는 aria-label 로 이름을 줘요.
+- size 를 안 적으면 md(40), 767px 이하에서는 lg(48)예요. size 는 lg(48) · md(40) · sm(32). 같은 줄의 Button size={48 · 40 · 32}, InputField · Select size="lg · md · sm" 과 같은 값을 줘요.
 - List Row 의 trailing · 표 툴바 · 카드 안은 size="sm" 을 써요. 같은 화면의 세그먼트는 size 를 통일해요.
 - 표·행 목록 위에서 상태로 범위를 나누는 자리는 SegmentControl 이 아니라 Tabs variant="secondary" size="small" 에 count 를 써요.
+- 아이콘은 items[].icon 으로 항목마다 넣어요. 기본은 없고, filled · outlined 에서만 보여요(pill 은 count). 크기는 lg 24 · md · sm 16 으로 넘겨요. 체크를 넣을 때는 모든 항목에 같이 넣어요 — 골라진 칸은 색으로 구분돼요.
 - 항상 하나가 골라져 있어요. 처음 값(value · defaultValue)을 꼭 정하고, 항목에 없는 값이면 첫 항목이 골라진 모습이 돼요. 고르지 않은 상태가 필요하면 Radio 를 써요.
 
 **가이드라인**
@@ -1107,8 +1238,20 @@ import { Radio, RadioGroup } from '@polarisoffice/pds-react';
 - 같은 줄에 놓인 버튼 · 입력칸 · 선택 목록과 같은 크기를 골라요. 높이가 48 · 40 · 32 로 같아요.
 - 데스크톱 화면은 Medium(40)이 기본이에요. 화면 위 보기 전환, 폼 · 검색 줄에 써요.
 - 설정 행 오른쪽, 표 툴바, 카드 · 팝업 안처럼 좁은 자리는 Small(32)을 써요.
-- 모바일에서 화면 폭을 채워 둘 때나 옆에 48 컨트롤이 있을 때는 Large(48)를 써요.
+- 모바일(767px 이하)에서는 크기를 안 적으면 저절로 Large(48)가 돼요. 버튼 · 입력칸 · 선택 목록도 같이 48 이 되어 높이가 맞아요.
+- 데스크톱에서 옆에 48 컨트롤이 있을 때는 Large(48)를 직접 골라요.
 - 같은 화면의 세그먼트는 크기를 하나로 맞춰요.
+
+**자리별로 쓸 것**
+
+| 자리 | 쓸 것 |
+| --- | --- |
+| 폼·설정에서 값 하나 고르기 (선택지 2~4개 · 짧은 이름 · 처음부터 골라져 있어도 되는 값) | Outlined (Figma Secondary) |
+| 카드·갤러리에서 카테고리 고르기 | Pill |
+| 보기 전환 | Filled |
+| 탭 아래에서 한 번 더 나누기 (탭 안에 탭을 두지 않아요) | Outlined (체크 없는 선택 칩도 돼요) |
+| 표·목록 위 상태 걸러 보기 | Tabs + count (세그먼트 아님) |
+| 폼에서 고르기 — 이름만으로 뜻이 안 통하거나, 아직 안 고른 상태가 필요하거나, 선택지가 5개 이상 | RadioGroup |
 
 #### Code
 
@@ -1333,11 +1476,12 @@ import { Table } from '@polarisoffice/pds-react';
 
 - 최상단 메인 네비게이션은 Primary
 - 섹션 안 서브 카테고리는 Secondary
-- 2 depth 면 Primary 아래 Secondary
+- 탭 아래에서 한 번 더 나눌 때는 탭보다 한 단계 가벼운 컨트롤을 써요. 체크 없는 선택 칩(checkIcon={false})이나 Segment Control Outlined 처럼요
 - 목록·표 위에서 상태로 범위를 나눌 때는 Secondary Small 에 숫자를 붙여요
 
 **피하기**
 
+- 탭 안에 탭을 또 두지 않아요(Primary 아래 Secondary 도 포함)
 - 같은 계층에 Primary 와 Secondary 혼용
 - 여러 조건을 겹쳐 거는 필터를 탭으로 만들기(Chip·Select 몫)
 - 페이지 간 이동(네비게이션 몫)
@@ -1376,7 +1520,7 @@ const [tab, setTab] = useState('all');
 - **기본** — 옅은 회색 테두리
 - **입력 중** — 누르면 테두리가 강조색으로 바뀌어요
 - **오류** — 테두리만 오류색으로 바뀌어요. 문구는 Form Field 가 보여 줘요
-- **비활성** — 면이 회색으로 바뀌고 글자가 흐려져요
+- **비활성** — 면이 회색으로 바뀌고 입력한 글자 · 안내 문구 · 글자 수가 흐려져요
 
 **가이드라인**
 
@@ -1527,27 +1671,6 @@ import { Tooltip, IconButton } from '@polarisoffice/pds-react';
 <Tooltip content="Text" placement="right"><IconButton /></Tooltip>
 ```
 
-### badge
-
-**Badge**
-
-읽기만 하는 라벨. 역할 · 속성 · 분류를 모서리 6 의 작은 네모로 보여 준다(누를 수 없다).
-
-#### Usage
-
-- 표 셀의 역할(편집자) · 플랜(무료) · 표시(Beta)처럼 읽기만 하는 값에 쓴다. 눌러서 고르는 건 Chip type="select", 상태(완료 · 오류)는 StatusBadge.
-- 2.0.0 부터 `selected` · `onClick` 이 없다. 1.x 에서 켜고 끄던 Badge 는 Chip type="select" 로 옮긴다.
-- `size="sm"` 은 높이 20 · 글자 12 — 표 셀처럼 좁은 자리. 기본 md 는 높이 24 · 글자 13.
-
-#### Code
-
-```tsx
-import { Badge } from '@polarisoffice/pds-react';
-
-<Badge>편집자</Badge>
-<Badge size="sm">Beta</Badge>
-```
-
 ### credit
 
 **Credit**
@@ -1694,6 +1817,9 @@ import { Dim } from '@polarisoffice/pds-react';
 - **이미 그 주석이 붙어 있는 스타일은 사용자의 결정이다.** 다른 수정을 하면서 "규칙 위반"이라고 지우거나 되돌리지 않는다 — 사용자가 그 부분을 바꾸라고 말할 때만 손댄다.
 - 상태가 있는 컴포넌트(Tabs·SegmentControl·Select·Toggle·InputField·Textarea)를 바깥 상태와 묶을 때는 **`value` + `onChange` 제어 모드**를 쓴다. `key` 를 바꿔 리마운트하지 않는다 — 전환 모션이 통째로 사라진다.
 - FormField 안의 입력칸에는 `error` 를 주지 않는다 — 오류 문구는 FormField 의 `error` 로만 준다(입력칸 테두리는 FormField 가 바꾼다). 둘 다 주면 문구가 두 번 뜬다.
+- 날짜는 `InputField type="date"` 대신 `DatePicker` 를 쓴다. 기간(시작일 ~ 종료일)은 칸 두 개가 아니라 `DatePicker mode="range"` **하나**로 받는다. FormField 안의 DatePicker 에는 `label` 을 주지 않는다 — 제목은 FormField 가 그리고, 크기(40 · 모바일 48)와 폭(칸 채우기)이 폼에 맞춰진다.
+- 폼 안에서 값 하나 고르기는 FormField 로 감싼 `SegmentControl`(variant 를 안 적으면 outlined) 이나 `RadioGroup` 을 쓴다. 폼 안에 `pill` 세그먼트를 쓰지 않는다 — 파란 면이 여럿 생겨 강조색이 한 곳이 아니게 된다.
+- 둘 중 고르기: 선택지가 2~4개이고 이름이 짧아 보자마자 통하며 처음부터 골라져 있어도 되면 `SegmentControl`. 선택지 이름만으로 뜻이 안 통해 설명이 필요하거나, 아직 안 고른 상태가 필요하거나(설문 · 꼭 직접 골라야 하는 필수 항목), 선택지가 5개 이상이거나, 되돌리기 어려운 선택이면 `RadioGroup`(레이블은 문장으로 써도 된다).
 - 토큰을 `--app-bg` 같은 이름으로 **다시 감싸지 않는다** — `var(--color-…)` 를 직접 쓴다. 감싸면 다크 전환·재동기화가 그 층에서 끊긴다.
 - 다크 모드는 `<html data-theme="dark">` 로만 켠다. **앱 코드에 다크 분기 CSS 를 쓰지 않는다** — `[data-theme="dark"]`·`.dark`·`prefers-color-scheme` 셀렉터 전부. 토큰이 테마에 따라 값을 바꾸므로 같은 `var()` 가 양쪽에서 맞는 색이 된다. 토큰 파일에 `[data-theme="dark"]` 블록이 없으면 다크를 손으로 만들지 말고 파운데이션을 다시 받아 파일을 덮어쓴다(첫 줄 hash 가 다르면 덮어쓰기).
 - 토큰 CSS(`styles/design-tokens.css`)는 `app/layout.tsx` 최상단에서 **한 번** import 한다. 페이지마다 넣지 않는다 — 새 페이지가 빠지면 그 페이지는 토큰이 없어 여백·색·선이 전부 사라진다.
@@ -1738,6 +1864,7 @@ export default function ContractsPage() {
 | 완료 · 오류 | `ResultTemplate` | 신청 · 저장처럼 일을 마친 뒤, 또는 권한이 없거나 페이지가 없거나 점검 중이라 화면을 보여 줄 수 없을 때 써요. |
 | 랜딩 | `LandingTemplate` | 새 사내 서비스를 알리거나, 처음 온 사람에게 무엇을 할 수 있는지 보여 줄 때 써요. |
 | 게시판 | `BoardTemplate` · `BoardPostTemplate` | 공지사항 · 사내 소식 · 자유 게시판처럼 제목으로 고르고 본문을 읽는 글이 쌓일 때 써요. |
+| 푸터 | `FooterTemplate` | 밖에 공개하는 서비스나 랜딩처럼 회사 정보 · 약관을 밝혀야 하는 화면, 또는 메뉴에 다 못 넣은 링크를 모아 둘 때 써요. |
 
 #### 목록 · 표 — `ListTemplate`
 
@@ -1781,15 +1908,16 @@ export default function ContractsPage() {
 - 바꾸면 바로 적용되는 항목이면 설정 템플릿
 - 보내고 난 한 건을 보여 줄 때는 상세 템플릿
 
-화면 구조: 화면 제목 → 구역 → 입력 항목 → 옆 요약 → 버튼 줄
+화면 구조: 화면 제목 → 제목 옆 보조 동작 → 구역 → 입력 항목 → 여러 개를 붙이는 항목 → 옆 요약 → 버튼 줄
 
 | prop | 타입 |  | 설명 |
 | --- | --- | --- | --- |
 | `title` | `ReactNode` | 필수 | 화면 제목 |
 | `description` | `ReactNode` |  | 제목 아래 한 줄 설명 |
 | `actions` | `ReactNode` | 필수 | 맨 아래 버튼 줄. 예: <><Button variant="default">취소</Button><Button>신청하기</Button></> |
-| `sections` | `FormTemplateSection[]` | 필수 |  |
-| `actionMessage` | `ReactNode` |  | 버튼 줄 왼쪽 안내. 예: "고쳐야 할 칸이 2개 있어요" |
+| `moreActions` | `PageHeaderMoreAction[]` |  | 제목 옆 보조 동작 — 삭제 · 불러오기처럼 가끔 쓰는 동작. 넓은 화면은 제목 오른쪽 버튼, 좁은 화면은 ⋯ 메뉴로 접힌다. 삭제는 눌렀을 때 확인 Popup 을 띄운다. 버튼 줄 왼쪽(actionMessage)에 버튼을 두지 않는다 — 좁은 화면에서 숨겨진다 |
+| `sections` | `FormTemplateSection[]` | 필수 | 구역들. 항목은 FormField 로 감싼다 — 날짜는 InputField type="date" 대신 DatePicker, 기간은 DatePicker mode="range" 하나. 값 고르기는 짧은 선택지 2~4개면 SegmentControl(폼 안 기본 outlined), 설명이 필요하거나 안 고른 상태가 필요하거나 5개 이상이면 RadioGroup |
+| `actionMessage` | `ReactNode` |  | 버튼 줄 왼쪽 안내 문구. 예: "고쳐야 할 칸이 2개 있어요". 좁은 화면에서는 숨겨지므로 버튼을 두지 않는다 |
 | `side` | `TemplateSideCard[]` |  | 옆 칸 카드(신청 요약 등) |
 
 #### 상세 — `DetailTemplate`
@@ -1948,6 +2076,24 @@ export default function ContractsPage() {
 | `prev` | `{ title: ReactNode; onClick?: (() => void) \| undefined; }` |  |  |
 | `next` | `{ title: ReactNode; onClick?: (() => void) \| undefined; }` |  |  |
 
+#### 푸터 — `FooterTemplate`
+
+화면 맨 아래 바닥이에요. 누가 만든 서비스인지와 약관 · 문의처를 알려 주고, 자주 가는 곳으로 바로 가게 해요.
+
+- 랜딩 맨 아래 한 줄이면 랜딩 템플릿의 바닥으로 충분해요 템플릿
+- 매일 쓰는 앱 화면에는 바닥을 두지 않는 편이 좋아요 템플릿
+
+화면 구조: 서비스 → 링크 묶음 → 약관 링크 → 회사 정보 → 저작권
+
+| prop | 타입 |  | 설명 |
+| --- | --- | --- | --- |
+| `description` | `ReactNode` |  | 서비스 한 줄 소개 — 링크 묶음형의 서비스 아래 |
+| `brand` | `ReactNode` |  | 로고가 있는 서비스는 로고(<img> 높이 20), 없으면 서비스 이름 글자 — 글자는 16 · Bold 로 그린다 |
+| `groups` | `FooterTemplateGroup[]` |  | 링크 묶음 열 — 주면 링크 묶음형, 넓어도 4열까지 권장 |
+| `links` | `FooterTemplateLink[]` |  | 약관 · 고객센터 같은 한 줄 링크 |
+| `info` | `ReactNode[]` |  | 회사 정보 — 항목마다 세로선으로 나눈다. 예: ['(주)폴라리스오피스', '대표 OOO', '사업자등록번호 000-00-00000'] |
+| `copyright` | `ReactNode` |  | 저작권. 예: © Polaris Office Corp. |
+
 #### 템플릿이 함께 쓰는 타입
 
 `DetailTemplateSection`
@@ -2042,6 +2188,13 @@ export default function ContractsPage() {
 | `when` | `ReactNode` | 필수 |  |
 | `text` | `ReactNode` | 필수 |  |
 
+`FooterTemplateGroup`
+
+| 필드 | 타입 |  | 설명 |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | 필수 |  |
+| `links` | `FooterTemplateLink[]` | 필수 |  |
+
 `TemplateTab`
 
 | 필드 | 타입 |  | 설명 |
@@ -2086,14 +2239,14 @@ export default function ContractsPage() {
 
 ### Iconography
 
-아이콘 크기 4단과 각 단의 선 굵기·안쪽 여백·라이브 영역. 컴포넌트 안에서는 이 규격 중 하나를 고른다(Button 18/24, Menu 18 등).
+아이콘 크기 4단(16 · 20 · 24 · 32)과 각 단의 선 굵기·안쪽 여백·라이브 영역. 16 · 20 · 32 는 24 를 그대로 줄이거나 키운 것이고, 값은 도형 경계(선의 중심) 기준이다. 아이콘 이름은 소문자·숫자·하이픈만 쓰고 채움형은 끝에 -fill 을 붙인다.
 
 | 크기(px) | 선 굵기 | 안쪽 여백 | 라이브 영역 | 외부 패딩(터치 영역) |
 | --- | --- | --- | --- | --- |
-| 18 | 1 | 1/1/1/1 | 16×16 | 15/15/15/15 |
-| 24 | 1.5 | 2/2/2/2 | 20×20 | 12/12/12/12 |
-| 32 | 2 | 3/3/3/3 | 26×26 | 8/8/8/8 |
-| 40 | 2 | 4/4/4/4 | 32×32 | 4/4/4/4 |
+| 16 | 1 | 1.33 | 13.33×13.33 | 16 |
+| 20 | 1.25 | 1.67 | 16.67×16.67 | 14 |
+| 24 | 1.5 | 2 | 20×20 | 12 |
+| 32 | 2 | 2.67 | 26.67×26.67 | 8 |
 
 ### Logo
 

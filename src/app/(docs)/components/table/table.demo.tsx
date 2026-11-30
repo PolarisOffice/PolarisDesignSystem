@@ -201,7 +201,7 @@ export function ToolbarPreview() {
             <div style={{ width: 200 }}>
               <InputField size="sm" aria-label="이름 검색" placeholder="이름 검색" leftIcon={<SearchIcon />} />
             </div>
-            <Button variant="default" size={32} leftIcon={<FilterIcon size={18} />}>
+            <Button variant="default" size={32} leftIcon={<FilterIcon size={16} />}>
               필터
             </Button>
           </>

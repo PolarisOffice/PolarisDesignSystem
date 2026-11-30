@@ -23,7 +23,8 @@ const row: CSSProperties = {
   gap: 12,
   width: '100%',
   minHeight: 56,
-  padding: '12px 16px',
+  // 좌우 16. Card flush 안에서는 카드가 넘겨준 값(카드 안쪽 20)을 써서 카드 제목과 시작선이 맞는다
+  padding: '12px var(--pds-list-row-pad-x, 16px)',
   margin: 0,
   border: 'none',
   background: 'transparent',
@@ -36,7 +37,8 @@ const row: CSSProperties = {
 function Chevron() {
   return (
     <svg width={20} height={20} viewBox="0 0 24 24" fill="none" aria-hidden focusable="false" style={{ flexShrink: 0, color: color.labelAssistive }}>
-      <path d="m9 18 6-6-6-6" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+      {/* Figma Icon 세트 chevron-right 24 경로(2026-11-24 개정) — 20 으로 줄여 그린다 */}
+      <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

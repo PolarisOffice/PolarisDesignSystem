@@ -7,7 +7,8 @@ import type { SVGProps } from 'react';
  * PDS 아이콘 시스템 전체가 아니다 — 디자인의 아이콘 라이브러리를 받으면 그쪽으로
  * 대체한다. 크기·색은 부모를 따른다(`currentColor`, `1em`).
  *
- * Search·Close·Filter·Chevron 3종·Sort 3종의 경로는 Figma Icon 세트(1252:1667) 24px 경로.
+ * 모든 경로는 Figma Icon 세트(Icon 페이지 3811:4140) 24px 경로다 — 2026-11-24 다시 맞춤(올리비아 11/20 개정).
+ * 피그마 아이콘을 고치면 그 Type 의 Size=24 벡터 경로를 24 격자 좌표로 옮겨 온다.
  */
 type IconProps = SVGProps<SVGSVGElement> & { size?: number | string };
 
@@ -20,35 +21,7 @@ const base = (size: IconProps['size']) => ({
   focusable: 'false' as const,
 });
 
-export function DownloadIcon({ size, ...rest }: IconProps) {
-  return (
-    <svg {...base(size)} {...rest}>
-      <path
-        d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-export function UserIcon({ size, ...rest }: IconProps) {
-  return (
-    <svg {...base(size)} {...rest}>
-      <circle cx="12" cy="8" r="3.6" stroke="currentColor" strokeWidth="1.7" />
-      <path
-        d="M4.5 20a7.5 7.5 0 0 1 15 0"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-// 아래 아이콘들은 선 하나짜리라 획 속성을 묶어 쓴다. 굵기는 Figma 24px 기준 1.5.
+// 모든 아이콘의 획 속성 — Figma Icon 세트 24px 기준 굵기 1.5, 둥근 끝 · 모서리
 const stroke = {
   stroke: 'currentColor',
   strokeWidth: '1.5',
@@ -56,21 +29,39 @@ const stroke = {
   strokeLinejoin: 'round',
 } as const;
 
-export function SearchIcon({ size, ...rest }: IconProps) {
+export function DownloadIcon({ size, ...rest }: IconProps) {
   return (
     <svg {...base(size)} {...rest}>
-      <path d="M20 20L16.5847 16.5847M18.7404 11.3702C18.7404 15.4407 15.4407 18.7404 11.3702 18.7404C7.29976 18.7404 4 15.4407 4 11.3702C4 7.29976 7.29976 4 11.3702 4C15.4407 4 18.7404 7.29976 18.7404 11.3702Z" {...stroke} />
+      <path d="M12 16.645V3M5.793 10.839L12 16.645L18.207 10.839M21 21H3" {...stroke} />
     </svg>
   );
 }
 
-/** 날짜 선택기 입력칸 앞 아이콘 — Figma Icon 세트 calendar-days 모양(달력 + 날짜 점) */
+export function UserIcon({ size, ...rest }: IconProps) {
+  return (
+    <svg {...base(size)} {...rest}>
+      <circle cx="12" cy="12" r="10" {...stroke} />
+      <circle cx="12" cy="10" r="3" {...stroke} />
+      <path d="M7 20.662V19C7 18.47 7.211 17.961 7.586 17.586C7.961 17.211 8.47 17 9 17H15C15.53 17 16.039 17.211 16.414 17.586C16.789 17.961 17 18.47 17 19V20.662" {...stroke} />
+    </svg>
+  );
+}
+
+
+export function SearchIcon({ size, ...rest }: IconProps) {
+  return (
+    <svg {...base(size)} {...rest}>
+      <path d="M21 21L17.158 17.158M19.583 11.291C19.583 15.871 15.871 19.583 11.291 19.583C6.712 19.583 3 15.871 3 11.291C3 6.712 6.712 3 11.291 3C15.871 3 19.583 6.712 19.583 11.291Z" {...stroke} />
+    </svg>
+  );
+}
+
+/** 날짜 선택기 입력칸 앞 아이콘 — Figma Icon 세트 calendar-days(달력 + 날짜 점 6개) */
 export function CalendarIcon({ size, ...rest }: IconProps) {
   return (
     <svg {...base(size)} {...rest}>
-      <rect x="4" y="5.5" width="16" height="14.5" rx="2" {...stroke} />
-      <path d="M4 10H20M8.5 3.5V7M15.5 3.5V7" {...stroke} />
-      <path d="M8 13.5H8.01M12 13.5H12.01M16 13.5H16.01M8 17H8.01M12 17H12.01" {...stroke} strokeWidth="2" />
+      <rect x="3" y="3" width="18" height="18" rx="2" {...stroke} />
+      <path d="M8 2V5M16 2V5M3 9H21M8 13H8.01M12 13H12.01M16 13H16.01M8 17H8.01M12 17H12.01M16 17H16.01" {...stroke} />
     </svg>
   );
 }
@@ -111,7 +102,7 @@ export function ChevronDownIcon({ size, ...rest }: IconProps) {
 export function FilterIcon({ size, ...rest }: IconProps) {
   return (
     <svg {...base(size)} {...rest}>
-      <path d="M10.4006 18.4145C10.4005 18.5618 10.4419 18.7062 10.52 18.8315C10.5982 18.9568 10.71 19.058 10.843 19.1239L12.4433 19.9164C12.5653 19.9768 12.7008 20.0053 12.8371 19.9992C12.9734 19.9931 13.1058 19.9526 13.2218 19.8815C13.3378 19.8104 13.4335 19.7111 13.4999 19.5931C13.5663 19.4751 13.6011 19.3422 13.601 19.2071V12.7181C13.6012 12.3252 13.7486 11.9465 14.0147 11.6552L19.7939 5.32356C19.8974 5.20987 19.9656 5.0689 19.99 4.91768C20.0144 4.76646 19.994 4.61148 19.9314 4.47147C19.8688 4.33146 19.7665 4.21242 19.637 4.12875C19.5076 4.04508 19.3564 4.00036 19.2018 4H4.79982C4.64508 4.00006 4.49369 4.04455 4.36396 4.1281C4.23424 4.21166 4.13175 4.33068 4.06892 4.47075C4.0061 4.61082 3.98562 4.76593 4.00997 4.91729C4.03433 5.06865 4.10247 5.20977 4.20614 5.32356L9.98693 11.6552C10.253 11.9465 10.4004 12.3252 10.4006 12.7181V18.4145Z" {...stroke} />
+      <path d="M10 20C10 20.186 10.051 20.368 10.149 20.526C10.247 20.684 10.386 20.812 10.553 20.895L12.553 21.895C12.705 21.971 12.875 22.007 13.045 21.999C13.215 21.992 13.381 21.941 13.526 21.851C13.671 21.761 13.79 21.636 13.873 21.487C13.956 21.338 14 21.17 14 21V14C14 13.504 14.184 13.027 14.517 12.659L21.74 4.67C21.869 4.527 21.954 4.349 21.985 4.158C22.015 3.967 21.99 3.772 21.912 3.595C21.833 3.418 21.705 3.268 21.544 3.162C21.382 3.057 21.193 3 21 3H3C2.806 3 2.617 3.056 2.455 3.162C2.293 3.267 2.165 3.417 2.086 3.594C2.008 3.771 1.982 3.966 2.012 4.157C2.043 4.348 2.128 4.526 2.258 4.67L9.483 12.659C9.815 13.027 9.999 13.504 10 14V20Z" {...stroke} />
     </svg>
   );
 }
@@ -147,18 +138,18 @@ export function SortDescIcon({ size, ...rest }: IconProps) {
 export function MenuIcon({ size, ...rest }: IconProps) {
   return (
     <svg {...base(size)} {...rest}>
-      <path d="M4 6h16M4 12h16M4 18h16" {...stroke} />
+      <path d="M4 5H20M4 12H20M4 19H20" {...stroke} />
     </svg>
   );
 }
 
-/** 더보기(⋯) — Card 오른쪽 위 동작 등. Figma Icon 세트 ellipsis 24 모양(지름 4 점 셋, 가운데 12) */
+/** 더보기(⋯) — Card 오른쪽 위 동작 등. Figma Icon 세트 ellipsis 24(반지름 1 점 셋 + 획 1.5, 가운데 5 · 12 · 19) */
 export function MoreIcon({ size, ...rest }: IconProps) {
   return (
     <svg {...base(size)} {...rest}>
-      <circle cx="5.33" cy="12" r="2" fill="currentColor" />
-      <circle cx="12" cy="12" r="2" fill="currentColor" />
-      <circle cx="18.67" cy="12" r="2" fill="currentColor" />
+      <circle cx="5" cy="12" r="1" fill="currentColor" {...stroke} />
+      <circle cx="12" cy="12" r="1" fill="currentColor" {...stroke} />
+      <circle cx="19" cy="12" r="1" fill="currentColor" {...stroke} />
     </svg>
   );
 }

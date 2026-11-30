@@ -129,6 +129,7 @@ export default function CheckboxDesign() {
                     checked={item.checked ?? false}
                     indeterminate={item.indeterminate}
                     disabled={item.disabled}
+                    description={item.description}
                   />
                 ))}
               </div>

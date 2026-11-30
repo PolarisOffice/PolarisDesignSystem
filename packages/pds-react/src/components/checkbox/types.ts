@@ -31,5 +31,10 @@ export interface CheckboxProps {
   variant?: CheckboxVariant;
   /** 옆에 붙는 설명. 클릭 영역에 포함된다 */
   label?: ReactNode;
+  /**
+   * label 아래 한 줄 설명(Body3, label-assistive). 클릭 영역에 포함된다 — Toggle 의 description 과 같은 배치.
+   * 폼 안 켜고 끄기에 무엇이 달라지는지 짧게 적는다. 길면 한 줄로 줄이고 나머지는 도움말로 뺀다
+   */
+  description?: ReactNode;
   className?: string;
 }

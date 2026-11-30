@@ -4,6 +4,7 @@ import { Children, cloneElement, isValidElement, useState } from 'react';
 
 import { color, font, motion } from '../../tokens.js';
 import { withSupported } from '../../supported.js';
+import { joinIds, useFormFieldControl } from '../form-field/context.js';
 
 import type { RadioGroupProps, RadioProps } from './types.js';
 
@@ -125,6 +126,7 @@ export const Radio = withSupported(RadioBase, {
  * 둘 다 선택되는 사고가 난다.
  *
  * 제어(value)·비제어(defaultValue) 둘 다 받는다.
+ * FormField 안이면 제목(aria-labelledby)·도움말·필수·오류를 컨텍스트로 받는다(자기 aria prop 이 있으면 그게 이긴다).
  */
 export function RadioGroup({
   children,
@@ -137,7 +139,11 @@ export function RadioGroup({
   disabled = false,
   inline = false,
   className,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
+  'aria-describedby': ariaDescribedBy,
 }: RadioGroupProps) {
+  const formField = useFormFieldControl();
   const [inner, setInner] = useState(defaultValue);
   const current = value !== undefined ? value : inner;
 
@@ -145,6 +151,12 @@ export function RadioGroup({
     <div
       className={className}
       role="radiogroup"
+      id={formField?.id}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy ?? (ariaLabel ? undefined : formField?.labelId)}
+      aria-describedby={joinIds(ariaDescribedBy, formField?.describedBy)}
+      aria-required={formField?.required || undefined}
+      aria-invalid={formField?.invalid || undefined}
       style={{ display: 'flex', flexDirection: inline ? 'row' : 'column', gap: inline ? 16 : 4 }}
     >
       {Children.map(children, (child) => {

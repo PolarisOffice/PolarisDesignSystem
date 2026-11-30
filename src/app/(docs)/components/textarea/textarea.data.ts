@@ -10,7 +10,7 @@ export const TEXTAREA_STATES = [
   { title: '기본', desc: '옅은 회색 테두리' },
   { title: '입력 중', desc: '누르면 테두리가 강조색으로 바뀌어요' },
   { title: '오류', desc: '테두리만 오류색으로 바뀌어요. 문구는 Form Field 가 보여 줘요' },
-  { title: '비활성', desc: '면이 회색으로 바뀌고 글자가 흐려져요' },
+  { title: '비활성', desc: '면이 회색으로 바뀌고 입력한 글자 · 안내 문구 · 글자 수가 흐려져요' },
 ] as const;
 
 export const TEXTAREA_SPEC = [
@@ -19,6 +19,7 @@ export const TEXTAREA_SPEC = [
   { prop: 'border-radius', value: '8px', desc: '--radius-sm (InputField 와 같음)' },
   { prop: 'border', value: '1px solid --color-line-neutral', desc: '포커스 --color-accent-normal · 오류 --color-state-error' },
   { prop: 'background (disabled)', value: '--color-fill-neutral', desc: '' },
+  { prop: 'text (disabled)', value: 'opacity 0.4', desc: '입력한 글자 · 안내 문구 · 글자 수에 함께 적용' },
   { prop: 'font', value: '14px / 1.5', desc: '--typography-body2' },
   { prop: 'counter', value: '12px · --color-label-assistive', desc: '오른쪽 아래' },
 ] as const;

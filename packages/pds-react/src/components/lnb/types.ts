@@ -11,7 +11,7 @@ export type LnbVariant = 'text' | 'icon';
 
 export interface LnbItem {
   label: ReactNode;
-  /** variant="icon" 에서 쓴다. 18 칸에 그려진다(currentColor) — Icon 은 size={18} */
+  /** variant="icon" 에서 쓴다. 16 칸에 그려진다(currentColor) — Icon 은 size={16} */
   icon?: ReactNode;
   href?: string;
   onClick?: MouseEventHandler<HTMLElement>;

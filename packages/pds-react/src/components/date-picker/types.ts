@@ -42,13 +42,13 @@ export type CalendarProps = CalendarSingleProps | CalendarRangeProps;
 interface DatePickerCommon {
   /** 입력칸 높이 — InputField 와 같은 5단계. 기본은 label 이 있으면 'xl', 없으면 'md'(40 — 2.0. 1.x 는 'lg') */
   size?: InputFieldSize;
-  /** 입력칸 제목. xl 밖에서는 그리지 않고 접근성 이름으로 옮긴다(InputField 와 같음) */
+  /** 입력칸 제목. xl 밖에서는 그리지 않고 접근성 이름으로 옮긴다(InputField 와 같음). FormField 안에서는 쓰지 않는다 — 제목은 FormField 가 그린다 */
   label?: ReactNode;
   /** 오류 문구. 주지 않아도 형식이 틀리게 치면 컴포넌트가 직접 띄운다 */
   error?: ReactNode;
   placeholder?: string;
   disabled?: boolean;
-  /** 입력칸 너비. 기본 날짜 하나 200px · 기간 280px */
+  /** 입력칸 너비. 기본 날짜 하나 200px · 기간 280px, FormField 안에서는 100%(폭은 폼 레이아웃이 정한다) */
   width?: number | string;
   today?: Date;
   id?: string;

@@ -63,6 +63,22 @@ ${CHECKBOX_SIZES.map((t) => `<Checkbox size="${t.size}" checked />`).join('\n')}
     ),
   },
   {
+    id: 'description',
+    title: '설명 한 줄',
+    desc: 'label 아래에 description 으로 한 줄 설명을 붙여요. 설명까지 눌리고, 박스는 레이블 줄에 맞춰요. 폼 안 켜고 끄기에 무엇이 달라지는지 적을 때 써요.',
+    previewName: 'Checkbox',
+    code: `${IMPORT}
+
+<Checkbox label="충전기 · 케이스도 함께 빌려요" description="재고가 있을 때만 같이 드려요." checked />
+<Checkbox label="회사 밖에서 써요" description="보안 프로그램을 설치한 뒤 드려요." />`,
+    preview: (
+      <DemoCol align="left">
+        <Checkbox label="충전기 · 케이스도 함께 빌려요" description="재고가 있을 때만 같이 드려요." defaultChecked />
+        <Checkbox label="회사 밖에서 써요" description="보안 프로그램을 설치한 뒤 드려요." />
+      </DemoCol>
+    ),
+  },
+  {
     id: 'group',
     title: 'Checkbox 그룹',
     desc: '「전체 선택」이 하위 항목을 제어하고, 일부만 선택되면 부분 선택 상태가 돼요.',

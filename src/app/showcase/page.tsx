@@ -5,6 +5,7 @@ import { useState } from 'react';
 import {
   ActionBar,
   Badge,
+  PillBadge,
   ListRow,
   Gnb,
   Lnb,
@@ -235,6 +236,33 @@ export default function Showcase() {
           <div data-showcase="badge" style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <Badge>Text</Badge>
             <Badge size="sm">Text</Badge>
+          </div>
+        </Row>
+        <Row label="tone">
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+            <Badge tone="neutral" size="sm">현재</Badge>
+            <Badge tone="red" size="sm">New</Badge>
+            <Badge tone="blue" size="sm">Update</Badge>
+            <Badge tone="green" size="sm">완료</Badge>
+            <Badge tone="orange" size="sm">점검 중</Badge>
+            <Badge tone="purple" size="sm">베타</Badge>
+            <Badge tone="red" size="xs">N</Badge>
+            <Badge tone="blue" size="xs">U</Badge>
+          </div>
+        </Row>
+        <Row label="pill">
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+            <PillBadge size="lg">New</PillBadge>
+            <PillBadge>New</PillBadge>
+            <PillBadge size="sm">New</PillBadge>
+            <PillBadge tone="blue">Update</PillBadge>
+            <PillBadge tone="green">완료</PillBadge>
+            <PillBadge tone="orange">점검</PillBadge>
+            <PillBadge tone="purple">AI</PillBadge>
+            <PillBadge tone="neutral">종료</PillBadge>
+            <PillBadge size="xs">N</PillBadge>
+            <PillBadge size="xs" tone="blue">3</PillBadge>
+            <PillBadge size="xs" tone="neutral">12</PillBadge>
           </div>
         </Row>
         <Row label="credit">

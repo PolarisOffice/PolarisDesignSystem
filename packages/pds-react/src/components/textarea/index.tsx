@@ -18,6 +18,9 @@ import type { TextareaProps } from './types.js';
  */
 const MIN_HEIGHT = 128;
 
+/** 비활성 글자 투명도 — 입력한 글자 · 안내 문구 · 글자 수가 함께 흐려진다 */
+const DISABLED_TEXT_OPACITY = 0.4;
+
 const valueStyle: CSSProperties = {
   flex: '1 0 auto',
   width: '100%',
@@ -118,7 +121,9 @@ const TextareaBase = forwardRef<HTMLTextAreaElement, TextareaProps>(function Tex
         onFocus={(e) => { setFocused(true); onFocus?.(e); }}
         onBlur={(e) => { setFocused(false); onBlur?.(e); }}
         onChange={(e) => { if (value === undefined) setInnerLength(e.currentTarget.value.length); onChange?.(e); }}
-        style={{ ...valueStyle, ...(disabled ? { color: color.labelAssistive, cursor: 'not-allowed' } : null) }}
+        // 비활성은 입력한 글자와 안내 문구(placeholder)를 함께 흐리게 — 인라인 스타일로는 ::placeholder 색을 못 바꿔
+        // 글자색만 바꾸면 안내 문구가 활성 때와 같아 보였다(2026-11-16 피드백). 투명도로 둘 다 낮춘다
+        style={{ ...valueStyle, ...(disabled ? { opacity: DISABLED_TEXT_OPACITY, cursor: 'not-allowed' } : null) }}
         {...rest}
       />
       {counter && (
@@ -130,6 +135,7 @@ const TextareaBase = forwardRef<HTMLTextAreaElement, TextareaProps>(function Tex
             lineHeight: font.caption1LineHeight,
             color: color.labelAssistive,
             fontVariantNumeric: 'tabular-nums',
+            ...(disabled ? { opacity: DISABLED_TEXT_OPACITY } : null),
           }}
         >
           {length.toLocaleString()} / {maxLength.toLocaleString()}

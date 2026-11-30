@@ -21,7 +21,8 @@ import type { InputFieldProps, InputFieldSize } from './types.js';
  *
  * 값의 출처: 치수·색은 디자인이 정본이다.
  */
-const ICON = 18;
+/** 오류 아이콘 자리 — 아이콘 14 를 Caption1 12 한 줄 높이(약 16)에 맞춘다(2026-11-16 — 도움말과 같은 크기로) */
+const ERROR_ICON_BOX = { width: 14, height: 16 };
 const REVEAL = 24;
 const GAP = 4;
 
@@ -35,9 +36,9 @@ const SIZES: Record<
   InputFieldSize,
   { height: number; padX: number; iconGap: number; icon: number; font: string; clear: number; clearGlyph: number }
 > = {
-  xl: { height: 52, padX: 16, iconGap: GAP, icon: 18, font: font.body2Size, clear: 24, clearGlyph: 16 },
-  lg: { height: 48, padX: 16, iconGap: 8, icon: 18, font: font.body2Size, clear: 24, clearGlyph: 16 },
-  md: { height: 40, padX: 12, iconGap: 8, icon: 18, font: font.body2Size, clear: 24, clearGlyph: 16 },
+  xl: { height: 52, padX: 16, iconGap: GAP, icon: 16, font: font.body2Size, clear: 24, clearGlyph: 16 },
+  lg: { height: 48, padX: 16, iconGap: 8, icon: 16, font: font.body2Size, clear: 24, clearGlyph: 16 },
+  md: { height: 40, padX: 12, iconGap: 8, icon: 16, font: font.body2Size, clear: 24, clearGlyph: 16 },
   sm: { height: 32, padX: 10, iconGap: 6, icon: 16, font: font.body2Size, clear: 20, clearGlyph: 14 },
   xs: { height: 28, padX: 8, iconGap: 6, icon: 16, font: font.body3Size, clear: 20, clearGlyph: 14 },
 };
@@ -225,6 +226,12 @@ const InputBase = forwardRef<HTMLInputElement, InputFieldProps>(function Input(
     if (clearable && !canClear)
       console.warn('[pds] InputField: 제어형(value)에서 clearable 을 쓰려면 onClear 로 value 를 비워 주세요 — 지우기 버튼을 숨겼습니다.');
   }, [clearable, showReveal, canClear]);
+  // 날짜는 DatePicker 로(2.1.0) — 타입으로 막으면 기존 앱 빌드가 깨져 개발 중 안내만 한다
+  useEffect(() => {
+    if (process.env.NODE_ENV === 'production') return;
+    if (type === 'date' || type === 'month' || type === 'week' || type === 'datetime-local')
+      console.warn(`[pds] InputField: type="${type}" 대신 DatePicker 를 쓰세요 — 날짜는 DatePicker, 기간은 DatePicker mode="range" 하나로 받습니다.`);
+  }, [type]);
   const showClear = clearable && canClear && !showReveal && filled && !disabled && !rest.readOnly;
 
   const clear = () => {
@@ -347,8 +354,8 @@ const InputBase = forwardRef<HTMLInputElement, InputFieldProps>(function Input(
 
       {error && (
         <span id={errorId} role="alert" style={{ display: 'flex', alignItems: 'flex-start', gap: GAP }}>
-          <span aria-hidden style={{ display: 'flex', alignItems: 'center', width: ICON, height: ICON, flexShrink: 0 }}>
-            <svg width="16" height="16" viewBox="0 0 16 16" focusable="false">
+          <span aria-hidden style={{ display: 'flex', alignItems: 'center', ...ERROR_ICON_BOX, flexShrink: 0 }}>
+            <svg width="14" height="14" viewBox="0 0 16 16" focusable="false">
               <circle cx="8" cy="8" r="8" fill={color.stateError} />
               <path d="M8 4.2V8.9" stroke={color.staticWhite} strokeWidth="1.6" strokeLinecap="round" />
               <circle cx="8" cy="11.4" r="0.95" fill={color.staticWhite} />
@@ -357,9 +364,9 @@ const InputBase = forwardRef<HTMLInputElement, InputFieldProps>(function Input(
           <span
             style={{
               fontFamily: font.family,
-              fontSize: font.body3Size,
+              fontSize: font.caption1Size,
               fontWeight: 400,
-              lineHeight: 1.5,
+              lineHeight: font.caption1LineHeight,
               color: color.stateError,
             }}
           >

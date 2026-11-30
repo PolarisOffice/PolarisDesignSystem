@@ -34,4 +34,5 @@ function NewBadgeBase({ size = 'sm', className, style }: NewBadgeProps) {
   return <span className={className} style={s}>New</span>;
 }
 
+/** @deprecated 2.1.0 — PillBadge(알약 · xs 동그라미)를 쓰세요. 동작은 그대로 */
 export const NewBadge = withSupported(NewBadgeBase, { size: ['sm', 'md', 'lg'], acceptsChildren: false });

@@ -1,5 +1,72 @@
-/* 위계 3층(2026-09-18): 버전 H2(24/700) › 메타·눈썹(12 흐림) › 항목(14 본문).
-   종전엔 날짜·라벨·항목·패치 요약이 전부 14px 이라 층이 안 나뉘었다 */
+/* 위계 4층(2026-11-10): 큰 버전 H2(왼쪽 기둥) › 버전 H3 › 메타·눈썹(12 흐림) › 항목(14 본문).
+   종전(2026-09-18)엔 버전이 H2 로 한 줄에 나란했다 */
+
+/* 큰 버전 묶음 — 왼쪽 기둥 + 오른쪽 버전들. 묶음 사이는 위 선 하나 */
+.major {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--spacing-xl);
+  /* 큰 버전 사이는 버전 사이(64)보다 넓게 — 선 위 64 + 선 아래 48 */
+  padding-top: var(--spacing-3xl);
+  margin-top: var(--spacing-4xl);
+  border-top: 1px solid var(--color-line-neutral);
+}
+
+.major:first-of-type {
+  margin-top: var(--spacing-xl);
+}
+
+/* 기둥은 스크롤해도 헤더 아래에 붙는다 — 그 큰 버전의 버전들이 끝나면 같이 올라간다 */
+.rail {
+  position: sticky;
+  top: calc(var(--kit-header-h, 62px) + var(--spacing-lg));
+  align-self: start;
+}
+
+.rail h2 {
+  margin: 0;
+}
+
+.range {
+  margin: var(--spacing-3xs) 0 0;
+  white-space: nowrap;
+  font-size: var(--font-size-xxs);
+  color: var(--color-label-assistive);
+}
+
+/* 버전 사이 — 첫 버전은 위 여백 없이 기둥과 같은 줄에서 시작 */
+.version + .version,
+.patches + .version {
+  margin-top: var(--spacing-4xl);
+}
+
+/* 패치 묶음은 자기 버전 바로 아래 — 버전 사이 간격보다 가깝게 */
+.version + .patches {
+  margin: var(--spacing-md) 0 0;
+}
+
+.version h3 {
+  margin-top: 0;
+}
+
+/* 좁은 화면 — 기둥이 위로 올라가 큰 버전 제목이 된다(붙어 따라오지 않음) */
+@media (max-width: 768px) {
+  .major {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-md);
+  }
+
+  .rail {
+    position: static;
+    display: flex;
+    align-items: baseline;
+    gap: var(--spacing-xs);
+  }
+
+  .range {
+    margin: 0;
+  }
+}
 
 /* 제목에 딸린 메타 — 문단 여백 없이 H2 바로 아래 */
 .meta {

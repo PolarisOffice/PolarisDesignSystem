@@ -5,7 +5,7 @@ import AnatomyFigure from '@/components/docs/AnatomyFigure';
 import { Radio } from '@polarisoffice/pds-react';
 import { CaseList, CaseBlock } from '@/components/docs/CaseList';
 import { DemoCol, DemoRow, DemoSurface } from '@/components/docs/Demo';
-import { RADIO_ANATOMY, RADIO_CASES, RADIO_GUIDELINES, RADIO_SIZES, RADIO_SPEC } from './radio.data';
+import { RADIO_ANATOMY, RADIO_CASES, RADIO_GUIDELINES, RADIO_SIZES, RADIO_SPEC, RADIO_VS_SEGMENT } from './radio.data';
 import s from './radio.module.css';
 
 const SPEC_COLUMNS = [
@@ -78,6 +78,16 @@ export default function RadioDesign() {
       <ul>
         {RADIO_GUIDELINES.map((g, i) => (
           <li key={i}>{g}</li>
+        ))}
+      </ul>
+
+      <H3>Radio 와 Segment 고르기</H3>
+      <p>폼에서 값 하나를 고를 때는 둘 다 쓸 수 있어요. 읽고 골라야 하면 라디오, 이름이 짧고 바로 통하면 세그먼트예요.</p>
+      <ul>
+        {RADIO_VS_SEGMENT.map((r) => (
+          <li key={r.title}>
+            <strong>{r.title}</strong>: {r.desc}
+          </li>
         ))}
       </ul>
     </>

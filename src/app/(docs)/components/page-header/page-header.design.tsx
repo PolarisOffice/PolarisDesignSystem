@@ -25,7 +25,7 @@ export default function PageHeaderDesign() {
           style={{ width: 560 }}
           title="사용자 관리"
           description="회사 구성원의 권한과 사용량을 관리해요."
-          moreActions={[{ label: '내보내기', icon: <DownloadIcon size={18} /> }]}
+          moreActions={[{ label: '내보내기', icon: <DownloadIcon size={16} /> }]}
           actions={<Button>구성원 추가</Button>}
         />
       </AnatomyFigure>
@@ -39,7 +39,7 @@ export default function PageHeaderDesign() {
           <PageHeader
             title="사용자 관리"
             description="회사 구성원의 권한과 사용량을 관리해요."
-            moreActions={[{ label: '내보내기', icon: <DownloadIcon size={18} /> }]}
+            moreActions={[{ label: '내보내기', icon: <DownloadIcon size={16} /> }]}
             actions={<Button>구성원 추가</Button>}
           />
           <PageHeader level="section" title="최근 활동" description="지난 7일 동안의 변경 내역이에요." actions={<Button variant="default">전체 보기</Button>} />

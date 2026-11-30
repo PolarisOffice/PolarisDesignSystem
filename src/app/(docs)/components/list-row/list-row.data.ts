@@ -16,7 +16,7 @@ export const LIST_ROW_TRAILING = [
 
 export const LIST_ROW_SPEC = [
   { prop: 'min-height', value: '56px', desc: '설명이 있으면 72px 안팎' },
-  { prop: 'padding', value: '12px 16px', desc: '' },
+  { prop: 'padding', value: '12px 16px', desc: 'Card flush 안에서는 좌우 20 — 카드 제목과 같은 선에서 시작해요' },
   { prop: 'gap', value: '12px', desc: '아이콘 · 글자 · 오른쪽 사이' },
   { prop: 'title', value: '14px · 500 · --color-label-normal', desc: '--typography-body2' },
   { prop: 'description', value: '13px · --color-label-alternative', desc: '--typography-body3' },

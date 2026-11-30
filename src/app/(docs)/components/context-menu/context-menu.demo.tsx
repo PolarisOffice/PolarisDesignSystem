@@ -99,9 +99,9 @@ export function ScrollDemo() {
 }
 
 const RICH = [
-  { icon: <SearchIcon size={18} />, label: '문서 찾기', description: '제목과 내용으로 찾아요.' },
-  { icon: <DownloadIcon size={18} />, label: 'PDF로 내려받기', description: '지금 문서를 PDF로 저장해요.' },
-  { icon: <CalendarIcon size={18} />, label: '일정 만들기', description: '문서 내용으로 일정을 잡아요.' },
+  { icon: <SearchIcon size={16} />, label: '문서 찾기', description: '제목과 내용으로 찾아요.' },
+  { icon: <DownloadIcon size={16} />, label: 'PDF로 내려받기', description: '지금 문서를 PDF로 저장해요.' },
+  { icon: <CalendarIcon size={16} />, label: '일정 만들기', description: '문서 내용으로 일정을 잡아요.' },
 ];
 
 /** 설명 항목(2026-10-29) — 기능을 고르는 메뉴. 폭 320 은 권장 폭 280~360 안 */

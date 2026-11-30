@@ -57,26 +57,37 @@ export const DATE_PICKER_USAGE = {
     '기간을 고르는 화면에는 자주 쓰는 기간을 빠른 선택으로 둬요',
     '입력칸에 날짜 형식을 미리 보여 줘요(YYYY.MM.DD)',
     '같은 화면에서는 입력칸 크기를 다른 입력과 맞춰요',
+    '폼에서는 Form Field 로 감싸요. 제목은 Form Field 가 그리고, 칸은 폼 크기(40 · 모바일 48)로 칸 폭을 채워요',
+    '일정 잡기처럼 앞으로의 기간을 고르는 화면은 빠른 선택을 앞으로 1주 · 2주처럼 바꿔요',
   ],
   dont: [
     '생년월일처럼 먼 날짜를 고르는 데 달력만 두지 않아요(직접 입력을 안내해요)',
-    '시작일과 종료일을 날짜 선택기 두 개로 나누지 않아요(기간 모드 하나로)',
+    '시작일과 종료일을 날짜 선택기 두 개나 날짜 입력칸 두 개로 나누지 않아요(기간 모드 하나로)',
+    '날짜를 일반 입력칸(브라우저 날짜 입력)으로 받지 않아요',
     '시간까지 고르는 데 쓰지 않아요',
   ],
 } as const;
+
+/** Code 탭 Implementation Notes — prop 이름이 드는 규칙. string[] 라 pds.md 가이드라인으로도 실린다 */
+export const DATE_PICKER_CODE_RULES = [
+  '날짜는 InputField type="date" 대신 DatePicker 를 써요. 기간은 시작일·종료일 칸 두 개가 아니라 mode="range" 하나로 받아요.',
+  'FormField 로 감싸면 제목 · helper · error · required 가 연결돼요. 그때 DatePicker 에 label 을 주지 않아요 — label 은 FormField 밖 로그인형(xl 52) 화면용이에요.',
+  'FormField 안에서는 size 를 안 적으면 데스크톱 md(40) · 767px 이하 lg(48)이고, 폭은 칸을 채워요(100%). 기간 칸은 두 칸 그리드의 한 칸처럼 폼 레이아웃으로 폭을 정해요.',
+  '기본 빠른 선택(오늘 · 지난 7일 · 지난 30일 · 이번 달)은 지난 기간 조회용이에요. 앞으로의 기간을 고르는 화면은 presets 를 앞으로 1주 · 2주처럼 바꿔요.',
+] as const;
 
 /* ── Code 탭 Specification ─────────────────────────────── */
 
 export const DATE_PICKER_SIZE_SPEC = [
   { prop: '입력칸', value: 'Input Field 와 같음 (xl 52 · lg 48 · md 40 · sm 32 · xs 28)' },
-  { prop: '입력칸 너비 (기본)', value: '날짜 하나 200px · 기간 280px' },
+  { prop: '입력칸 너비 (기본)', value: '날짜 하나 200px · 기간 280px. Form Field 안에서는 100%(폼 레이아웃이 정한다)' },
   { prop: '입력칸 ↔ 패널', value: '4px' },
   { prop: '패널 border-radius', value: '12px (radius-md)' },
   { prop: '달력 padding', value: '16px' },
   { prop: '하루 칸', value: '32×32px · border-radius 8px' },
   { prop: '주 사이', value: '4px' },
   { prop: '요일 줄 높이', value: '24px' },
-  { prop: '이전·다음 달 버튼', value: '28×28px (화살표 18)' },
+  { prop: '이전·다음 달 버튼', value: '28×28px (화살표 16)' },
   { prop: '빠른 선택 한 줄', value: '104×32px · padding 0 10px' },
   { prop: '빠른 선택 칸 padding · gap', value: '8px · 2px' },
 ] as const;

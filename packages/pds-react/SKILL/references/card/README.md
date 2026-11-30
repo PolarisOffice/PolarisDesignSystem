@@ -42,11 +42,11 @@
 
 **가이드라인**
 
-- 제목 옆 배지는 badge 에 StatusBadge 나 Badge 하나를 넘겨요. New 는 isNew 를 켜요(미디어가 있으면 오른쪽 위, 없으면 제목 옆에 NewBadge 가 붙어요).
-- action 에는 IconButton size={28} 에 MoreIcon size={18}, 또는 Button size={24} 하나를 넘겨요.
+- 제목 옆 배지는 badge 에 StatusBadge 나 Badge 하나를 넘겨요. New 는 isNew 를 켜요(미디어가 있으면 오른쪽 위, 없으면 제목 옆에 빨강 N 동그라미(PillBadge xs)가 붙어요).
+- action 에는 IconButton size={28} 에 MoreIcon, 또는 Button size={24} 하나를 넘겨요.
 - 카드 전체가 눌리는 카드(onClick · href · selected)에는 action 과 footer 버튼을 두지 않아요. 버튼 안에 버튼이 생겨요.
 - 고르는 카드는 selected 와 onClick 을 함께 줘요. aria-pressed 가 붙고, 체크 자리는 media 유무로 정해져요.
-- 목록 · 표는 flush 로 꽉 채우고, 안의 ListRow 에 style={{ paddingInline: 20 }} 을 줘서 제목과 줄을 맞춰요.
+- 목록 · 표는 flush 로 꽉 채워요. 안의 ListRow 는 카드 제목과 같은 선(안쪽 20)에서 시작해요 — 여백을 따로 주지 않아요.
 - 숫자 타일처럼 title 을 주지 않으면 머리 영역 없이 내용만 그려요.
 - footer 에는 왼쪽 정보 글자와 오른쪽 Button size={32} 하나를 넘겨요. 양끝으로 놓여요.
 - 여러 장은 CSS grid 로 나란히 놓고 gap 은 16(--spacing-sm)으로 맞춰요. 카드 묶음과 다른 블록 사이는 Stack gap="lg"(24)예요.
@@ -62,6 +62,6 @@ import { Button, Card, IconButton, ListRow, MoreIcon, ProgressBar, StatusBadge }
   isNew
   title="하반기 사업 계획.pptx"
   description="김하늘 · 10분 전"
-  action={<IconButton size={28} icon={<MoreIcon size={18} />} aria-label="더보기" onClick={openMenu} />}
+  action={<IconButton size={28} icon={<MoreIcon />} aria-label="더보기" onClick={openMenu} />}
 />
 ```

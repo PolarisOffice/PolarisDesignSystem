@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 /**
  * pill — 캡슐형(필터 태그, 개수 배지 지원)
  * filled — 흰 틀 안에서 선택 항목을 accent 로 채운다(주요 뷰 전환)
- * outlined — 회색 트랙 안에서 선택 항목이 흰 배경 + 그림자(서브 컨트롤 · 설정 값)
+ * outlined — 회색 트랙 안에서 선택 항목이 흰 배경 + 그림자(폼·설정에서 값 하나 고르기). 피그마 이름은 Secondary
  */
 export type SegmentVariant = 'pill' | 'filled' | 'outlined';
 
@@ -22,7 +22,7 @@ export interface SegmentItem {
   label: ReactNode;
   /** pill 전용 개수 배지 */
   count?: ReactNode;
-  /** 좌측 아이콘 */
+  /** 좌측 아이콘(선택 — 기본 없음). filled · outlined 에서만 보이고 lg 24 · md · sm 16 칸에 그려진다 */
   icon?: ReactNode;
   disabled?: boolean;
 }
@@ -34,11 +34,16 @@ export interface SegmentControlProps {
   /** 비제어 모드의 초기 선택 */
   defaultValue?: string;
   onChange?: (value: string) => void;
-  /** @default 'pill' */
+  /** 기본은 FormField 안이면 'outlined'(피그마 Secondary — 폼 값 고르기), 밖이면 'pill'(카테고리 고르기) */
   variant?: SegmentVariant;
   /** @default 'hug' */
   layout?: SegmentLayout;
-  /** @default 'md' */
+  /** 기본 'md'(40), 767px 이하는 'lg'(48) — Button·InputField·Select 와 같다 */
   size?: SegmentSize;
   className?: string;
+  /** 접근성 이름. FormField 안이면 제목이 이름이 되니 따로 주지 않는다 */
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
+  /** 설명 id. FormField 안이면 도움말·오류 id 가 뒤에 붙는다 */
+  'aria-describedby'?: string;
 }

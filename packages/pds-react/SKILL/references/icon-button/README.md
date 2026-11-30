@@ -6,4 +6,42 @@
 - import: `import { IconButton } from '@/components/pds';`
 - 타입: `IconButtonProps`, `IconButtonSize`, `IconButtonVariant` — prop 이름·허용값은 `src/components/icon-button/types.ts` 가 정본이다. 여기 없는 prop 은 쓰지 않는다.
 
-문서 사이트에 별도 절이 없는 컴포넌트다. 용도·prop 은 `src/components/icon-button/` 의 타입·주석을 따른다(예제는 아직 없다).
+**Icon Button**
+
+레이블 없이 아이콘만 있는 버튼
+
+## 사용 규칙
+
+- **Base** — 레이블이 없으니 aria-label 을 꼭 주고, 같은 문구의 Tooltip 으로 감싸요.
+- **Variant** — ghost(기본)는 평소 면이 없고, filled 는 회색 면이 늘 있어요. 툴바처럼 버튼임을 보여야 할 때 filled 예요.
+- **Size** — 40 · 32 · 28 세 단계. 아이콘 크기는 버튼이 정해요 — 40 에 24 · 32 에 20 · 28 에 16.
+- **툴바** — 여러 개를 나란히 둘 때는 같은 크기 · 같은 변형으로 맞추고 사이를 4 로 둬요.
+- **Disabled** — 지금 누를 수 없을 때. 40% 로 흐려지고 마우스를 올려도 면이 깔리지 않아요.
+
+**변형별 용도**
+
+- **Ghost** — 평소 면이 없고 마우스를 올리면 회색 면이 깔려요. 기본이에요. GNB · 카드 · 목록처럼 버튼이 여럿 놓이는 자리에 써요.
+- **Filled** — 회색 면이 늘 있어요. 툴바처럼 버튼임을 바로 보여야 할 때 써요.
+
+**구성**
+
+- **화면 맨 위 도구** — GNB 오른쪽 검색 · 내 정보처럼 자주 쓰는 도구를 32 Ghost 로 나란히 둬요.
+- **툴바** — 표 위 내려받기 · 거르기처럼 버튼임을 늘 보여야 하는 자리는 Filled 로 둬요.
+- **카드 · 목록 더보기** — 한 줄 안의 더보기는 28 Ghost 에 아이콘 16 이에요. 누르면 메뉴를 열어요.
+
+**가이드라인**
+
+- 레이블이 없으니 aria-label 을 꼭 주고, 마우스를 올리면 같은 문구의 Tooltip 이 뜨게 해요.
+- 삭제처럼 되돌릴 수 없는 동작에는 쓰지 않아요. 레이블이 있는 Button 을 써요.
+- 아이콘 크기는 버튼이 정해요(40 에 24, 32 에 20, 28 에 16). 아이콘에 size 를 적지 않아요.
+- 옆에 놓는 컨트롤과 같은 높이를 골라요. 32 Button 옆에는 32 IconButton 이에요.
+
+## 예제
+
+```tsx
+import { IconButton, Tooltip, MoreIcon } from '@/components/pds';
+
+<Tooltip content="더보기">
+  <IconButton size={32} icon={<MoreIcon />} aria-label="더보기" />
+</Tooltip>
+```

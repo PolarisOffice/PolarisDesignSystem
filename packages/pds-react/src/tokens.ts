@@ -58,7 +58,6 @@ export const color = {
    * 밝은 바탕용이라 여기 쓰면 피그마와 어긋나고 대비도 떨어진다(2026-10-26 확인).
    */
   toastSuccess: 'var(--primitive-po-green-50, #51b41b)',
-  labelDisabled: 'var(--color-label-disabled, #aeafb0)', // 문서상 --label/disabled
 } as const;
 
 export const radius = {

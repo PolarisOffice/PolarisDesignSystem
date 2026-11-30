@@ -30,6 +30,8 @@ const BORDER = 2;
  * (오른쪽 6) 나머지를 gap 으로 채워 어느 배율에서도 정확히 8 이 되게 한다.
  */
 const LABEL_DISTANCE = 8;
+/** 레이블 한 줄 높이(Body2 14 × 1.5) — 설명이 붙을 때 레이블을 박스 가운데 높이에 맞추는 데 쓴다 */
+const LABEL_LINE = 21;
 
 /**
  * check 모양의 체크 표시 — Figma checkbox 체크형(1097:36818)의 윤곽 path 그대로(14×10.18).
@@ -77,6 +79,7 @@ function CheckboxBase({
   size = 'md',
   variant = 'box',
   label,
+  description,
   className,
 }: CheckboxProps) {
   const tint = tone === 'ai' ? color.aiNormal : color.accentNormal;
@@ -100,8 +103,9 @@ function CheckboxBase({
       className={className}
       style={{
         display: 'inline-flex',
-        alignItems: 'center',
-        gap: label ? LABEL_DISTANCE - insetRight : 0,
+        // 설명이 있으면 두 줄이 되므로 박스를 첫 줄(레이블)에 맞춘다
+        alignItems: description ? 'flex-start' : 'center',
+        gap: label || description ? LABEL_DISTANCE - insetRight : 0,
         cursor: disabled ? 'not-allowed' : 'pointer',
         opacity: disabled ? 0.6 : 1,
         userSelect: 'none',
@@ -172,10 +176,18 @@ function CheckboxBase({
           )}
         </span>
       </span>
-      {label && (
-        <span style={{ fontFamily: font.family, fontSize: font.body2Size, lineHeight: 1.5, color: color.labelNormal }}>
-          {label}
+      {description ? (
+        // 레이블 한 줄(14 × 1.5 = 21)이 누르는 영역(hit) 가운데에 오게 위를 띄운다 — 박스와 같은 높이
+        <span style={{ display: 'flex', flexDirection: 'column', gap: 2, paddingTop: (hit - LABEL_LINE) / 2, fontFamily: font.family }}>
+          {label && <span style={{ fontSize: font.body2Size, lineHeight: 1.5, color: color.labelNormal }}>{label}</span>}
+          <span style={{ fontSize: font.body3Size, lineHeight: 1.5, color: color.labelAssistive }}>{description}</span>
         </span>
+      ) : (
+        label && (
+          <span style={{ fontFamily: font.family, fontSize: font.body2Size, lineHeight: 1.5, color: color.labelNormal }}>
+            {label}
+          </span>
+        )
       )}
     </label>
   );

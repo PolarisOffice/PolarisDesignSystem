@@ -63,7 +63,7 @@ function MoreMenu({ items }: { items: PageHeaderMoreAction[] }) {
         aria-label="더보기"
         aria-haspopup="menu"
         aria-expanded={open}
-        icon={<MoreIcon size={18} />}
+        icon={<MoreIcon />}
         onClick={() => setOpen((v) => !v)}
       />
       {open && (
@@ -73,6 +73,8 @@ function MoreMenu({ items }: { items: PageHeaderMoreAction[] }) {
               <MenuItem
                 key={a.label}
                 icon={a.icon}
+                // 고르는 메뉴가 아니라 동작 메뉴 — 아이콘이 없을 때 체크 자리를 비워 두면 글자가 들여 써진다
+                hideCheck
                 label={a.label}
                 onClick={() => {
                   setOpen(false);

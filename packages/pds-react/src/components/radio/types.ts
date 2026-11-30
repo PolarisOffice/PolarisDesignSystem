@@ -40,4 +40,9 @@ export interface RadioGroupProps {
   /** 가로 배치. 기본은 세로 */
   inline?: boolean;
   className?: string;
+  /** 접근성 이름. FormField 안이면 제목이 이름이 되니 따로 주지 않는다 */
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
+  /** 설명 id. FormField 안이면 도움말·오류 id 가 뒤에 붙는다 */
+  'aria-describedby'?: string;
 }

@@ -35,7 +35,7 @@ export function TemplatePage({
 /** 테두리 상자 — 정보 줄 · 설정 줄 묶음 */
 export const BOX: CSSProperties = { border: '1px solid var(--color-line-neutral)', borderRadius: 'var(--radius-md)', overflow: 'hidden' };
 
-export function Rows({ rows, padded }: { rows: TemplateRow[]; padded?: boolean }) {
+export function Rows({ rows }: { rows: TemplateRow[] }) {
   return (
     <>
       {rows.map((r, i) => (
@@ -48,7 +48,6 @@ export function Rows({ rows, padded }: { rows: TemplateRow[]; padded?: boolean }
           chevron={r.chevron}
           href={r.href}
           onClick={r.onClick}
-          style={padded ? { paddingInline: 20 } : undefined}
         />
       ))}
     </>
@@ -71,7 +70,7 @@ export function SideCards({ cards }: { cards: TemplateSideCard[] }) {
     <Stack gap="lg">
       {cards.map((c, i) => (
         <Card key={i} title={c.title} flush>
-          {c.rows ? <Rows rows={c.rows} padded /> : c.children}
+          {c.rows ? <Rows rows={c.rows} /> : c.children}
         </Card>
       ))}
     </Stack>

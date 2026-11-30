@@ -23,11 +23,12 @@
 
 - 최상단 메인 네비게이션은 Primary
 - 섹션 안 서브 카테고리는 Secondary
-- 2 depth 면 Primary 아래 Secondary
+- 탭 아래에서 한 번 더 나눌 때는 탭보다 한 단계 가벼운 컨트롤을 써요. 체크 없는 선택 칩(checkIcon={false})이나 Segment Control Outlined 처럼요
 - 목록·표 위에서 상태로 범위를 나눌 때는 Secondary Small 에 숫자를 붙여요
 
 **피하기**
 
+- 탭 안에 탭을 또 두지 않아요(Primary 아래 Secondary 도 포함)
 - 같은 계층에 Primary 와 Secondary 혼용
 - 여러 조건을 겹쳐 거는 필터를 탭으로 만들기(Chip·Select 몫)
 - 페이지 간 이동(네비게이션 몫)

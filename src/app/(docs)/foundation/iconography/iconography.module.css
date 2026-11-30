@@ -34,20 +34,6 @@
   filter: brightness(0.85) saturate(0.95);
 }
 
-/* Style 아이콘 프리뷰 — 그레이 박스 안에 파란 이미지가 아니라 **박스 자체가 파란 면**
-   (2026-08-31 피드백). 아이콘 이미지는 투명 배경 + 흰 획(3배 해상도)이라 면 색이
-   그대로 비친다. accent-neutral 은 다크에서 딥블루로 자연 전환되므로 감광 필터는 끈다 */
-.diagramWrapBlue {
-  background: var(--color-accent-neutral);
-  border-color: transparent;
-  /* 아이콘 판은 이미지에 내부 여백이 구워져 있어 패널 상하 패딩을 줄인다(2026-08-31 피드백) */
-  padding: var(--spacing-md) var(--spacing-lg);
-}
-
-:global(html[data-theme='dark']) .diagramWrapBlue .figmaIllus {
-  filter: none;
-}
-
 /* Size Variation 표 — 값 칩 */
 .svVal {
   font-size: 14px;
@@ -68,11 +54,101 @@
   display: block;
 }
 
-/* 인라인 Grid SVG — 이미지와 같은 반응 규칙 */
-.gridIllus {
+/* 인라인 SVG 그림(Grid · Stroke) — Figma 내보내기 크기(1136×360)를 칸 폭에 맞춰 줄인다 */
+.inlineSvg {
+  width: 100%;
+  max-width: 1136px;
+}
+
+.inlineSvg svg {
   display: block;
-  max-width: 100%;
+  width: 100%;
   height: auto;
+}
+
+/* 그림 + 범례를 세로로 쌓는 판 (Grid) */
+.diagramStack {
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-2xs) var(--spacing-md);
+  font-size: var(--font-size-xs);
+  color: var(--color-label-neutral);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid;
+  flex: none;
+}
+
+/* Badge Icons — 아이콘 세 개를 이름과 함께 가로로 */
+.badgeRow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-lg);
+}
+
+.badgeRow li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2xs);
+}
+
+.badgeFigure {
+  width: 144px;
+  color: var(--color-label-neutral);
+}
+
+.badgeFigure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.badgeName {
+  font-size: var(--font-size-xs);
+  color: var(--color-label-neutral);
+}
+
+/* 안내 바 첫 줄(제목) */
+.noteTitle {
+  display: block;
+  color: var(--color-label-normal);
+  font-weight: 600;
+}
+
+/* Naming 표 */
+.nameCode {
+  font-family: monospace;
+  font-size: 13px;
+  color: var(--color-label-normal);
+}
+
+.nameBad {
+  font-family: monospace;
+  font-size: 13px;
+  color: var(--color-label-alternative);
 }
 
 /* 배경 투명 일러스트의 테마 스왑 — 라이트/다크 전용 이미지를 data-theme 로 교대
@@ -88,4 +164,15 @@
 :global(html[data-theme='dark']) .illusDark {
   display: block;
   filter: none;
+}
+
+/* 좁은 화면에서도 배지 아이콘 셋을 한 줄에 둔다 */
+@media (max-width: 480px) {
+  .badgeRow {
+    gap: var(--spacing-sm);
+  }
+
+  .badgeFigure {
+    width: 80px;
+  }
 }

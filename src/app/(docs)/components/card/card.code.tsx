@@ -5,7 +5,7 @@ import DocThumb from '@/components/docs/DocThumb';
 import { PDS_PACKAGE } from '@/lib/docs/package';
 
 const IMPORT = `import { Button, Card, IconButton, ListRow, MoreIcon, ProgressBar, StatusBadge } from '${PDS_PACKAGE}';`;
-const more = <IconButton size={28} icon={<MoreIcon size={18} />} aria-label="더보기" />;
+const more = <IconButton size={28} icon={<MoreIcon />} aria-label="더보기" />;
 const grid = { display: 'grid', gridTemplateColumns: 'repeat(2, 240px)', gap: 16 } as const;
 
 export const EXAMPLES: CodeExampleSpec[] = [
@@ -21,7 +21,7 @@ export const EXAMPLES: CodeExampleSpec[] = [
   isNew
   title="하반기 사업 계획.pptx"
   description="김하늘 · 10분 전"
-  action={<IconButton size={28} icon={<MoreIcon size={18} />} aria-label="더보기" onClick={openMenu} />}
+  action={<IconButton size={28} icon={<MoreIcon />} aria-label="더보기" onClick={openMenu} />}
 />`,
     preview: (
       <DemoRow>
@@ -40,14 +40,14 @@ export const EXAMPLES: CodeExampleSpec[] = [
     code: `${IMPORT}
 
 <Card title="결재 대기" isNew description="내가 승인할 문서가 4건 있어요" action={<Button variant="default" size={24}>전체 보기</Button>} flush>
-  <ListRow title="출장비 정산서" description="김하늘 · 오늘 09:12" chevron onClick={open} style={{ paddingInline: 20 }} />
-  <ListRow title="11월 장비 구매 요청" description="박서준 · 어제" chevron onClick={open} style={{ paddingInline: 20 }} />
+  <ListRow title="출장비 정산서" description="김하늘 · 오늘 09:12" chevron onClick={open} />
+  <ListRow title="11월 장비 구매 요청" description="박서준 · 어제" chevron onClick={open} />
 </Card>`,
     preview: (
       <DemoRow>
         <Card style={{ width: 420 }} title="결재 대기" isNew description="내가 승인할 문서가 4건 있어요" action={<Button variant="default" size={24}>전체 보기</Button>} flush>
-          <ListRow title="출장비 정산서" description="김하늘 · 오늘 09:12" chevron style={{ paddingInline: 20 }} />
-          <ListRow title="11월 장비 구매 요청" description="박서준 · 어제" chevron style={{ paddingInline: 20 }} />
+          <ListRow title="출장비 정산서" description="김하늘 · 오늘 09:12" chevron />
+          <ListRow title="11월 장비 구매 요청" description="박서준 · 어제" chevron />
         </Card>
       </DemoRow>
     ),

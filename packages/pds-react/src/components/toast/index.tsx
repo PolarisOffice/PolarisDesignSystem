@@ -150,10 +150,11 @@ function ToastBase({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
+              // Figma 닫기 = 아이콘 close 16 (2026-11-20 새 아이콘 세트). 누르는 자리는 24(WCAG 2.5.8),
+              // 음수 여백으로 자리는 16 만 차지하고 그림은 첫 줄(20) 가운데에 온다
               width: 24,
               height: 24,
-              // 24 짜리 버튼이 한 줄(20) 높이를 늘리지 않게 위아래로 2씩 겹친다
-              margin: '-2px 0',
+              margin: '-2px -4px -4px',
               padding: 0,
               border: 'none',
               background: 'transparent',
@@ -162,8 +163,9 @@ function ToastBase({
               flexShrink: 0,
             }}
           >
-            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-              <path d="M1 1L11 11M11 1L1 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            {/* Figma Icon 세트 close · Size=16 경로 그대로(8×8, 선 1 — 2026-11-24 개정) */}
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+              <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
         )}

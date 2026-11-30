@@ -71,7 +71,7 @@ export const EXAMPLES: CodeExampleSpec[] = [
   {
     id: 'description',
     title: 'Icon + Description',
-    desc: '기능을 고르는 메뉴. icon 은 18 크기, description 은 한 줄로 써요. 두 줄 항목이라 한 줄 항목과 섞지 않아요.',
+    desc: '기능을 고르는 메뉴. icon 은 16 크기, description 은 한 줄로 써요. 두 줄 항목이라 한 줄 항목과 섞지 않아요.',
     previewName: 'Menu',
     preview: (
       <DemoRow>
@@ -81,10 +81,10 @@ export const EXAMPLES: CodeExampleSpec[] = [
     code: `import { Menu, MenuItem, SearchIcon, DownloadIcon } from '${PDS_PACKAGE}';
 
 <Menu>
-  <MenuItem icon={<SearchIcon size={18} />} description="제목과 내용으로 찾아요." selected>
+  <MenuItem icon={<SearchIcon size={16} />} description="제목과 내용으로 찾아요." selected>
     문서 찾기
   </MenuItem>
-  <MenuItem icon={<DownloadIcon size={18} />} description="지금 문서를 PDF로 저장해요.">
+  <MenuItem icon={<DownloadIcon size={16} />} description="지금 문서를 PDF로 저장해요.">
     PDF로 내려받기
   </MenuItem>
 </Menu>`,
@@ -106,7 +106,7 @@ export const EXAMPLES: CodeExampleSpec[] = [
 }
 
 <Menu className="brand-menu">
-  <MenuItem icon={<SearchIcon size={18} />} description="제목과 내용으로 찾아요." selected>
+  <MenuItem icon={<SearchIcon size={16} />} description="제목과 내용으로 찾아요." selected>
     문서 찾기
   </MenuItem>
 </Menu>`,

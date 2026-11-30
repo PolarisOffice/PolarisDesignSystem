@@ -77,7 +77,7 @@ function AppShellBase({ gnb, lnb, children, className, style }: AppShellProps) {
                   onClick={() => setOpen(false)}
                   style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 32, height: 32, padding: 0, border: `1px solid ${color.lineNeutral}`, borderRadius: 999, background: 'transparent', color: color.labelNeutral, cursor: 'pointer' }}
                 >
-                  <CloseIcon size={18} />
+                  <CloseIcon size={16} />
                 </button>
               </div>
               <div style={{ flex: '1 1 auto', minHeight: 0 }}>{lnb}</div>

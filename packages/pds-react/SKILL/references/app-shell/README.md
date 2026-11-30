@@ -6,4 +6,53 @@
 - import: `import { AppShell } from '@/components/pds';`
 - 타입: `AppShellProps` — prop 이름·허용값은 `src/components/app-shell/types.ts` 가 정본이다. 여기 없는 prop 은 쓰지 않는다.
 
-문서 사이트에 별도 절이 없는 컴포넌트다. 용도·prop 은 `src/components/app-shell/` 의 타입·주석을 따른다(예제는 아직 없다).
+화면 맨 위 한 줄(앱 이름·메뉴·도구)
+
+## 사용 규칙
+
+- **화면 틀 1 · 상단 메뉴형** — 메뉴가 5개 이하면 Gnb items 로 가운데에 둬요. 화면 틀은 AppShell 이 잡아요.
+
+**가이드라인**
+
+- AppShell 의 gnb 에 Gnb 를 넣어요. 메뉴 5개 이하면 items 로 주고, 6개 이상이면 items 를 비우고 AppShell 에 lnb 를 줘요.
+- 지금 화면 메뉴는 items 의 active 로 표시해요.
+- 오른쪽 도구는 IconButton size={32} 에 aria-label 을 꼭 줘요.
+- 960 이하 햄버거 · 서랍은 AppShell 이 그려요. 따로 만들지 않아요.
+
+**가이드라인**
+
+- 앱 화면은 화면 틀로 잡고, 맨 위에 GNB 를 하나 둬요. 직접 그리지 않아요.
+- 메뉴가 5개 이하면 GNB 가운데에 둬요(화면 틀 1). 6개 이상이거나 묶음이 있으면 GNB 메뉴를 비우고 LNB 에 둬요(화면 틀 2).
+- 지금 화면은 진한 글자로만 구분해요. 밑줄 · 강조색을 쓰지 않아요.
+- 오른쪽 도구는 테두리 없는 아이콘 버튼으로 두고, 무엇을 하는지 이름을 붙여요. 주요 버튼은 두지 않아요.
+- 좁은 화면(960 이하)에서는 메뉴가 숨고 로고 옆 햄버거가 서랍을 열어요. 따로 만들지 않아요.
+
+## 예제
+
+```tsx
+import { AppShell, Container, Gnb, IconButton, PageHeader, SearchIcon, UserIcon } from '@/components/pds';
+
+<AppShell
+  gnb={
+    <Gnb
+      brand={<AppBrand />}
+      items={[
+        { label: '홈', href: '/' },
+        { label: '신청', href: '/requests', active: true },
+        { label: '결재', href: '/approvals' },
+        { label: '관리', href: '/admin' },
+      ]}
+      actions={
+        <>
+          <IconButton size={32} aria-label="검색" icon={<SearchIcon />} />
+          <IconButton size={32} aria-label="내 정보" icon={<UserIcon />} />
+        </>
+      }
+    />
+  }
+>
+  <Container size="sm">
+    <PageHeader title="장비 대여" />
+  </Container>
+</AppShell>
+```

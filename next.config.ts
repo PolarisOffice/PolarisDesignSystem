@@ -44,6 +44,12 @@ const nextConfig: NextConfig = {
       { source: '/ai/skill', destination: '/ai', permanent: true },
       // 2026-10-29 Layout 페이지 폐지 — 자리별 값은 Spacing·Typography·Grid, 완성 예는 Templates
       { source: '/foundation/layout', destination: '/templates', permanent: true },
+      // 2026-11-30 바깥에서 들어오던 깨진 주소(Vercel 애널리틱스) — 사이트 안에는 이런 링크가 없다.
+      // Figma 이름(Input Field)으로 짐작한 주소
+      { source: '/components/input-field', destination: '/components/input', permanent: true },
+      // 메신저 · 이슈 트래커가 HTML 꼬리(</span></p>)까지 링크로 잡은 주소 — 페이지 이름까지만 쓴다
+      { source: '/components/:slug([a-z0-9-]+)%3C:rest(.*)', destination: '/components/:slug', permanent: true },
+      { source: '/components/:slug([a-z0-9-]+)%3c:rest(.*)', destination: '/components/:slug', permanent: true },
     ];
   },
 };

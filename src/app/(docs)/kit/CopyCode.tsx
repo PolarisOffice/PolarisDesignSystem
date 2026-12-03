@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { track } from '@vercel/analytics';
+import { track, trackFeature } from '@/lib/docs/track';
 import s from './kit.module.css';
 
 /**
@@ -17,6 +17,7 @@ export default function CopyCode({ code, label }: { code: string; label: string 
   }, [state]);
   const copy = async () => {
     track('code_copy', { page: window.location.pathname, example: label });
+    trackFeature('copy', 'code');
     try {
       await navigator.clipboard.writeText(code);
       setState('copied');

@@ -179,6 +179,7 @@
   font-size: var(--font-size-xxs);
   line-height: 1.5;
   color: var(--color-label-alternative);
+  overflow-wrap: anywhere; /* 긴 주소·경로(<code>)가 카드 밖으로 넘치지 않게 */
 }
 
 /* 코드 패널 — 컴포넌트 페이지 코드 패널(CodeExample .pre)과 같은 글꼴·크기·줄간격.

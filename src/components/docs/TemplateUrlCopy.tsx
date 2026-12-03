@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Button } from '@polarisoffice/pds-react';
 import { withBase } from '@/lib/basePath';
+import { trackFeature } from '@/lib/docs/track';
 
 /**
  * 템플릿 페이지 [URL 복사] — AI 용 글 버전(/llm/templates/{slug}.md) 주소를 복사한다(2026-11-02).
@@ -13,6 +14,7 @@ export default function TemplateUrlCopy({ slug, compact = false }: { slug: strin
   const [state, setState] = useState<'idle' | 'copied' | { failed: string }>('idle');
   const copy = async () => {
     const url = new URL(withBase(`/llm/templates/${slug}.md`), location.origin).href;
+    trackFeature('copy', 'template_url', slug);
     try {
       await navigator.clipboard.writeText(url);
       setState('copied');

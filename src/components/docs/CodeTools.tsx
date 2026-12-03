@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { track } from '@vercel/analytics';
+import { track, trackFeature } from '@/lib/docs/track';
 import type { ReactNode } from 'react';
 import { useDocTabs } from './DocTabs';
 import { PDS_PREVIEW_ENABLED } from '@/lib/docs/package';
@@ -75,6 +75,7 @@ export function CodePanel({
 
   const copy = async () => {
     track('code_copy', { page: window.location.pathname, example: label });
+    trackFeature('copy', 'code');
     setCopied(await copyText(code));
   };
 

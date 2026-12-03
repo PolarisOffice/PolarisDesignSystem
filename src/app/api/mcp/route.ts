@@ -15,6 +15,8 @@
 
 import { NextRequest, NextResponse, after } from 'next/server';
 import { track } from '@vercel/analytics/server';
+import type { TaskHandle } from '@pable/analytics/server';
+import { analytics } from '@/lib/analytics';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import { z } from 'zod';
@@ -57,12 +59,32 @@ async function connectEvents(request: NextRequest): Promise<McpEvent[]> {
   }
 }
 
+/**
+ * 버전 확인 안내(2026-12-01) — 서버는 사용자 프로젝트를 볼 수 없어 최신 버전과 규칙만 넘기고, 비교는 사용자 쪽 AI 가 한다.
+ * 오프라인 스킬 zip 의 '규칙 0'(scripts/generate-pds-skill.mjs)과 같은 내용. 버전은 designs/pds.md(= 패키지 버전)에서.
+ */
+const PDS_PACKAGE = '@polarisoffice/pds-react';
+const versionCheckGuidance = (latest: string) =>
+  `${PDS_PACKAGE} 최신 버전은 ${latest} 입니다. 화면 작업 전에 프로젝트의 설치 버전(node_modules/${PDS_PACKAGE}/package.json 의 version, 없으면 package-lock.json)을 한 번 확인하세요. ` +
+  `${latest} 보다 낮으면 올리기 전에 사용자에게 한 번 묻고(올리면 화면 일부가 바뀔 수 있음 — 바뀐 점: https://pds.polarisoffice.com/changelog) 동의할 때만 \`npm install ${PDS_PACKAGE}@${latest}\` 로 올리세요. ` +
+  `동의하지 않으면 다시 묻지 말고, 설치된 버전의 타입(node_modules/${PDS_PACKAGE} 쪽)에 있는 컴포넌트 · prop 만 쓰세요. 사용자 동의 없이 버전을 올리지 마세요.`;
+
+/** 발행된 시스템 중 PDS 패키지로 배달되는 것의 버전 — 연결 안내문에 쓴다 */
+function pdsLatestVersion(): string | undefined {
+  const usesPds = (i: Parameters<typeof componentDelivery>[0]) => {
+    const del = componentDelivery(i);
+    return del.mode === 'install' && del.packages.includes(PDS_PACKAGE);
+  };
+  return listStoredDesigns().find((d) => d.items.some((i) => i.kind === 'component' && usesPds(i)))?.meta.version;
+}
+
 function okJson(obj: Record<string, unknown>, summary: string) {
   return { content: [{ type: 'text' as const, text: summary }], structuredContent: obj };
 }
 
 function buildKitServer(log: LogEvent): McpServer {
-  const server = new McpServer({ name: 'PDS', version: KIT_VERSION });
+  const latest = pdsLatestVersion();
+  const server = new McpServer({ name: 'PDS', version: KIT_VERSION }, latest ? { instructions: versionCheckGuidance(latest) } : undefined);
 
   server.registerTool(
     'list_design_components',
@@ -145,7 +167,10 @@ function buildKitServer(log: LogEvent): McpServer {
           delivery: delivery.mode,
           ...(delivery.mode === 'save'
             ? { savePath: delivery.savePath, ...(delivery.dependencies?.length && { dependencies: delivery.dependencies }) }
-            : { installPackages: delivery.packages }),
+            : {
+                installPackages: delivery.packages,
+                ...(delivery.packages.includes(PDS_PACKAGE) && { latestVersion: design.meta.version, versionCheck: versionCheckGuidance(design.meta.version) }),
+              }),
           deliveryNote: delivery.instruction,
           code: `${buildProvenanceHeader(design.meta, item.name)}\n${(item.code ?? '').trimEnd()}\n`,
           codeLang: item.codeLang,
@@ -212,12 +237,25 @@ async function handle(request: NextRequest): Promise<Response> {
     allowedHosts: ALLOWED_HOSTS,
   });
   const events = await connectEvents(request);
-  const server = buildKitServer((e) => events.push(e));
+  // pable Analytics — 도구 호출을 작업으로 센다(mcp_<도구>, 못 찾음 = 실패). 이벤트 자체는 아래 finally 에서 Vercel 과 같이 보낸다.
+  // 도구 안에서 난 예외는 SDK 가 오류 응답으로 바꿔 돌려주므로 여기서는 성공으로 센다.
+  const call: { task?: TaskHandle } = {};
+  const server = buildKitServer((e) => {
+    events.push(e);
+    if (e.name === 'mcp_tool') call.task = analytics.task(`mcp_${e.props.tool}`);
+    else if (e.name === 'mcp_miss') {
+      call.task?.failed(e.props.reason ?? 'unknown');
+      call.task = undefined;
+    }
+  });
   try {
     await server.connect(transport);
-    return await transport.handleRequest(request);
+    const response = await transport.handleRequest(request);
+    call.task?.completed();
+    return response;
   } catch (e) {
     console.error('[PDS mcp] failed:', e);
+    call.task?.failed('mcp_failed');
     return NextResponse.json({ error: 'mcp_failed' }, { status: 500 });
   } finally {
     await transport.close();
@@ -226,6 +264,9 @@ async function handle(request: NextRequest): Promise<Response> {
     if (events.length) {
       const headers = { 'user-agent': request.headers.get('user-agent') ?? '', 'x-forwarded-for': request.headers.get('x-forwarded-for') ?? '' };
       after(() => Promise.allSettled(events.map((e) => track(e.name, e.props, { headers }))));
+      // pable Analytics 에도 같은 이름 · 같은 값으로(커스텀 이벤트)
+      for (const e of events) analytics.custom(e.name, e.props);
+      after(() => analytics.flush());
     }
   }
 }

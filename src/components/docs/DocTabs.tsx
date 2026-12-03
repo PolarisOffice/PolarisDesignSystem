@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { track } from '@vercel/analytics';
+import { track, trackFeature } from '@/lib/docs/track';
 import type { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { Tabs } from '@polarisoffice/pds-react';
@@ -120,7 +120,10 @@ export default function DocTabs({ design, code, codeBadge }: DocTabsProps) {
   const select = useCallback((next: DocTabId) => {
     // 사용자가 탭을 바꾼 것만 센다(초기 탭 확정은 setActive 직접 호출이라 제외). PDS Tabs 는
     // 이미 선택된 탭을 눌러도 onChange 를 부르므로 같은 탭은 거른다 — 페이지별 Design/Code 열람 비중
-    if (next !== activeRef.current) track('doc_tab', { page: window.location.pathname, tab: next });
+    if (next !== activeRef.current) {
+      track('doc_tab', { page: window.location.pathname, tab: next });
+      trackFeature('doc_tab', next);
+    }
     setActive(next);
     const url = new URL(window.location.href);
     // 기본값은 URL 에 남기지 않는다 — 정규 주소가 지금과 동일하게 유지된다

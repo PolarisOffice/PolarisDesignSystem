@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { track } from '@vercel/analytics';
+import { track, trackFeature } from '@/lib/docs/track';
 
 /**
  * 다운로드 집계 — 다운로드 링크가 여러 컴포넌트(DownloadButton·DownloadMenu·AssetCard·AssetDownload·
@@ -23,6 +23,7 @@ export default function AnalyticsEvents() {
         // download="DESIGN.md" 처럼 저장 이름이 있으면 그걸, 없으면 주소의 파일명
         const file = a.getAttribute('download') || decodeURIComponent(new URL(a.href).pathname.split('/').pop() || '');
         track('file_download', { page: window.location.pathname, file });
+        trackFeature('download', 'clicked', file);
       } catch {
         /* 잘못된 주소·인코딩 — 집계만 건너뛴다 */
       }

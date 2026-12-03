@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { track } from '@vercel/analytics';
+import { track, trackFeature } from '@/lib/docs/track';
 import { PAGES, pageMeta } from '@/lib/docs/pages';
 import fixture from '@/lib/docs/__fixtures__/headings.json';
 import s from './SearchDialog.module.css';
@@ -94,6 +94,7 @@ export default function SearchDialog({ onOpen }: { onOpen?: () => void }) {
     if (!q) return;
     const outcome = picked ? 'select' : search(q).length === 0 ? 'no_result' : 'close';
     track('search', { query: q.slice(0, 50), outcome });
+    trackFeature('search', outcome); // 검색어는 보내지 않는다 — 결과(골라서 이동 · 결과 없음 · 닫음)와 검색한 페이지만
   }, []);
 
   const open = useCallback(() => {

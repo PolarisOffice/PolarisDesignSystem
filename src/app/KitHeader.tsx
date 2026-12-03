@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { TOP_NAV } from '@/lib/docs/nav';
 import SearchDialog from '@/components/docs/SearchDialog';
 import { withBase } from '@/lib/basePath';
+import { trackFeature } from '@/lib/docs/track';
 
 /** 테마 저장 키 — layout.tsx 의 무플래시 인라인 스크립트와 **동일 문자열**이어야 한다. */
 const THEME_KEY = 'PDS-theme';
@@ -47,6 +48,7 @@ export default function KitHeader() {
     const next: Theme = theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
     setTheme(next);
+    trackFeature('theme', 'switched', next);
     try {
       localStorage.setItem(THEME_KEY, next);
     } catch {

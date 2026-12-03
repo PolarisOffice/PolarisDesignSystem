@@ -8,7 +8,9 @@
  * 주소에 서명이 들어 있어 로그에 남기지 않는다.
  */
 
+import { after } from 'next/server';
 import { z } from 'zod';
+import { analytics } from '@/lib/analytics';
 import { checkAllowedHost, hostForbidden, checkSameOrigin, crossOriginForbidden } from '@/lib/auth';
 import {
   publicOrigin,
@@ -132,19 +134,28 @@ export async function POST(req: Request) {
   // 봇 — 보낸 것처럼 답해서 다시 시도할 이유를 주지 않는다
   if (data.website) return Response.json({ ok: true });
 
+  // pable Analytics — 형식이 맞는 요청부터 작업으로 센다(request_improve · request_suggest). 내용 · 이메일은 보내지 않고 결과만.
+  const task = analytics.task(`request_${data.type}`);
+  after(() => analytics.flush());
+
   const payload = JSON.stringify(buildMessage(data, publicOrigin(req.headers)));
   if (Buffer.byteLength(payload, 'utf8') > REQUEST_CARD_MAX_BYTES) {
+    task.failed('card_too_large');
     return Response.json({ error: 'card_too_large' }, { status: 413 });
   }
 
   // Vercel 은 x-forwarded-for 를 실제 접속 IP 로 덮어쓴다(위조 불가). 로컬은 헤더가 없어 한 묶음으로 센다
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local';
   if (rateLimited(ip)) {
+    task.failed('rate_limited');
     return Response.json({ error: 'rate_limited — 10분 동안 5번까지 보낼 수 있어요.' }, { status: 429 });
   }
 
   const webhook = process.env.PDS_REQUEST_WEBHOOK_URL?.trim();
-  if (!webhook) return Response.json({ error: 'webhook_unset' }, { status: 503 });
+  if (!webhook) {
+    task.failed('webhook_unset');
+    return Response.json({ error: 'webhook_unset' }, { status: 503 });
+  }
 
   try {
     const res = await fetch(webhook, {
@@ -156,12 +167,15 @@ export async function POST(req: Request) {
     });
     if (!res.ok) {
       console.warn(`[PDS] 요청 전달 실패 — 웹훅 HTTP ${res.status}`);
+      task.failed('send_failed');
       return Response.json({ error: 'send_failed' }, { status: 502 });
     }
   } catch (e) {
     // 오류 객체에 웹훅 주소가 섞일 수 있어 이름만 남긴다
     console.warn(`[PDS] 요청 전달 실패 — ${e instanceof Error ? e.name : 'unknown'}`);
+    task.failed('send_failed');
     return Response.json({ error: 'send_failed' }, { status: 502 });
   }
+  task.completed();
   return Response.json({ ok: true });
 }

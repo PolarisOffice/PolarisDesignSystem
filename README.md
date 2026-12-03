@@ -123,6 +123,15 @@ DESIGN_KIT_ALLOWED_HOSTS=pds.polarisoffice.com   # 그 도메인으로 들어오
 같은 방식). 값을 바꾸면 다시 빌드하세요. 가이드 페이지·DESIGN.md 다운로드·MCP(read-only)는 그대로 공개되고 동봉 디자인(`designs/`)만
 서빙됩니다. 방문자가 자기 디자인 시스템을 쓰려면 이 저장소를 받아 자기 PC 나 팀 서버에서 띄웁니다(기본값 = 업로드 켜짐).
 
+사용 분석(선택, pable Analytics)은 키 두 개가 있을 때만 켜집니다. 없으면 아무것도 보내지 않습니다.
+
+```bash
+PABLE_ANALYTICS_SECRET_KEY=pak_sk_…                    # 서버: 요청 보내기 · MCP 도구 호출 · MCP 연결
+NEXT_PUBLIC_PABLE_ANALYTICS_PUBLIC_KEY=pak_pk_…        # 웹페이지: 페이지 조회 · 체류 시간 · 다운로드 · 복사 · 검색 · 탭 · 테마 (빌드 때 박힘)
+```
+
+키는 `npx pable-analytics init` 이 `.env.local` 에 씁니다. 운영 빌드가 아니면(`npm run dev`) 키가 있어도 보내지 않고 콘솔에 `[pable-analytics]` 안내만 한 번 찍습니다.
+
 ## DESIGN.md 프로토콜
 
 [docs/design-md-spec.md](docs/design-md-spec.md) 참조. 요약:

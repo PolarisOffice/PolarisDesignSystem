@@ -34,6 +34,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.30.0",
+    "@pable/analytics": "^0.2.0",
     "@polarisoffice/pds-react": "*",
     "@vercel/analytics": "^2.0.1",
     "jszip": "^3.10.1",

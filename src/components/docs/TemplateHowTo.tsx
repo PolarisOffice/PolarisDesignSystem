@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import TemplateUrlCopy from './TemplateUrlCopy';
+import { trackFeature } from '@/lib/docs/track';
 import s from './TemplateHowTo.module.css';
 
 /**
@@ -15,6 +16,7 @@ const pascal = (slug: string) => slug.replace(/(^|-)(\w)/g, (_, __, c: string) =
 function CopyLine({ text, code = false }: { text: string; code?: boolean }) {
   const [done, setDone] = useState(false);
   const copy = async () => {
+    trackFeature('copy', code ? 'code' : 'prompt');
     try {
       await navigator.clipboard.writeText(text);
       setDone(true);

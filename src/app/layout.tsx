@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Analytics } from '@vercel/analytics/next';
+import { PableAnalytics } from '@pable/analytics/next';
 import { IS_EMBED } from '@/lib/basePath';
 import { SITE_URL } from '@/lib/hosting';
 import KitHeader from './KitHeader';
@@ -61,10 +62,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <KitHeader />
         {children}
         {/* 방문 집계는 pds.polarisoffice.com 만 — PAX 동봉 빌드(/guide/design/pds)는 제외해 PAX 통계를 바꾸지 않는다.
-            Vercel 밖에 직접 올린 킷에선 집계가 안 되고 스크립트 404 + 콘솔 안내 한 줄만 남는다(화면 영향 없음). */}
+            Vercel 밖에 직접 올린 킷에선 집계가 안 되고 스크립트 404 + 콘솔 안내 한 줄만 남는다(화면 영향 없음).
+            pable Analytics(페이지 조회 · 체류 시간 자동)는 공개키 env 가 있을 때만 켜진다 — 직접 올린 킷은 키가 없어 아무것도 보내지 않는다. */}
         {!IS_EMBED && (
           <>
             <Analytics />
+            <PableAnalytics />
             <AnalyticsEvents />
           </>
         )}

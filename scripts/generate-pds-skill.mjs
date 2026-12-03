@@ -32,6 +32,7 @@ export const LOCAL_DIR = 'components/pds';
 export const LOCAL_IMPORT = '@/components/pds';
 export const TOKENS_CSS_PATH = 'styles/design-tokens.css';
 const PACKAGE = '@polarisoffice/pds-react';
+const SITE_URL = 'https://pds.polarisoffice.com';
 /** md 슬러그 → src 폴더명 — 2026-09-01 부터 md 슬러그 = 폴더명이라 비어 있다. 다시 어긋나면 여기서만 매핑 */
 const ALIAS = {};
 
@@ -151,6 +152,21 @@ ${GEN_NOTE}
 
 **스코프** — PAX 웹채팅이나 design-md MCP 가 연결된 프로젝트에서는 이 스킬을 쓰지 않는다(그쪽이 항상
 최신 발행본을 준다). 연결이 없고 \`npm install ${PACKAGE}\` 도 불가능할 때만 아래 규칙대로 소스를 복사한다.
+
+## 규칙 0 — 버전 확인: 화면 작업 전에 한 번
+
+이 스킬은 **pds@${pkg.version}** 기준이다. 프로젝트에 PDS 가 이미 있으면 화면을 만들기 전에 그 버전을 확인한다.
+
+- npm 으로 설치한 프로젝트: \`node_modules/${PACKAGE}/package.json\` 의 \`version\`(없으면 \`package-lock.json\` 의 같은 패키지 항목).
+- 소스를 복사한 프로젝트: \`${TOKENS_CSS_PATH}\` 첫 줄의 \`pds@X.Y.Z\`. 이 줄이 없으면 버전을 모르는 옛 복사본이다.
+
+프로젝트 버전이 ${pkg.version} 보다 낮거나 모르면, 작업을 시작하기 전에 사용자에게 **한 번** 알리고 묻는다.
+예: "이 프로젝트의 PDS 는 X.Y.Z 이고 최신은 ${pkg.version} 이에요. 올리면 화면 일부가 바뀔 수 있어요(바뀐 점: ${SITE_URL}/changelog). 올릴까요?"
+
+- 동의하면 올린다 — npm 은 \`npm install ${PACKAGE}@${pkg.version}\`, 복사본은 규칙 1 의 3 대로 통째로 덮어쓴다. 그 뒤 변경 이력에서 "호환 안 됨" 항목을 보고 프로젝트 코드를 맞춘다.
+- 동의하지 않으면 다시 묻지 않는다. 그 대화에서는 프로젝트에 있는 버전의 \`types.ts\`(npm 은 \`node_modules/${PACKAGE}\` 쪽)에 있는 컴포넌트·prop 만 쓴다.
+- 사용자 동의 없이 버전을 올리지 않는다.
+- 프로젝트 버전이 ${pkg.version} 보다 높으면 이 스킬이 오래된 것이다. 사용자에게 ${SITE_URL}/ai 에서 스킬을 다시 받으라고 알린다.
 
 ## 규칙 1 — 설치: 소스와 토큰을 그대로 복사
 

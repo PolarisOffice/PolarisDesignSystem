@@ -164,9 +164,10 @@ export function CheckboxSpecification() {
         caption="Checkbox 사이즈별 치수"
         columns={[
           { key: 'size', header: 'Size', width: '12%' },
-          { key: 'box', header: 'Box', width: '20%' },
-          { key: 'hit', header: '터치 영역', width: '20%' },
-          { key: 'radius', header: 'Radius', width: '24%' },
+          { key: 'box', header: 'Box', width: '16%' },
+          { key: 'hit', header: '터치 영역', width: '16%' },
+          { key: 'radius', header: 'Radius', width: '20%' },
+          { key: 'border', header: 'Border', width: '12%' },
           { key: 'use', header: '쓰는 자리', width: '24%' },
         ]}
         rows={CHECKBOX_SIZES.map((t) => ({
@@ -174,6 +175,7 @@ export function CheckboxSpecification() {
           box: <SpecVal>{t.box}</SpecVal>,
           hit: <SpecVal>{t.hit}</SpecVal>,
           radius: <SpecVal>{t.radius}</SpecVal>,
+          border: <SpecVal>{t.border}</SpecVal>,
           use: t.use,
         }))}
       />

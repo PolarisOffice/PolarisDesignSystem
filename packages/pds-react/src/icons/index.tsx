@@ -74,6 +74,18 @@ export function CloseIcon({ size, ...rest }: IconProps) {
   );
 }
 
+/** 파일 더하기 — 문서 + 오른쪽 아래 더하기. File Upload 영역형에서 쓴다(Figma Icon file-plus) */
+export function FilePlusIcon({ size, ...rest }: IconProps) {
+  return (
+    <svg {...base(size)} {...rest}>
+      <path
+        d="M11 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8M14 2c.317 0 .631.061.924.182.293.121.558.3.782.524l3.588 3.588c.224.224.402.49.524.782.121.293.182.607.182.924M14 2v5a1 1 0 0 0 1 1h5M20 8v5M14 19h6M17 16v6"
+        {...stroke}
+      />
+    </svg>
+  );
+}
+
 export function ChevronLeftIcon({ size, ...rest }: IconProps) {
   return (
     <svg {...base(size)} {...rest}>

@@ -41,7 +41,7 @@ export const FORM_FIELD_GUIDELINES = [
 export const FORM_FIELD_CODE_RULES = [
   'InputField · Select 의 기본 크기가 md(40)라 폼에서는 size 를 따로 안 줘도 돼요. xl 은 FormField 밖 로그인형 화면에만 써요.',
   '오류 문구는 FormField 의 error 로만 줘요. FormField 가 입력칸에 invalid 를 넣어 테두리만 바꿔요. 입력칸에 error 를 같이 주면 문구가 두 번 보여요.',
-  '넣을 수 있는 칸은 InputField · Textarea · Select · SegmentControl · RadioGroup · DatePicker 예요. 모두 제목 · helper · error · required 연결을 FormField 에서 받아요.',
+  '넣을 수 있는 칸은 InputField · Textarea · Select · SegmentControl · RadioGroup · DatePicker · FileUpload 예요. 모두 제목 · helper · error · required 연결을 FormField 에서 받아요.',
   '날짜는 InputField type="date" 대신 DatePicker 를 써요. 기간은 시작일·종료일 칸 두 개가 아니라 DatePicker mode="range" 하나로 받아요.',
   'FormField 안의 DatePicker 는 label 을 주지 않아요(제목은 FormField 몫). 크기는 데스크톱 md(40) · 767px 이하 lg(48), 폭은 칸을 채워요 — 폭은 폼 레이아웃(두 칸 그리드 등)으로 정해요.',
   'FormField 안의 SegmentControl 은 variant 를 안 적으면 outlined 예요. 폼 안 값 고르기에 pill 을 쓰지 않아요.',

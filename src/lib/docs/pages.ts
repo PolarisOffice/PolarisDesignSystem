@@ -64,6 +64,7 @@ export const PAGES: PageMeta[] = [
   { path: '/components/table', title: 'Table', description: '표 형식 데이터' },
   { path: '/components/chip', title: 'Chip', description: '조건을 보여 주거나 여러 개를 고르는 칩' },
   { path: '/components/date-picker', title: 'Date Picker', description: '날짜 하나나 기간을 고르는 입력칸과 달력' },
+  { path: '/components/file-upload', title: 'File Upload', description: '파일을 골라 올리는 칸과 고른 파일 목록' },
   { path: '/components/textarea', title: 'Textarea', description: '여러 줄 글을 받는 입력칸' },
   { path: '/components/form-field', title: 'Form Field', description: '제목·필수 표시·입력칸·도움말을 묶는 폼 항목 한 줄' },
   { path: '/components/page-header', title: 'Page Header', description: '화면 맨 위 제목·설명·버튼 영역' },

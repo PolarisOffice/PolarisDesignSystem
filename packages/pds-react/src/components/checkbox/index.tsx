@@ -15,14 +15,14 @@ import type { CheckboxProps } from './types.js';
  * md 는 컨트롤 21×21 · 히트 영역 32×32(전 브레이크포인트 공통).
  * sm 은 컨트롤 16×16 · 히트 영역 24×24 — 표처럼 14px 글자 옆에 놓을 때 (Figma Size=16).
  * radius 는 2026-08-28 Figma Radius 표 기준 — md radius-xs(6), sm radius-xxs(4).
+ * 미선택 테두리는 md 2 · sm 1.5(2026-12 Figma Size=16 — 작은 박스에서 2 는 두꺼워 보였다).
  */
 const SIZES = {
-  md: { hit: 32, box: 21, radius: radius.xs },
-  sm: { hit: 24, box: 16, radius: radius.xxs },
+  md: { hit: 32, box: 21, radius: radius.xs, border: 2 },
+  sm: { hit: 24, box: 16, radius: radius.xxs, border: 1.5 },
 } as const;
 /** 체크·대시 표시는 md(21) 박스에서 잰 값이다 — sm 은 박스 비율대로 줄인다 */
 const MARK_BASE = SIZES.md.box;
-const BORDER = 2;
 /**
  * 박스 오른쪽 끝에서 레이블까지의 거리(2026-10-12 디자인 결정 — md·sm 같다).
  * 이력: gap 10(박스에서 15.5) → 2026-09-01 gap 0(박스에서 5.5, 너무 좁았다) → 박스 기준 8.
@@ -83,7 +83,7 @@ function CheckboxBase({
   className,
 }: CheckboxProps) {
   const tint = tone === 'ai' ? color.aiNormal : color.accentNormal;
-  const { hit, box, radius: boxRadius } = SIZES[size];
+  const { hit, box, radius: boxRadius, border } = SIZES[size];
   const k = box / MARK_BASE;
   const insetLeft = Math.floor((hit - box) / 2);
   const insetRight = hit - box - insetLeft;
@@ -144,7 +144,7 @@ function CheckboxBase({
               ? null
               : on
                 ? { background: tint }
-                : { border: `${BORDER}px solid ${color.lineNormal}` }),
+                : { border: `${border}px solid ${color.lineNormal}` }),
           }}
         >
           {indeterminate ? (

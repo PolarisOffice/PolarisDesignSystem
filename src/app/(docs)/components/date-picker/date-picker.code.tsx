@@ -1,7 +1,7 @@
 import { CodeExample, CodeTabShell, type CodeExampleSpec } from '@/components/docs/CodeExample';
 import { DemoRow } from '@/components/docs/Demo';
 import { PDS_PACKAGE } from '@/lib/docs/package';
-import { CalendarDemo, DatePickerFormDemo, DatePickerFuturePresetsDemo, DatePickerRangeDemo, DatePickerSingleDemo } from './date-picker.demo';
+import { CalendarDemo, DatePickerFormDemo, DatePickerFuturePresetsDemo, DatePickerLimitDemo, DatePickerRangeDemo, DatePickerSingleDemo } from './date-picker.demo';
 
 const IMPORT = `import { DatePicker } from '${PDS_PACKAGE}';`;
 
@@ -91,6 +91,25 @@ const presets: DatePreset[] = [
     preview: (
       <DemoRow>
         <DatePickerFuturePresetsDemo />
+      </DemoRow>
+    ),
+  },
+  {
+    id: 'limit',
+    title: 'minDate · maxDate (고를 수 있는 날짜)',
+    desc: '고를 수 있는 처음과 끝 날짜를 정해요. 그날도 포함하고, 하나만 줘도 돼요. 벗어난 날 · 월 · 연도 · 빠른 선택은 흐려지고 눌리지 않아요. 직접 쳐서 벗어나면 onChange 를 부르지 않고 칸 아래에 고를 수 있는 날짜를 알려 줘요. Calendar 도 같아요.',
+    previewName: 'DatePicker',
+    code: `import { DatePicker, FormField } from '${PDS_PACKAGE}';
+
+const today = new Date();
+const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+
+<FormField label="예약일" helper="오늘부터 30일 안에서 골라 주세요">
+  <DatePicker value={date} onChange={setDate} minDate={today} maxDate={addDays(today, 30)} />
+</FormField>`,
+    preview: (
+      <DemoRow>
+        <DatePickerLimitDemo />
       </DemoRow>
     ),
   },

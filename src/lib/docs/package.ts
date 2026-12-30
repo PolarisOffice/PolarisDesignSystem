@@ -63,6 +63,7 @@ export const PDS_LIVE_COMPONENTS: ReadonlySet<string> = new Set([
   'chip',
   'date-picker',
   'textarea',
+  'file-upload',
   'form-field',
   'page-header',
   'stack',

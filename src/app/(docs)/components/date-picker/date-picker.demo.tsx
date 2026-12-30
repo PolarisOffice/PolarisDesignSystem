@@ -52,6 +52,17 @@ export function DatePickerInputCase() {
   );
 }
 
+/** Design 탭 Day · Case — 오늘(14일)부터 28일까지만 고를 수 있는 달력. 고른 날은 20일 */
+const LIMIT = { minDate: TODAY, maxDate: new Date(2026, 9, 28) };
+export function DatePickerLimitFigure({ field = false }: { field?: boolean }) {
+  return (
+    <div style={{ display: 'inline-flex', flexDirection: 'column', gap: 4 }}>
+      {field && <DatePicker size="md" value={DAY} today={TODAY} {...LIMIT} />}
+      <Calendar value={DAY} today={TODAY} {...LIMIT} />
+    </div>
+  );
+}
+
 /* ── Code 탭 살아있는 예제 ─────────────────────────────── */
 
 export function DatePickerSingleDemo() {
@@ -90,6 +101,17 @@ const FUTURE_PRESETS: DatePreset[] = [
   { label: '앞으로 1주', range: (today) => ({ start: today, end: addDays(today, 6) }) },
   { label: '앞으로 2주', range: (today) => ({ start: today, end: addDays(today, 13) }) },
 ];
+
+/** 오늘부터 30일 안에서만 — 지난 날과 그 뒤는 눌리지 않는다 */
+export function DatePickerLimitDemo() {
+  const [date, setDate] = useState<Date | null>(null);
+  const [today] = useState(() => new Date());
+  return (
+    <FormField label="예약일" helper="오늘부터 30일 안에서 골라 주세요" style={{ width: 280, maxWidth: '100%' }}>
+      <DatePicker value={date} onChange={setDate} minDate={today} maxDate={addDays(today, 30)} />
+    </FormField>
+  );
+}
 
 export function DatePickerFuturePresetsDemo() {
   const [range, setRange] = useState<DateRange>({ start: null, end: null });

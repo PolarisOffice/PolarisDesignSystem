@@ -13,12 +13,13 @@ import {
   DATE_PICKER_CASES,
   DATE_PICKER_COLOR_SPEC,
   DATE_PICKER_DAY_STATES,
+  DATE_PICKER_JUMP_LEVELS,
   DATE_PICKER_MODES,
   DATE_PICKER_SIZE_SPEC,
   DATE_PICKER_USAGE,
   DATE_PICKER_CODE_RULES,
 } from './date-picker.data';
-import { CalendarFigure, DatePickerFigure, DatePickerInputCase } from './date-picker.demo';
+import { CalendarFigure, DatePickerFigure, DatePickerInputCase, DatePickerLimitFigure } from './date-picker.demo';
 import s from './date-picker.module.css';
 
 /** 옵션 그림 한 벌 — 이름표 아래 실물. Design 탭 그림이라 눌리지 않는다(inert) */
@@ -93,9 +94,18 @@ export default function DatePickerDesign() {
       <H3>Day</H3>
       <p>하루 칸은 상태에 따라 모양이 달라요.</p>
       <DemoSurface>
-        <div className={s.casePreview} inert aria-hidden="true">
-          <CalendarFigure mode="range" />
-        </div>
+        <DemoRow gap="wide">
+          <DemoCol label="기간을 골랐을 때">
+            <span inert aria-hidden="true">
+              <CalendarFigure mode="range" />
+            </span>
+          </DemoCol>
+          <DemoCol label="14일부터 28일까지만 고를 수 있을 때">
+            <span inert aria-hidden="true">
+              <DatePickerLimitFigure />
+            </span>
+          </DemoCol>
+        </DemoRow>
       </DemoSurface>
       <SpecTable
         caption="하루 칸 상태"
@@ -106,12 +116,26 @@ export default function DatePickerDesign() {
         rows={DATE_PICKER_DAY_STATES.map((d) => ({ name: <strong>{d.name}</strong>, desc: d.desc }))}
       />
 
+      <H3>Month · Year</H3>
+      <p>연도를 넘나드는 날짜는 한 달씩 넘기지 않고 제목을 눌러 바로 건너가요. 아래 달력의 제목을 눌러 보세요.</p>
+      <DemoSurface>
+        <CalendarFigure />
+      </DemoSurface>
+      <SpecTable
+        caption="제목을 누를 때 바뀌는 칸"
+        columns={[
+          { key: 'name', header: '칸', width: '24%' },
+          { key: 'desc', header: '하는 일', width: '76%' },
+        ]}
+        rows={DATE_PICKER_JUMP_LEVELS.map((d) => ({ name: <strong>{d.name}</strong>, desc: d.desc }))}
+      />
+
       <H2>Case</H2>
       <CaseList>
         {DATE_PICKER_CASES.map((c) => (
           <CaseBlock key={c.n} badge={c.n} title={c.title} sub={c.desc}>
             <div className={s.casePreview} inert aria-hidden="true">
-              {c.id === 'input' ? <DatePickerInputCase /> : <DatePickerFigure mode={c.id} />}
+              {c.id === 'input' ? <DatePickerInputCase /> : c.id === 'limit' ? <DatePickerLimitFigure field /> : <DatePickerFigure mode={c.id} />}
             </div>
           </CaseBlock>
         ))}

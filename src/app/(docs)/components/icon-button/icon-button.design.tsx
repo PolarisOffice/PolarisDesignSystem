@@ -32,15 +32,14 @@ import s from './icon-button.module.css';
  * 프리뷰는 그림이라 inert 로 클릭·포커스를 막는다(Toggle 과 같은 결정) — 살아있는 데모는 Code 탭에 있다.
  */
 
-const ICONS: Record<IconButtonCaseSample['icons'][number], (size: number) => ReactNode> = {
-  search: (n) => <SearchIcon size={n} />,
-  user: (n) => <UserIcon size={n} />,
-  more: (n) => <MoreIcon size={n} />,
-  download: (n) => <DownloadIcon size={n} />,
-  filter: (n) => <FilterIcon size={n} />,
-  close: (n) => <CloseIcon size={n} />,
+const ICONS: Record<IconButtonCaseSample['icons'][number], ReactNode> = {
+  search: <SearchIcon />,
+  user: <UserIcon />,
+  more: <MoreIcon />,
+  download: <DownloadIcon />,
+  filter: <FilterIcon />,
+  close: <CloseIcon />,
 };
-const glyph = (box: 40 | 32 | 28) => (box === 40 ? 20 : 16);
 
 /** State 표의 실물 — 마우스를 올리거나 누른 모습은 그 상태의 면을 style 로 덮어 그린다 */
 const STATE_FACE: Record<(typeof ICON_BUTTON_STATES)[number]['state'], { ghost?: CSSProperties; filled?: CSSProperties; disabled?: boolean }> = {
@@ -94,7 +93,7 @@ export default function IconButtonDesign() {
 
       <H3>Size</H3>
       <p>
-        40 · 32 · 28 세 단계예요. 아이콘은 40 에 20, 32 · 28 에 16 이고, 모서리는 같은 높이의 Button 과 같아요.
+        40 · 32 · 28 세 단계예요. 아이콘은 40 에 24, 32 에 20, 28 에 16 이고, 모서리는 같은 높이의 Button 과 같아요.
       </p>
       <SpecTable
         caption="크기별 아이콘 · 모서리 · 쓰는 자리"
@@ -153,7 +152,7 @@ export default function IconButtonDesign() {
           <CaseBlock key={c.n} badge={c.n} title={c.title} sub={c.desc}>
             <div className={s.casePreview} inert aria-hidden="true">
               {c.sample.icons.map((k) => (
-                <IconButton key={k} size={c.sample.size} variant={c.sample.variant} icon={ICONS[k](glyph(c.sample.size))} />
+                <IconButton key={k} size={c.sample.size} variant={c.sample.variant} icon={ICONS[k]} />
               ))}
             </div>
           </CaseBlock>

@@ -100,8 +100,8 @@ export const CHECKBOX_CASES: readonly {
 /** Checkbox size — Figma 세트 Size=21 / Size=16(box 2026-10-08, check 2026-10-12).
  *  체크·막대 표시는 박스 비율대로 줄어요. radius 는 box 기준 */
 export const CHECKBOX_SIZES = [
-  { size: 'md', box: '21×21px', hit: '32×32px', radius: '--radius-xs (6px)', use: '기본' },
-  { size: 'sm', box: '16×16px', hit: '24×24px', radius: '--radius-xxs (4px)', use: '표처럼 14px 글자 옆' },
+  { size: 'md', box: '21×21px', hit: '32×32px', radius: '--radius-xs (6px)', border: '2px', use: '기본' },
+  { size: 'sm', box: '16×16px', hit: '24×24px', radius: '--radius-xxs (4px)', border: '1.5px', use: '표처럼 14px 글자 옆' },
 ] as const;
 
 /** 치수 행은 md 기준이에요. sm 은 위 CHECKBOX_SIZES 표를 따라요 */
@@ -109,7 +109,7 @@ export const CHECKBOX_SPEC = [
   { prop: 'size (md)', value: '21×21px', desc: '터치 영역 32×32. sm 은 위 Size 표를 봐요' },
   // 2026-08-28 Radius 스펙 확정 — 구 7px(실측 6.8) → radius-xs 6px 토큰
   { prop: 'border-radius', value: '--radius-xs (6px)', desc: '' },
-  { prop: 'border (unchecked)', value: '2px solid --color-line-normal (#c9cdd2)', desc: '' },
+  { prop: 'border (unchecked)', value: '2px solid --color-line-normal (#c9cdd2)', desc: 'sm 은 1.5px' },
   { prop: 'background (checked)', value: '--color-accent-normal (#1d7ff9)', desc: '테두리도 같은 색' },
   { prop: 'accent tone', value: 'brand --color-accent-normal · ai --color-ai-normal', desc: 'Figma purple variant' },
   { prop: 'check icon', value: '11×8px', desc: 'stroke white 2px' },

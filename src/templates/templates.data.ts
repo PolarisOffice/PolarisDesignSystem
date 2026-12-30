@@ -109,7 +109,7 @@ export const TEMPLATES: TemplateMeta[] = [
       { title: '제목 옆 보조 동작', desc: '삭제 · 불러오기처럼 가끔 쓰는 동작. 넓은 화면은 버튼, 좁은 화면은 ⋯ 메뉴' },
       { title: '구역', desc: '칸이 많으면 대여 정보 · 연락처처럼 구역 제목으로 나눠요' },
       { title: '입력 항목', desc: '제목 · 입력칸 · 도움말이 한 묶음. 꼭 채울 칸은 표시하고, 오류는 칸 아래 문구로' },
-      { title: '여러 개를 붙이는 항목', desc: '첨부 · 자료처럼 여러 개를 붙이면 카드 하나에 담아요. 제목(개수) + 추가 버튼 + 목록' },
+      { title: '첨부', desc: '파일은 FileUpload 입력칸형으로 받아요. 형식 · 크기 안내는 도움말, 고른 파일은 아래 목록' },
       { title: '옆 요약', desc: '고른 내용이 바로바로 채워지는 요약. 넓은 화면에서만 옆에 서요' },
       { title: '버튼 줄', desc: '맨 아래 취소 · 보내기. 화면이 길면 아래에 붙어 따라와요' },
     ],
@@ -129,7 +129,7 @@ export const TEMPLATES: TemplateMeta[] = [
       '고르는 값이 두세 개고 이름이 짧으면 펼쳐 두고(Segment Control Outlined), 설명이 필요하면 라디오로, 많으면 목록에서 고르게 해요',
       '날짜는 Date Picker 로 받고, 기간은 시작일 ~ 종료일을 칸 하나(기간 모드)로 받아요',
       '켜고 끄기는 Checkbox 로 받아요. Toggle 은 누르는 순간 적용되는 설정 화면 몫이에요',
-      '첨부처럼 여러 개를 붙이는 항목은 카드에 담고, 추가 방법이 여럿이어도 버튼은 하나로 둬요',
+      '파일 첨부는 브라우저 기본 파일 입력칸 대신 FileUpload 를 써요. 맞지 않는 파일은 목록에 이유와 함께 남겨요',
       '삭제처럼 되돌릴 수 없는 동작은 제목 옆 보조 동작에 두고, 누르면 확인 팝업을 띄워요',
     ],
     dont: [
@@ -160,7 +160,7 @@ export const TEMPLATES: TemplateMeta[] = [
       '요약은 Card title="신청 요약" flush 안에 ListRow 를 쌓고, 값은 trailing 에 둬요. 옆 칸 제목은 본문 구역 제목(20)보다 한 단 낮은 Card 제목(14)이에요',
       'moreActions 는 제목 옆 보조 동작이에요. 삭제는 onClick 에서 확인 Popup 을 열고, 버튼 줄의 actionMessage 에는 문구만 넣어요',
       'Checkbox 의 description 은 레이블 아래 한 줄 설명이에요. 설명까지 눌리고 들여쓰기는 컴포넌트가 맞춰요',
-      '첨부 같은 목록은 Card flush 안에 ListRow 를 쌓아요. 줄은 카드 제목과 같은 선에서 시작해요',
+      '첨부는 FormField 안에 FileUpload 를 넣고 files · onSelect · onRemove 로 목록을 들고 있어요',
     ],
   },
   {

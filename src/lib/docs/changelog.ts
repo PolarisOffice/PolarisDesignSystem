@@ -39,6 +39,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '2.2.0',
+    date: '2026.12.28',
+    summary: '파일을 골라 올리는 File Upload 를 추가했고, 날짜 선택기에서 제목을 눌러 월·연도로 바로 건너갈 수 있게 됐어요.',
+    added: [
+      '**FileUpload** 파일을 골라 올리는 칸을 추가했어요. 화면의 주된 일이면 영역형(`variant="dropzone"`), 폼의 한 칸이면 입력칸형(기본)을 써요. 입력칸형은 Input Field 와 같은 `size` lg 48 · md 40 · sm 32 가 있어요. 고른 파일은 아래 목록에 끝남 · 올리는 중 · 실패로 보이고, X 를 누르면 부드럽게 접히며 빠져요.',
+      '**FilePlusIcon** 파일 더하기 아이콘을 추가했어요.',
+    ],
+    changed: [
+      '**DatePicker** 달력 제목(예: 2026년 12월)을 누르면 12개월 칸, 한 번 더 누르면 12년 칸으로 바뀌어요. 연도를 넘나드는 날짜를 한 달씩 넘기지 않고 고를 수 있어요. 코드는 그대로 쓰면 돼요.',
+      '**DatePicker · Calendar** 고를 수 있는 처음과 끝 날짜를 `minDate` · `maxDate`로 정할 수 있어요. 벗어난 날 · 월 · 연도 · 빠른 선택은 흐려지고 눌리지 않아요. 직접 쳐서 벗어나면 칸 아래에 알려 줘요.',
+      '**Checkbox** sm 미선택 테두리를 2에서 1.5로 가늘게 했어요. md는 그대로 2예요.',
+    ],
+  },
+  {
     version: '2.1.0',
     date: '2026.11.30',
     summary: '화면 맨 아래 바닥(푸터) 템플릿과 알약 배지(PillBadge)가 들어오고, 폼 안 세그먼트 · 라디오 · 날짜 선택기가 FormField와 연결됐어요.',

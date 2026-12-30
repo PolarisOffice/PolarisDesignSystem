@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 
 import { color, font, motion, radius, shadow } from '../../tokens.js';
 import { withSupported } from '../../supported.js';
-import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '../../icons/index.js';
+import { CalendarIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from '../../icons/index.js';
 import { InputField } from '../input/index.js';
 import { useMedia } from '../table/cell.js';
 import { useFormFieldControl } from '../form-field/context.js';
@@ -31,6 +31,23 @@ const FADE_OUT = 100;
 const SLIDE = 4;
 const REDUCE_MOTION = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FORMAT_ERROR = '날짜를 YYYY.MM.DD 형식으로 입력해 주세요.';
+
+/** 고를 수 있는 처음 · 끝 날짜(그날 포함). 시각은 버린다 */
+type Limits = { min: Date | null; max: Date | null };
+const limitsOf = (p: { minDate?: Date; maxDate?: Date }): Limits => ({
+  min: p.minDate ? startOfDay(p.minDate) : null,
+  max: p.maxDate ? startOfDay(p.maxDate) : null,
+});
+/** from ~ to 가 모두 고를 수 있는 날인가 */
+const within = ({ min, max }: Limits, from: Date, to: Date = from) => (!min || from >= min) && (!max || to <= max);
+/** from ~ to 에 고를 수 있는 날이 하루라도 있는가 — 월 · 연 칸 */
+const overlaps = ({ min, max }: Limits, from: Date, to: Date) => (!min || to >= min) && (!max || from <= max);
+const limitError = ({ min, max }: Limits) =>
+  min && max
+    ? `${formatDate(min)}부터 ${formatDate(max)}까지 고를 수 있어요.`
+    : min
+      ? `${formatDate(min)}부터 고를 수 있어요.`
+      : `${formatDate(max as Date)}까지 고를 수 있어요.`;
 
 /** 기본 빠른 선택 — 오늘까지를 끝으로 잡는다(조회 화면은 앞날을 고를 일이 드물다) */
 export const DEFAULT_DATE_PRESETS: DatePreset[] = [
@@ -76,12 +93,14 @@ function Day({
   role,
   outside,
   today,
+  disabled,
   onPick,
 }: {
   date: Date;
   role: DayRole;
   outside: boolean;
   today: boolean;
+  disabled: boolean;
   onPick: (d: Date) => void;
 }) {
   const [hover, setHover] = useState(false);
@@ -90,13 +109,14 @@ function Day({
   // 양 끝 칸은 안쪽 절반에만 띠를 깐다 — 시작=오른쪽, 끝=왼쪽
   const strip =
     role === 'between' ? { left: 0, width: CELL } : role === 'start' ? { left: CELL / 2, width: CELL / 2 } : role === 'end' ? { left: 0, width: CELL / 2 } : null;
-  const fg = filled ? color.staticWhite : today ? color.accentNormal : outside ? color.labelAssistive : color.labelNormal;
-  const bg = filled ? color.accentNormal : role === 'between' ? 'transparent' : hover ? color.interactionHover : 'transparent';
+  const fg = filled ? color.staticWhite : disabled ? color.labelAssistive : today ? color.accentNormal : outside ? color.labelAssistive : color.labelNormal;
+  const bg = filled ? color.accentNormal : role === 'between' ? 'transparent' : hover && !disabled ? color.interactionHover : 'transparent';
   return (
     <span style={{ position: 'relative', display: 'block', width: CELL, height: CELL }}>
       {strip && <span aria-hidden style={{ position: 'absolute', top: 0, height: CELL, background: color.subFill, ...strip }} />}
       <button
         type="button"
+        disabled={disabled}
         onClick={() => onPick(date)}
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
@@ -106,13 +126,14 @@ function Day({
         aria-current={today ? 'date' : undefined}
         style={{
           ...plainButton,
-          ...text(font.body3Size, filled || today ? 700 : 400, fg),
+          ...text(font.body3Size, filled || (today && !disabled) ? 700 : 400, fg),
           position: 'relative',
           justifyContent: 'center',
           width: CELL,
           height: CELL,
           borderRadius: radius.sm,
           background: bg,
+          cursor: disabled ? 'not-allowed' : 'pointer',
           outline: ring ? `2px solid ${color.accentNormal}` : 'none',
           outlineOffset: -2,
         }}
@@ -123,7 +144,7 @@ function Day({
   );
 }
 
-function NavButton({ dir, onClick }: { dir: 'prev' | 'next'; onClick: () => void }) {
+function NavButton({ dir, label, onClick }: { dir: 'prev' | 'next'; label: string; onClick: () => void }) {
   const [hover, setHover] = useState(false);
   const { ring, handlers } = useRing();
   return (
@@ -133,7 +154,7 @@ function NavButton({ dir, onClick }: { dir: 'prev' | 'next'; onClick: () => void
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       {...handlers}
-      aria-label={dir === 'prev' ? '이전 달' : '다음 달'}
+      aria-label={label}
       style={{
         ...plainButton,
         justifyContent: 'center',
@@ -150,7 +171,8 @@ function NavButton({ dir, onClick }: { dir: 'prev' | 'next'; onClick: () => void
   );
 }
 
-function PresetButton({ label, selected, onClick, narrow }: { label: string; selected: boolean; onClick: () => void; narrow?: boolean }) {
+/** 달력 위 제목 — 누르면 일 → 월 → 연 칸으로 바뀐다(연도를 넘나드는 업무 화면 피드백, 2026-12) */
+function TitleButton({ label, expandable, onClick }: { label: string; expandable: boolean; onClick: () => void }) {
   const [hover, setHover] = useState(false);
   const { ring, handlers } = useRing();
   return (
@@ -160,16 +182,79 @@ function PresetButton({ label, selected, onClick, narrow }: { label: string; sel
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       {...handlers}
+      disabled={!expandable}
+      aria-label={expandable ? `${label}, 연·월 고르기` : label}
+      style={{
+        ...plainButton,
+        ...text(font.body2Size, 500, color.labelNormal),
+        gap: 2,
+        height: 28,
+        padding: '0 6px',
+        borderRadius: radius.sm,
+        background: expandable && hover ? color.interactionHover : 'transparent',
+        outline: ring ? `2px solid ${color.accentNormal}` : 'none',
+        cursor: expandable ? 'pointer' : 'default',
+      }}
+    >
+      <span aria-live="polite">{label}</span>
+      {expandable && <ChevronDownIcon size={16} style={{ color: color.labelNeutral }} />}
+    </button>
+  );
+}
+
+/** 월 · 연 칸 하나 — 고른 값은 파란 면, 오늘이 든 칸은 파란 글자(하루 칸과 같은 규칙) */
+function PickCell({ label, selected, current, disabled, onClick }: { label: string; selected: boolean; current: boolean; disabled: boolean; onClick: () => void }) {
+  const [hover, setHover] = useState(false);
+  const { ring, handlers } = useRing();
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      onClick={onClick}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      {...handlers}
+      aria-pressed={selected}
+      aria-current={current ? 'date' : undefined}
+      style={{
+        ...plainButton,
+        ...text(font.body3Size, selected || (current && !disabled) ? 700 : 400, selected ? color.staticWhite : disabled ? color.labelAssistive : current ? color.accentNormal : color.labelNormal),
+        justifyContent: 'center',
+        height: '100%',
+        borderRadius: radius.sm,
+        background: selected ? color.accentNormal : hover && !disabled ? color.interactionHover : 'transparent',
+        cursor: disabled ? 'not-allowed' : 'pointer',
+        outline: ring ? `2px solid ${color.accentNormal}` : 'none',
+        outlineOffset: -2,
+      }}
+    >
+      {label}
+    </button>
+  );
+}
+
+function PresetButton({ label, selected, disabled, onClick, narrow }: { label: string; selected: boolean; disabled: boolean; onClick: () => void; narrow?: boolean }) {
+  const [hover, setHover] = useState(false);
+  const { ring, handlers } = useRing();
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      onClick={onClick}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      {...handlers}
       aria-pressed={selected}
       style={{
         ...plainButton,
-        ...text(font.body3Size, selected ? 700 : 400, selected ? color.labelNormal : color.labelNeutral),
+        ...text(font.body3Size, selected ? 700 : 400, selected ? color.labelNormal : disabled ? color.labelAssistive : color.labelNeutral),
         // 좁은 화면은 위쪽 한 줄에 글자 폭대로 늘어선다
         width: narrow ? 'auto' : 104,
         height: CELL,
         padding: '0 10px',
         borderRadius: radius.sm,
-        background: selected ? color.fillNormal : hover ? color.interactionHover : 'transparent',
+        background: selected ? color.fillNormal : hover && !disabled ? color.interactionHover : 'transparent',
+        cursor: disabled ? 'not-allowed' : 'pointer',
         outline: ring ? `2px solid ${color.accentNormal}` : 'none',
         whiteSpace: 'nowrap',
       }}
@@ -185,6 +270,7 @@ function PresetButton({ label, selected, onClick, narrow }: { label: string; sel
  */
 function CalendarBase(props: CalendarProps) {
   const today = startOfDay(props.today ?? new Date());
+  const limits = limitsOf(props);
   const range = props.mode === 'range';
   const single = props.mode === 'range' ? null : props.value ?? null;
   const committed: DateRange = props.mode === 'range' ? props.value ?? { start: null, end: null } : { start: null, end: null };
@@ -192,7 +278,8 @@ function CalendarBase(props: CalendarProps) {
   const [pending, setPending] = useState<Date | null>(null);
   const anchor = range ? committed.start : single;
   const [view, setView] = useState(() => {
-    const d = anchor ?? today;
+    // 고른 날이 없으면 오늘이 든 달. 오늘을 고를 수 없으면 고를 수 있는 가장 가까운 달
+    const d = anchor ?? (limits.min && today < limits.min ? limits.min : limits.max && today > limits.max ? limits.max : today);
     return { y: d.getFullYear(), m: d.getMonth() };
   });
 
@@ -215,7 +302,13 @@ function CalendarBase(props: CalendarProps) {
     props.onChange?.(d < pending ? { start: d, end: pending } : { start: pending, end: d });
   };
 
-  const move = (n: number) => setView(({ y, m }) => ({ y: m + n < 0 ? y - 1 : m + n > 11 ? y + 1 : y, m: (m + n + 12) % 12 }));
+  const move = (n: number) => setView(({ y, m }) => ({ y: Math.floor((y * 12 + m + n) / 12), m: (((m + n) % 12) + 12) % 12 }));
+  // 제목을 누르면 일 → 월(12개월) → 연(12년) 칸. 화살표는 그 단위만큼 넘긴다
+  const [level, setLevel] = useState<'day' | 'month' | 'year'>('day');
+  const decade = Math.floor(view.y / 12) * 12;
+  const step = (dir: 1 | -1) => (level === 'day' ? move(dir) : move(dir * (level === 'month' ? 12 : 144)));
+  const weeks = monthWeeks(view.y, view.m);
+  const dayAreaHeight = 24 + 8 + weeks.length * CELL + (weeks.length - 1) * GAP;
 
   const presets = props.mode === 'range' && props.presets !== false ? props.presets ?? DEFAULT_DATE_PRESETS : null;
   // 빠른 선택 + 달력은 폭이 380 가까이 된다 — 좁은 화면(479 이하)은 빠른 선택을 달력 위 한 줄로 올린다(2026-11-02 모바일 검수)
@@ -254,6 +347,7 @@ function CalendarBase(props: CalendarProps) {
                 key={p.label}
                 label={p.label}
                 narrow={narrow}
+                disabled={!within(limits, startOfDay(r.start), startOfDay(r.end))}
                 selected={!pending && sameDay(committed.start, r.start) && sameDay(committed.end, r.end)}
                 onClick={() => {
                   setPending(null);
@@ -267,29 +361,70 @@ function CalendarBase(props: CalendarProps) {
       )}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <NavButton dir="prev" onClick={() => move(-1)} />
-          <span aria-live="polite" style={text(font.body2Size, 500, color.labelNormal)}>
-            {view.y}년 {view.m + 1}월
-          </span>
-          <NavButton dir="next" onClick={() => move(1)} />
+          <NavButton dir="prev" label={level === 'day' ? '이전 달' : level === 'month' ? '이전 해' : '이전 12년'} onClick={() => step(-1)} />
+          <TitleButton
+            label={level === 'year' ? `${decade}년 – ${decade + 11}년` : level === 'month' ? `${view.y}년` : `${view.y}년 ${view.m + 1}월`}
+            expandable={level !== 'year'}
+            onClick={() => setLevel(level === 'day' ? 'month' : 'year')}
+          />
+          <NavButton dir="next" label={level === 'day' ? '다음 달' : level === 'month' ? '다음 해' : '다음 12년'} onClick={() => step(1)} />
         </div>
-        <div aria-hidden style={{ display: 'flex' }}>
-          {WEEKDAYS.map((w) => (
-            <span key={w} style={{ ...text(font.caption1Size, 400, color.labelAssistive), width: CELL, height: 24, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              {w}
-            </span>
-          ))}
-        </div>
-        {/* ponytail: 칸 사이 방향키 이동은 없다(Tab 으로 순서대로) — 요청이 오면 roving tabindex 로 */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: GAP }}>
-          {monthWeeks(view.y, view.m).map((week) => (
-            <div key={week[0].getTime()} style={{ display: 'flex' }}>
-              {week.map((d) => (
-                <Day key={d.getTime()} date={d} role={roleOf(d)} outside={d.getMonth() !== view.m} today={sameDay(d, today)} onPick={pick} />
+        {level === 'day' ? (
+          <>
+            <div aria-hidden style={{ display: 'flex' }}>
+              {WEEKDAYS.map((w) => (
+                <span key={w} style={{ ...text(font.caption1Size, 400, color.labelAssistive), width: CELL, height: 24, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  {w}
+                </span>
               ))}
             </div>
-          ))}
-        </div>
+            {/* ponytail: 칸 사이 방향키 이동은 없다(Tab 으로 순서대로) — 요청이 오면 roving tabindex 로 */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: GAP }}>
+              {weeks.map((week) => (
+                <div key={week[0].getTime()} style={{ display: 'flex' }}>
+                  {week.map((d) => (
+                    <Day key={d.getTime()} date={d} role={roleOf(d)} outside={d.getMonth() !== view.m} today={sameDay(d, today)} disabled={!within(limits, d)} onPick={pick} />
+                  ))}
+                </div>
+              ))}
+            </div>
+          </>
+        ) : (
+          // 월 · 연 칸은 3열 4줄 — 하루 칸 자리와 같은 높이라 패널이 출렁이지 않는다
+          <div
+            role="group"
+            aria-label={level === 'month' ? '월 고르기' : '연도 고르기'}
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gridTemplateRows: 'repeat(4, 1fr)', gap: GAP * 2, width: CELL * 7, height: dayAreaHeight }}
+          >
+            {level === 'month'
+              ? Array.from({ length: 12 }, (_, i) => (
+                  <PickCell
+                    key={i}
+                    label={`${i + 1}월`}
+                    selected={!!anchor && anchor.getFullYear() === view.y && anchor.getMonth() === i}
+                    current={today.getFullYear() === view.y && today.getMonth() === i}
+                    disabled={!overlaps(limits, new Date(view.y, i, 1), new Date(view.y, i + 1, 0))}
+                    onClick={() => {
+                      setView({ y: view.y, m: i });
+                      setLevel('day');
+                    }}
+                  />
+                ))
+              : Array.from({ length: 12 }, (_, i) => decade + i).map((y) => (
+                  <PickCell
+                    key={y}
+                    label={`${y}`}
+                    selected={!!anchor && anchor.getFullYear() === y}
+                    current={today.getFullYear() === y}
+                    disabled={!overlaps(limits, new Date(y, 0, 1), new Date(y, 11, 31))}
+                    onClick={() => {
+                      setView({ y, m: view.m });
+                      setLevel('month');
+                    }}
+                  />
+                ))}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -302,7 +437,7 @@ export const Calendar = withSupported(CalendarBase, { mode: ['single', 'range'],
  * 입력칸에 YYYY.MM.DD(기간은 `시작 ~ 종료`)로 직접 칠 수도 있다. 칸을 벗어나거나 Enter 를 누르면 읽는다.
  */
 function DatePickerBase(props: DatePickerProps) {
-  const { error, placeholder, disabled, width, today, id, className } = props;
+  const { error, placeholder, disabled, width, today, minDate, maxDate, id, className } = props;
   // FormField 안이면 제목은 FormField 가 그린다 — 자기 제목(xl)을 그리지 않고 폼 크기·칸 채우기로(2.1.0).
   // id·도움말·필수·오류는 안의 InputField 가 컨텍스트에서 받는다
   const formField = useFormFieldControl();
@@ -346,7 +481,8 @@ function DatePickerBase(props: DatePickerProps) {
   const value = controlled ? props.value ?? null : inner;
   // 치는 중인 글자. null 이면 값에서 만든 글자를 보여 준다
   const [draft, setDraft] = useState<string | null>(null);
-  const [badFormat, setBadFormat] = useState(false);
+  // 직접 친 값의 오류 문구 — 형식이 틀렸거나 고를 수 없는 날짜
+  const [draftError, setDraftError] = useState<string | null>(null);
 
   const shown = (() => {
     if (!value) return '';
@@ -357,7 +493,7 @@ function DatePickerBase(props: DatePickerProps) {
   const commit = (next: Date | DateRange | null) => {
     if (!controlled) setInner(next);
     setDraft(null);
-    setBadFormat(false);
+    setDraftError(null);
     if (props.mode === 'range') props.onChange?.((next as DateRange | null) ?? { start: null, end: null });
     else props.onChange?.(next as Date | null);
   };
@@ -366,8 +502,11 @@ function DatePickerBase(props: DatePickerProps) {
     if (draft === null) return;
     if (!draft.trim()) return commit(null);
     const parsed = range ? parseRange(draft) : parseDate(draft);
-    if (parsed) commit(parsed);
-    else setBadFormat(true);
+    if (!parsed) return setDraftError(FORMAT_ERROR);
+    const limits = limitsOf(props);
+    const ok = parsed instanceof Date ? within(limits, parsed) : !parsed.start || !parsed.end || within(limits, parsed.start, parsed.end);
+    if (ok) commit(parsed);
+    else setDraftError(limitError(limits));
   };
 
   useEffect(() => {
@@ -431,11 +570,11 @@ function DatePickerBase(props: DatePickerProps) {
         leftIcon={<CalendarIcon />}
         // 제목은 lg 만 그린다(InputField). lg 빈 칸은 제목을 보여 주고, 눌러서 제목이 올라가면 형식 안내를 띄운다
         placeholder={placeholder ?? (label && size === 'xl' && !focused ? undefined : range ? 'YYYY.MM.DD ~ YYYY.MM.DD' : 'YYYY.MM.DD')}
-        error={error ?? (badFormat ? FORMAT_ERROR : undefined)}
+        error={error ?? draftError ?? undefined}
         value={draft ?? shown}
         onChange={(e) => {
           setDraft(e.currentTarget.value);
-          setBadFormat(false);
+          setDraftError(null);
         }}
         onClick={() => setOpen(true)}
         onFocus={() => setFocused(true)}
@@ -484,6 +623,8 @@ function DatePickerBase(props: DatePickerProps) {
               value={(value as DateRange | null) ?? undefined}
               presets={props.presets}
               today={today}
+              minDate={minDate}
+              maxDate={maxDate}
               onChange={(r) => {
                 commit(r);
                 setOpen(false);
@@ -493,6 +634,8 @@ function DatePickerBase(props: DatePickerProps) {
             <Calendar
               value={value as Date | null}
               today={today}
+              minDate={minDate}
+              maxDate={maxDate}
               onChange={(d) => {
                 commit(d);
                 setOpen(false);

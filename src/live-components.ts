@@ -29,6 +29,8 @@ import { CheckboxDemo, IconButtonDemo, RadioDemo, SegmentDemo, TabDemo, ToggleDe
 import { LoadingDemo } from './live-demos/LoadingDemos';
 import { ActionBarDemo, CardDemo, FormFieldDemo, GnbDemo, ListRowDemo, LnbDemo, PageHeaderDemo, StackDemo, StatusBadgeDemo, TextareaDemo } from './live-demos/LayoutDemos';
 
+import { FileUploadDemo } from './app/(docs)/components/file-upload/file-upload.demo';
+
 import type { ComponentType } from 'react';
 
 type LiveMap = Record<string, Record<string, ComponentType<Record<string, unknown>>>>;
@@ -61,6 +63,7 @@ export const LIVE_COMPONENTS: LiveMap = {
     chip: ChipDemo as ComponentType<Record<string, unknown>>,
     'date-picker': DatePickerDemo as ComponentType<Record<string, unknown>>,
     loading: LoadingDemo as ComponentType<Record<string, unknown>>,
+    'file-upload': FileUploadDemo as ComponentType<Record<string, unknown>>,
     textarea: TextareaDemo as ComponentType<Record<string, unknown>>,
     'form-field': FormFieldDemo as ComponentType<Record<string, unknown>>,
     'page-header': PageHeaderDemo as ComponentType<Record<string, unknown>>,

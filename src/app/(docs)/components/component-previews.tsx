@@ -5,6 +5,7 @@ import {
   Checkbox,
   Chip,
   DownloadIcon,
+  FileUpload,
   FormField,
   Inline,
   InputField,
@@ -158,6 +159,11 @@ export const COMPONENT_PREVIEWS: Record<string, ReactNode> = {
     </div>
   ),
   'date-picker': <DatePickerFigure mode="range" size="sm" open={false} />,
+  'file-upload': (
+    <div style={{ width: 200 }}>
+      <FileUpload />
+    </div>
+  ),
   'form-field': (
     <div style={{ width: 200 }}>
       <FormField label="이메일" required helper="회사 이메일">

@@ -123,6 +123,7 @@ export const font = {
   body2Size: typography.body2FontSize,
   body3Size: typography.body3FontSize,
   caption1Size: typography.caption1FontSize,
+  caption2Size: typography.caption2FontSize,
 
   /** 역할별 줄높이 — 크기와 짝으로 쓴다(body2 1.5 · caption1 1.3) */
   heading2LineHeight: typography.heading2LineHeight,
@@ -131,4 +132,5 @@ export const font = {
   body2LineHeight: typography.body2LineHeight,
   body3LineHeight: typography.body3LineHeight,
   caption1LineHeight: typography.caption1LineHeight,
+  caption2LineHeight: typography.caption2LineHeight,
 } as const;

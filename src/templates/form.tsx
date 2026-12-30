@@ -4,15 +4,13 @@ import { useState } from 'react';
 import {
   AppShell,
   Button,
-  Card,
   Checkbox,
   DatePicker,
+  FileUpload,
   FormField,
   Gnb,
   IconButton,
   InputField,
-  ListRow,
-  MoreIcon,
   Popup,
   Radio,
   RadioGroup,
@@ -23,6 +21,7 @@ import {
   Textarea,
   UserIcon,
   type DateRange,
+  type FileUploadItem,
   FormTemplate,
 } from '@polarisoffice/pds-react';
 
@@ -30,7 +29,7 @@ import {
  * 템플릿 · 입력 폼
  * 여러 칸을 채워 한 번에 보내는 화면(신청서 · 등록). 옆에는 지금까지 고른 내용을 요약한다.
  * 임시 저장해 둔 신청서를 이어 쓰는 견본 — 제목 옆 보조 동작(신청서 삭제 + 확인 팝업), 켜고 끄기는 Checkbox,
- * 여러 개를 붙이는 첨부는 카드로 보인다(2.1.0).
+ * 첨부는 FileUpload 입력칸형(2.2.0).
  * 화면 틀 1(GNB 가운데 메뉴). 데이터는 지어낸 견본이다.
  */
 
@@ -52,6 +51,7 @@ export default function FormScreen({ state = 'ready' }: { state?: FormTemplateSt
   const [reason, setReason] = useState('');
   const [phone, setPhone] = useState(showErrors ? '010-12' : '');
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [files, setFiles] = useState<FileUploadItem[]>([{ id: 'plan', name: '12월 고객사 출장 계획서.pdf', size: 1.2 * 1024 * 1024 }]);
 
   return (
     <AppShell
@@ -111,19 +111,28 @@ export default function FormScreen({ state = 'ready' }: { state?: FormTemplateSt
           {
             title: '첨부',
             children: (
-              // 여러 개를 붙이는 항목은 카드 — 제목(개수) + 추가 버튼 하나 + 목록
-              <Card
-                title="파일 1개"
-                description="출장 계획서처럼 대여 이유를 보여 주는 문서. PDF · 이미지 10MB까지"
-                action={<Button variant="default" size={24}>파일 추가</Button>}
-                flush
-              >
-                <ListRow
-                  title="12월 고객사 출장 계획서.pdf"
-                  description="PDF · 1.2MB"
-                  trailing={<IconButton size={28} aria-label="12월 고객사 출장 계획서.pdf 더보기" icon={<MoreIcon />} />}
+              // 첨부는 FileUpload 입력칸형 — 형식 · 크기 안내는 FormField 도움말, 고른 파일은 아래 목록(2.2.0)
+              <FormField label="대여 이유 문서" helper="출장 계획서처럼 대여 이유를 보여 주는 문서. PDF · 이미지 30MB까지">
+                <FileUpload
+                  accept=".pdf,image/*"
+                  multiple
+                  maxSize={30 * 1024 * 1024}
+                  files={files}
+                  onSelect={(accepted, rejected) =>
+                    setFiles((xs) => [
+                      ...xs,
+                      ...accepted.map((f) => ({ id: `${f.name}-${f.lastModified}`, name: f.name, size: f.size })),
+                      ...rejected.map((r) => ({
+                        id: `${r.file.name}-${r.file.lastModified}`,
+                        name: r.file.name,
+                        status: 'error' as const,
+                        error: r.reason === 'size' ? '30MB를 넘어 올리지 못했어요.' : 'PDF나 이미지만 올릴 수 있어요.',
+                      })),
+                    ])
+                  }
+                  onRemove={(id) => setFiles((xs) => xs.filter((x) => x.id !== id))}
                 />
-              </Card>
+              </FormField>
             ),
           },
           {
@@ -155,7 +164,7 @@ export default function FormScreen({ state = 'ready' }: { state?: FormTemplateSt
               { title: '대여 기간', trailing: period.start && period.end ? `${period.start.toLocaleDateString('ko-KR')} ~ ${period.end.toLocaleDateString('ko-KR')}` : '고르지 않음' },
               { title: '받는 곳', trailing: pickup === 'office' ? '사무실' : '택배' },
               { title: '반납 방법', trailing: ret === 'office' ? '직접 반납' : '택배 반납' },
-              { title: '첨부', trailing: '1개' },
+              { title: '첨부', trailing: `${files.filter((f) => f.status !== 'error').length}개` },
             ],
           },
         ]}

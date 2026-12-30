@@ -1,7 +1,7 @@
 ---
 name: pds
 title: "Polaris Design System"
-version: 2.1.0
+version: 2.2.0
 description: "폴라리스오피스 제품군의 단일 디자인 기준. 컴포넌트 구현은 npm 패키지로 제공됩니다."
 tokens:
   primitive:
@@ -596,6 +596,7 @@ import { Menu, MenuItem, MenuDivider } from '@polarisoffice/pds-react';
 - **Range (기간)** — mode="range" 는 기간을 받아요. value 는 { start, end } 이고, 시작일과 종료일을 차례로 누르면 onChange 가 불려요(종료일이 앞이면 뒤집어요). 입력칸에는 「2026.10.08 ~ 2026.10.14」처럼 ~ 로 이어 쳐요. 달력 왼쪽 빠른 선택(오늘·지난 7일·지난 30일·이번 달)은 기본으로 붙고, 누르는 즉시 정해져요. 목록을 바꾸려면 presets 에 이름(label)과 기간을 돌려주는 함수(range)를 주고(기본 목록에 더할 땐 DEFAULT_DATE_PRESETS 를 펼쳐 써요), 빼려면 presets={false} 예요.
 - **FormField 안** — 폼에서는 FormField 로 감싸요. 제목은 FormField 가 그리므로 label 을 주지 않고, 크기는 데스크톱 md(40) · 767px 이하 lg(48)이에요. 폭은 칸을 채우니 두 칸 그리드의 한 칸처럼 폼 레이아웃으로 정해요. 날짜를 InputField type="date" 두 개로 받지 않아요.
 - **앞으로의 기간 빠른 선택** — 기본 빠른 선택(오늘 · 지난 7일 · 지난 30일 · 이번 달)은 지난 기간 조회용이에요. 일정 잡기처럼 앞으로의 기간을 고르는 화면은 presets 를 바꿔요.
+- **minDate · maxDate (고를 수 있는 날짜)** — 고를 수 있는 처음과 끝 날짜를 정해요. 그날도 포함하고, 하나만 줘도 돼요. 벗어난 날 · 월 · 연도 · 빠른 선택은 흐려지고 눌리지 않아요. 직접 쳐서 벗어나면 onChange 를 부르지 않고 칸 아래에 고를 수 있는 날짜를 알려 줘요. Calendar 도 같아요.
 - **Calendar** — 입력칸 없이 달력만 페이지에 펼쳐 둘 때는 Calendar 를 써요. DatePicker 가 띄우는 패널과 같고, mode·value·onChange·presets 도 같아요.
 
 **구성**
@@ -603,6 +604,7 @@ import { Menu, MenuItem, MenuDivider } from '@polarisoffice/pds-react';
 - **기간 고르기** — 조회·필터 화면에서 기간을 정할 때 써요. 빠른 선택으로 한 번에 고르거나, 시작일과 종료일을 차례로 눌러요.
 - **날짜 하나 고르기** — 폼에서 날짜 하나를 받을 때 써요. 빠른 선택 없이 달력만 떠요.
 - **직접 입력** — 날짜를 알고 있으면 입력칸에 바로 쳐요. 형식이 틀리면 칸 아래에 알려 줘요.
+- **고를 수 있는 날짜 정하기** — 지난 날을 고르면 안 되는 예약, 앞날을 고르면 안 되는 조회처럼 범위가 정해진 화면에 써요. 범위를 벗어난 날은 흐려지고, 직접 치면 칸 아래에 알려 줘요.
 
 **권장**
 
@@ -611,10 +613,11 @@ import { Menu, MenuItem, MenuDivider } from '@polarisoffice/pds-react';
 - 같은 화면에서는 입력칸 크기를 다른 입력과 맞춰요
 - 폼에서는 Form Field 로 감싸요. 제목은 Form Field 가 그리고, 칸은 폼 크기(40 · 모바일 48)로 칸 폭을 채워요
 - 일정 잡기처럼 앞으로의 기간을 고르는 화면은 빠른 선택을 앞으로 1주 · 2주처럼 바꿔요
+- 고를 수 있는 날이 정해져 있으면 칸 아래 도움말에 미리 적어요(예: 오늘부터 30일 안에서 골라 주세요)
 
 **피하기**
 
-- 생년월일처럼 먼 날짜를 고르는 데 달력만 두지 않아요(직접 입력을 안내해요)
+- 생년월일처럼 먼 날짜를 고르는 데 달력만 두지 않아요(직접 입력을 안내해요. 달력은 제목을 눌러 연도로 건너갈 수 있어요)
 - 시작일과 종료일을 날짜 선택기 두 개나 날짜 입력칸 두 개로 나누지 않아요(기간 모드 하나로)
 - 날짜를 일반 입력칸(브라우저 날짜 입력)으로 받지 않아요
 - 시간까지 고르는 데 쓰지 않아요
@@ -625,6 +628,7 @@ import { Menu, MenuItem, MenuDivider } from '@polarisoffice/pds-react';
 - FormField 로 감싸면 제목 · helper · error · required 가 연결돼요. 그때 DatePicker 에 label 을 주지 않아요 — label 은 FormField 밖 로그인형(xl 52) 화면용이에요.
 - FormField 안에서는 size 를 안 적으면 데스크톱 md(40) · 767px 이하 lg(48)이고, 폭은 칸을 채워요(100%). 기간 칸은 두 칸 그리드의 한 칸처럼 폼 레이아웃으로 폭을 정해요.
 - 기본 빠른 선택(오늘 · 지난 7일 · 지난 30일 · 이번 달)은 지난 기간 조회용이에요. 앞으로의 기간을 고르는 화면은 presets 를 앞으로 1주 · 2주처럼 바꿔요.
+- 고를 수 있는 범위는 minDate · maxDate 로 정해요(그날 포함, 하나만 줘도 돼요). 범위를 조금이라도 벗어나는 빠른 선택은 눌리지 않으니 presets 도 범위에 맞춰요. 서버에서도 다시 확인해요.
 
 #### Code
 
@@ -635,6 +639,89 @@ import { useState } from 'react';
 const [date, setDate] = useState<Date | null>(null);
 
 <DatePicker value={date} onChange={setDate} label="시작일" />
+```
+
+### file-upload
+
+**File Upload**
+
+파일을 골라 올리는 칸과 고른 파일 목록
+
+#### Usage
+
+- **Dropzone** — 파일을 올리는 게 그 화면의 주된 일일 때 써요. 영역 전체를 누르거나 끌어다 놓아요. 형식 · 크기 안내는 description 으로 줘요.
+- **Field** — 폼 안의 한 항목일 때 써요. 높이는 같은 size 의 다른 입력칸과 같아요(기본 40). 칸에는 고른 개수(파일 1개)가, 이름은 아래 목록에 보여요.
+- **Size** — 입력칸형은 lg 48 · md 40 · sm 32 세 크기예요. 같은 줄의 InputField · Select 와 같은 size 를 줘요. 주지 않으면 md, 767px 이하에서는 lg 예요.
+- **FormField 안에서** — 폼에서는 FormField 로 감싸요. 제목 · 형식 안내 · 오류 문구는 FormField 가 맡아요.
+
+- **끝남 (Done)** — 파일 종류와 크기(PDF · 1.2MB)
+- **올리는 중 (Uploading)** — 진행 막대와 몇 %인지
+- **실패 (Error)** — 빨간 글자로 이유(예: 30MB를 넘어 올리지 못했어요.)
+
+- **lg 48** — 큰 폼. 767px 이하에서는 크기를 주지 않아도 lg 예요
+- **md 40** — 기본
+- **sm 32** — 조밀한 표 · 툴바 · 필터 줄
+
+- **기본** — 옅은 회색 테두리
+- **호버** — 영역형은 배경이 회색으로 바뀌고 아이콘이 진해져요
+- **끌어다 올림** — 파일을 끌어다 올리면 강조색 점선 · 옅은 강조색 배경으로 바뀌고 "여기에 놓으면 올라가요"가 떠요
+- **비활성** — 면이 회색으로 바뀌고 글자가 흐려져요
+
+- **Dropzone** — 파일을 올리는 게 그 화면의 주된 일일 때. 배경 제거 · 문서 일괄 등록처럼요. 높이 200 영역 전체를 누르거나 끌어다 놓아요.
+- **Field** — 폼 안의 한 항목일 때. 신청서 첨부처럼요. 오른쪽 [파일 선택]을 눌러요. 크기는 Input Field 와 같은 lg 48 · md 40 · sm 32 예요.
+
+**가이드라인**
+
+- 목록은 앱이 들고 있어요. onSelect(accepted, rejected) 로 받은 파일을 files 에 넣어 돌려줘요.
+- rejected 도 files 에 status: "error" 와 이유(error)를 넣어 보여 줘요. reason 은 "type"(형식) 또는 "size"(크기)예요.
+- X 를 누르면 카드가 접힌 뒤에 onRemove 가 와요. 앱은 files 에서 빼기만 하고 애니메이션을 따로 넣지 않아요.
+- 올리는 중에는 status: "uploading" 과 progress(0~100)를 갱신해요.
+- accept · maxSize 는 고를 때 한 번 거르는 것뿐이에요. 서버에서도 다시 확인해요.
+- 입력칸형 크기는 size 로 줘요(lg · md · sm). 같은 줄의 InputField · Select 와 같은 값을 줘요.
+- 폼에서는 FormField 안에 넣어요. 제목 · 도움말 · 오류 문구는 FormField 가 맡고, 오류면 테두리가 저절로 바뀌어요.
+
+**가이드라인**
+
+- 브라우저 기본 파일 입력칸(파일 선택 · 선택된 파일 없음)을 쓰지 않아요. 대신 File Upload 를 써요.
+- 올리는 게 화면의 주된 일이면 영역형, 폼의 한 칸이면 입력칸형을 써요.
+- 입력칸형은 같은 줄 · 같은 폼의 입력칸과 같은 크기로 맞춰요.
+- 고를 수 있는 형식과 크기를 미리 안내해요. 영역형은 영역 안에, 입력칸형은 Form Field 도움말에 적어요.
+- 형식 · 크기가 맞지 않는 파일을 조용히 버리지 않아요. 목록에 남기고 빨간 글자로 이유를 보여 줘요.
+- 올리는 데 시간이 걸리면 진행률을 보여 줘요. 다 올라갈 때까지 저장 버튼을 막아요.
+
+#### Code
+
+```tsx
+import { FileUpload, type FileUploadItem, type FileUploadRejection } from '@polarisoffice/pds-react';
+
+const [files, setFiles] = useState<FileUploadItem[]>([]);
+
+// 고른 파일 → 목록에 넣고 올리기 시작. 걸러진 파일도 이유와 함께 남긴다
+const onSelect = (accepted: File[], rejected: FileUploadRejection[]) => {
+  setFiles((xs) => [
+    ...xs,
+    ...accepted.map((f) => ({ id: crypto.randomUUID(), name: f.name, size: f.size, status: 'uploading' as const, progress: 0 })),
+    ...rejected.map((r) => ({
+      id: crypto.randomUUID(),
+      name: r.file.name,
+      status: 'error' as const,
+      error: r.reason === 'size' ? '30MB를 넘어 올리지 못했어요.' : 'PDF나 이미지만 올릴 수 있어요.',
+    })),
+  ]);
+  // 올리면서 progress 를 갱신하고, 끝나면 status: 'done'
+};
+const onRemove = (id: string) => setFiles((xs) => xs.filter((x) => x.id !== id));
+
+<FileUpload
+  variant="dropzone"
+  accept=".pdf,image/*"
+  multiple
+  maxSize={30 * 1024 * 1024}
+  description="30MB 이하 PDF · 이미지, 여러 개 가능"
+  files={files}
+  onSelect={onSelect}
+  onRemove={onRemove}
+/>
 ```
 
 ### form-field
@@ -661,7 +748,7 @@ const [date, setDate] = useState<Date | null>(null);
 
 - InputField · Select 의 기본 크기가 md(40)라 폼에서는 size 를 따로 안 줘도 돼요. xl 은 FormField 밖 로그인형 화면에만 써요.
 - 오류 문구는 FormField 의 error 로만 줘요. FormField 가 입력칸에 invalid 를 넣어 테두리만 바꿔요. 입력칸에 error 를 같이 주면 문구가 두 번 보여요.
-- 넣을 수 있는 칸은 InputField · Textarea · Select · SegmentControl · RadioGroup · DatePicker 예요. 모두 제목 · helper · error · required 연결을 FormField 에서 받아요.
+- 넣을 수 있는 칸은 InputField · Textarea · Select · SegmentControl · RadioGroup · DatePicker · FileUpload 예요. 모두 제목 · helper · error · required 연결을 FormField 에서 받아요.
 - 날짜는 InputField type="date" 대신 DatePicker 를 써요. 기간은 시작일·종료일 칸 두 개가 아니라 DatePicker mode="range" 하나로 받아요.
 - FormField 안의 DatePicker 는 label 을 주지 않아요(제목은 FormField 몫). 크기는 데스크톱 md(40) · 767px 이하 lg(48), 폭은 칸을 채워요 — 폭은 폼 레이아웃(두 칸 그리드 등)으로 정해요.
 - FormField 안의 SegmentControl 은 variant 를 안 적으면 outlined 예요. 폼 안 값 고르기에 pill 을 쓰지 않아요.
@@ -1908,7 +1995,7 @@ export default function ContractsPage() {
 - 바꾸면 바로 적용되는 항목이면 설정 템플릿
 - 보내고 난 한 건을 보여 줄 때는 상세 템플릿
 
-화면 구조: 화면 제목 → 제목 옆 보조 동작 → 구역 → 입력 항목 → 여러 개를 붙이는 항목 → 옆 요약 → 버튼 줄
+화면 구조: 화면 제목 → 제목 옆 보조 동작 → 구역 → 입력 항목 → 첨부 → 옆 요약 → 버튼 줄
 
 | prop | 타입 |  | 설명 |
 | --- | --- | --- | --- |

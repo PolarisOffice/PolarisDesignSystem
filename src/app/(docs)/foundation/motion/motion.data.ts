@@ -81,6 +81,12 @@ export const ANIMATION_PATTERNS: AnimationPattern[] = [
     notes: 'border-color, box-shadow 포함',
   },
   {
+    component: 'File Upload 목록',
+    enter: '—',
+    exit: 'opacity 1→0 뒤 높이 접힘, normal, ease-in-out',
+    notes: 'X 로 파일을 뺄 때',
+  },
+  {
     component: 'Page transition',
     enter: '없음 (즉시 렌더링)',
     exit: '—',

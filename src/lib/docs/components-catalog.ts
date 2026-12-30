@@ -44,6 +44,7 @@ export const COMPONENT_GROUPS: ComponentGroup[] = [
       { slug: 'checkbox', name: 'Checkbox', desc: '여러 항목을 고르는 다중 선택 컴포넌트예요.' },
       { slug: 'chip', name: 'Chip', desc: '조건을 보여 주거나 여러 개를 고를 때 쓰는 알약 모양 칩이에요.', since: '1.2.0' },
       { slug: 'date-picker', name: 'Date Picker', desc: '날짜 하나나 기간을 고르는 입력칸과 달력이에요. 직접 칠 수도 있어요.', since: '1.2.0' },
+      { slug: 'file-upload', name: 'File Upload', desc: '파일을 골라 올리는 칸이에요. 누르거나 끌어다 놓고, 고른 파일을 목록으로 보여 줘요.', since: '2.2.0' },
       { slug: 'form-field', name: 'Form Field', desc: '제목·필수 표시·입력칸·도움말을 한 묶음으로 놓는 폼 항목이에요.', since: '2.0.0' },
       { slug: 'gnb', name: 'GNB', desc: '화면 맨 위 한 줄이에요. 앱 이름·메뉴·도구 자리를 맞춰요.', since: '2.0.0' },
       { slug: 'icon-button', name: 'Icon Button', desc: '레이블 없이 아이콘만 있는 버튼이에요. 툴팁과 함께 좁은 자리에 써요.', since: '2.0.0' },

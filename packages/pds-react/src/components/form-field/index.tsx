@@ -12,7 +12,7 @@ import type { FormFieldProps } from './types.js';
  * PDS Figma `Component/Action → Form Field` (2026-10-26 신설, 피그마 초안 3973:4264 승격).
  *
  * 폼 항목 한 줄 = 제목(위) + 입력칸 + 도움말/오류(아래). 제목↔입력칸 8, 입력칸↔문구 8.
- * 입력칸 종류가 섞여도(InputField·Textarea·Select·SegmentControl·RadioGroup·DatePicker) 제목 위치·간격·문구가 같아지게 하는 틀이다.
+ * 입력칸 종류가 섞여도(InputField·Textarea·Select·SegmentControl·RadioGroup·DatePicker·FileUpload) 제목 위치·간격·문구가 같아지게 하는 틀이다.
  * 오류 문구는 FormField 만 그리고 입력칸은 테두리만 바꾼다(2026-10-26 결정). 오류 문구는 InputField 처럼 아이콘 + 글자(2026-11-03).
  * id·제목 id·aria-describedby·aria-required·invalid 는 컨텍스트로 입력칸에 전한다(context.ts 머리말).
  * 묶음 컨트롤(SegmentControl·RadioGroup)은 제목을 aria-labelledby 로 받는다 — htmlFor 는 칸 하나만 가리킬 수 있다.

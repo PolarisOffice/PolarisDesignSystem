@@ -82,6 +82,7 @@ export {
   SortDescIcon,
   MenuIcon,
   MoreIcon,
+  FilePlusIcon,
 } from './icons/index.js';
 
 export { IconButton } from './components/icon-button/index.js';
@@ -111,6 +112,9 @@ export type { SpacingToken } from './tokens.js';
 
 export { StatusBadge } from './components/status-badge/index.js';
 export type { StatusBadgeProps, StatusBadgeTone } from './components/status-badge/types.js';
+
+export { FileUpload } from './components/file-upload/index.js';
+export type { FileUploadProps, FileUploadItem, FileUploadVariant, FileUploadSize, FileUploadRejection } from './components/file-upload/types.js';
 
 export { ListRow } from './components/list-row/index.js';
 export type { ListRowProps } from './components/list-row/types.js';
